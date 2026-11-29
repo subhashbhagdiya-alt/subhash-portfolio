@@ -155,7 +155,7 @@ export function Portfolio() {
       <main id="main">
         <section id="top" className="mx-auto flex min-h-[100svh] max-w-6xl flex-col justify-center px-5 pb-16 pt-32">
           <div className="floaty mb-8 flex w-fit items-center gap-4">
-            <div data-testid="avatar-placeholder" role="img" aria-label="Photo of Subhash coming soon" className="relative grid size-24 place-items-center rounded-full bg-[image:var(--gradient-neon)] p-[2px] shadow-[var(--shadow-neon)] sm:size-28">
+            <div data-testid="avatar-placeholder" role="img" aria-label="Portfolio profile image placeholder" className="relative grid size-24 place-items-center rounded-full bg-[image:var(--gradient-neon)] p-[2px] shadow-[var(--shadow-neon)] sm:size-28">
               <div className="grid size-full place-items-center rounded-full bg-background">
                 <svg viewBox="0 0 64 64" className="size-3/5 text-muted-foreground" aria-hidden="true"><circle cx="32" cy="24" r="11" fill="currentColor" opacity=".5" /><path d="M10 58c3-12 12-18 22-18s19 6 22 18" fill="currentColor" opacity=".35" /></svg>
               </div>
