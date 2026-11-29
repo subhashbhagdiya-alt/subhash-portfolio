@@ -87,26 +87,53 @@
   --card-foreground: oklch(0.96 0.01 250);
   --popover: oklch(0.17 0.04 265);
   --popover-foreground: oklch(0.96 0.01 250);
-  --primary: oklch(0.82 0.15 200);
+  --primary: oklch(0.85 0.1 222);
   --primary-foreground: oklch(0.15 0.03 265);
   --secondary: oklch(0.25 0.04 265);
   --secondary-foreground: oklch(0.96 0.01 250);
   --muted: oklch(0.24 0.03 265);
   --muted-foreground: oklch(0.72 0.03 255);
-  --accent: oklch(0.7 0.2 310);
+  --accent: oklch(0.73 0.15 298);
   --accent-foreground: oklch(0.98 0 0);
   --destructive: oklch(0.65 0.2 25);
   --destructive-foreground: oklch(0.98 0 0);
   --border: oklch(1 0 0 / 0.1);
   --input: oklch(1 0 0 / 0.15);
-  --ring: oklch(0.82 0.15 200);
+  --ring: oklch(0.85 0.1 222);
   --live: oklch(0.8 0.17 155);
   --progress: oklch(0.82 0.15 200);
   --pending: oklch(0.83 0.15 80);
   --planning: oklch(0.72 0.18 300);
   --soon: oklch(0.72 0.03 255);
   --gradient-neon: linear-gradient(120deg, var(--primary), var(--accent));
-  --shadow-neon: 0 0 40px -10px color-mix(in oklab, var(--primary) 60%, transparent);
+  --shadow-neon: 0 0 40px -10px
+    color-mix(in oklab, var(--primary) 60%, transparent);
+}
+
+/* Seasonal colour themes. :root holds the winter values and is also the default. */
+:root:has([data-season="summer"]) {
+  --background: oklch(0.17 0.035 42);
+  --card: oklch(0.27 0.055 45 / 0.5);
+  --popover: oklch(0.21 0.045 42);
+  --primary: oklch(0.84 0.15 78);
+  --primary-foreground: oklch(0.18 0.035 42);
+  --secondary: oklch(0.3 0.055 45);
+  --muted: oklch(0.28 0.04 45);
+  --muted-foreground: oklch(0.8 0.035 70);
+  --accent: oklch(0.73 0.18 32);
+  --ring: oklch(0.84 0.15 78);
+}
+:root:has([data-season="rain"]) {
+  --background: oklch(0.16 0.03 215);
+  --card: oklch(0.25 0.04 215 / 0.5);
+  --popover: oklch(0.2 0.035 215);
+  --primary: oklch(0.83 0.13 178);
+  --primary-foreground: oklch(0.17 0.03 215);
+  --secondary: oklch(0.29 0.04 215);
+  --muted: oklch(0.27 0.03 215);
+  --muted-foreground: oklch(0.77 0.03 205);
+  --accent: oklch(0.7 0.14 255);
+  --ring: oklch(0.83 0.13 178);
 }
 
 @layer base {
@@ -120,15 +147,32 @@
   }
 }
 
-html { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } }
-body { font-family: var(--font-sans); }
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+body {
+  font-family: var(--font-sans);
+}
 
 @utility glass {
   background: var(--card);
   border: 1px solid var(--border);
   backdrop-filter: blur(16px) saturate(140%);
-  box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.06), 0 20px 50px -25px oklch(0 0 0 / 0.6);
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.06),
+    0 20px 50px -25px oklch(0 0 0 / 0.6);
 }
 @utility text-neon {
   background: var(--gradient-neon);
@@ -136,55 +180,406 @@ body { font-family: var(--font-sans); }
   color: transparent;
 }
 
-.season-glow { position: absolute; inset: 0; transition: background 1.2s ease; }
-.season-summer { background: radial-gradient(60% 50% at 80% 5%, oklch(0.75 0.16 70 / 0.45), transparent 70%), radial-gradient(50% 40% at 10% 100%, oklch(0.5 0.15 40 / 0.25), transparent 70%); }
-.season-winter { background: radial-gradient(60% 50% at 50% 0%, oklch(0.7 0.08 230 / 0.3), transparent 70%), radial-gradient(40% 40% at 90% 90%, oklch(0.6 0.1 280 / 0.2), transparent 70%); }
-.season-rain { background: radial-gradient(70% 50% at 30% 0%, oklch(0.45 0.08 250 / 0.45), transparent 70%), linear-gradient(to bottom, transparent 60%, oklch(0.3 0.06 250 / 0.35)); }
-.heat-shimmer { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, oklch(0.8 0.12 70 / 0.03) 0 2px, transparent 2px 9px); animation: shimmer 6s ease-in-out infinite alternate; }
-@keyframes shimmer { from { transform: translateY(0) skewX(0deg); opacity: .5 } to { transform: translateY(-6px) skewX(0.6deg); opacity: 1 } }
-.rain-floor { position: absolute; inset: auto 0 0 0; height: 18vh; background: linear-gradient(to top, oklch(0.5 0.08 240 / 0.18), transparent); }
+.season-glow {
+  position: absolute;
+  inset: 0;
+  transition: background 1.2s ease;
+}
+.season-summer {
+  background:
+    radial-gradient(
+      60% 50% at 80% 5%,
+      oklch(0.75 0.16 70 / 0.45),
+      transparent 70%
+    ),
+    radial-gradient(
+      50% 40% at 10% 100%,
+      oklch(0.5 0.15 40 / 0.25),
+      transparent 70%
+    );
+}
+.season-winter {
+  background:
+    radial-gradient(
+      60% 50% at 50% 0%,
+      oklch(0.7 0.08 230 / 0.3),
+      transparent 70%
+    ),
+    radial-gradient(
+      40% 40% at 90% 90%,
+      oklch(0.6 0.1 280 / 0.2),
+      transparent 70%
+    );
+}
+.season-rain {
+  background:
+    radial-gradient(
+      70% 50% at 30% 0%,
+      oklch(0.45 0.08 250 / 0.45),
+      transparent 70%
+    ),
+    linear-gradient(to bottom, transparent 60%, oklch(0.3 0.06 250 / 0.35));
+}
+.heat-shimmer {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    oklch(0.8 0.12 70 / 0.03) 0 2px,
+    transparent 2px 9px
+  );
+  animation: shimmer 6s ease-in-out infinite alternate;
+}
+@keyframes shimmer {
+  from {
+    transform: translateY(0) skewX(0deg);
+    opacity: 0.5;
+  }
+  to {
+    transform: translateY(-6px) skewX(0.6deg);
+    opacity: 1;
+  }
+}
+.rain-floor {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 18vh;
+  background: linear-gradient(to top, oklch(0.5 0.08 240 / 0.18), transparent);
+}
 
-.reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
-.reveal.in { opacity: 1; transform: none; }
-@keyframes draw { to { stroke-dashoffset: 0; } }
-.logo-stroke { stroke-dasharray: 400; stroke-dashoffset: 400; animation: draw 2.4s ease forwards .2s; }
-@keyframes floaty { 50% { transform: translateY(-10px); } }
-.floaty { animation: floaty 6s ease-in-out infinite; }
-@keyframes rise { from { opacity: 0; transform: translateY(30px); filter: blur(8px);} to { opacity:1; transform:none; filter:none; } }
-.rise { animation: rise 1s cubic-bezier(.2,.7,.2,1) both; }
+summary::-webkit-details-marker {
+  display: none;
+}
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
 
-/* Mascot */
-.mascot { transform: scaleX(var(--face, 1)); transition: transform .3s ease; }
-.mascot .m-body { transform-origin: 50% 90%; animation: m-breathe 3.2s ease-in-out infinite; }
-.mascot .m-head { transform-origin: 50% 58px; animation: m-bob 3.2s ease-in-out infinite; }
-.mascot .m-eyes { transform-origin: 50px 36px; animation: m-blink 5s infinite; }
-.mascot .m-antenna, .mascot .m-core { animation: m-glow 2s ease-in-out infinite; }
-.mascot svg { animation: floaty 5s ease-in-out infinite; }
-.mascot .m-arm-l { transform-origin: 22px 62px; } .mascot .m-arm-r { transform-origin: 78px 62px; }
-.mascot .m-leg-l { transform-origin: 40px 86px; } .mascot .m-leg-r { transform-origin: 60px 86px; }
-.mascot.walking .m-leg-l, .mascot.walking .m-arm-r { animation: m-swing .5s ease-in-out infinite alternate; }
-.mascot.walking .m-leg-r, .mascot.walking .m-arm-l { animation: m-swing .5s ease-in-out infinite alternate-reverse; }
-.mascot.hop svg { animation: m-hop .6s ease-out; }
-.mascot.hop .m-arm-r { animation: m-wave .3s ease-in-out infinite alternate; }
-@keyframes m-breathe { 50% { transform: scaleY(1.03) scaleX(.985); } }
-@keyframes m-bob { 50% { transform: translateY(1.5px) rotate(-2deg); } }
-@keyframes m-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
-@keyframes m-glow { 50% { opacity: .5; } }
-@keyframes m-swing { from { transform: rotate(-18deg); } to { transform: rotate(18deg); } }
-@keyframes m-wave { from { transform: rotate(-20deg); } to { transform: rotate(-150deg); } }
-@keyframes m-hop { 40% { transform: translateY(-14px); } }
+/* Smooth expand where the browser supports it; instant elsewhere. */
+.expand {
+  interpolate-size: allow-keywords;
+}
+.expand::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size 0.35s ease,
+    content-visibility 0.35s allow-discrete;
+}
+.expand[open]::details-content {
+  block-size: auto;
+}
 
-/* Human companion */
-.human-buddy { transform: scaleX(var(--face, 1)); transition: transform .3s ease; }
-.human-buddy .m-body { transform-origin: 60px 92px; animation: human-breathe 3.8s ease-in-out infinite; }
-.human-buddy .m-head { transform-origin: 60px 58px; animation: human-look 5s ease-in-out infinite; }
-.human-buddy .m-legs .m-leg-l { transform-origin: 50px 92px; }
-.human-buddy .m-legs .m-leg-r { transform-origin: 70px 92px; }
-.human-buddy.walking .m-leg-l { animation: human-step .42s ease-in-out infinite alternate; }
-.human-buddy.walking .m-leg-r { animation: human-step .42s ease-in-out infinite alternate-reverse; }
-.human-buddy.wave .m-body { animation: human-wave .28s ease-in-out 3 alternate; }
-@keyframes human-breathe { 50% { transform: translateY(-1px) scaleY(1.012); } }
-@keyframes human-look { 50% { transform: rotate(2deg) translateY(1px); } }
-@keyframes human-step { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
-@keyframes human-wave { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
-@media (prefers-reduced-motion: reduce) { .human-buddy, .human-buddy * { animation: none !important; transition: none !important; } }
+.reveal {
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.waiting {
+  opacity: 0;
+  transform: translateY(20px);
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.logo-stroke {
+  stroke-dasharray: 400;
+  stroke-dashoffset: 400;
+  animation: draw 2.4s ease forwards 0.2s;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Season scenery: a low horizon that changes with the theme. */
+.scenery {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 26vh;
+  opacity: 0.35;
+}
+.scenery-summer {
+  background:
+    radial-gradient(
+      60% 100% at 15% 100%,
+      oklch(0.48 0.1 140) 0 60%,
+      transparent 61%
+    ),
+    radial-gradient(
+      75% 80% at 80% 100%,
+      oklch(0.4 0.09 150) 0 60%,
+      transparent 61%
+    );
+}
+.scenery-winter {
+  background:
+    radial-gradient(
+      60% 75% at 20% 100%,
+      oklch(0.85 0.04 240) 0 60%,
+      transparent 61%
+    ),
+    radial-gradient(
+      80% 55% at 78% 100%,
+      oklch(0.7 0.05 250) 0 60%,
+      transparent 61%
+    );
+}
+.scenery-rain {
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 12px,
+    oklch(0.65 0.08 220 / 0.25) 12px 13px
+  );
+  mask-image: linear-gradient(to bottom, transparent, black);
+}
+
+/* Anime character */
+.anime .c-hair-back {
+  transform: translate(
+    calc(var(--look-x, 0) * -4px),
+    calc(var(--look-y, 0) * -2px)
+  );
+}
+.anime .c-face {
+  transform: translate(
+    calc(var(--look-x, 0) * 2px),
+    calc(var(--look-y, 0) * 1px)
+  );
+}
+.anime .c-features {
+  transform: translate(
+    calc(var(--look-x, 0) * 6px),
+    calc(var(--look-y, 0) * 4px)
+  );
+}
+.anime .c-bangs,
+.anime .c-hat {
+  transform: translate(
+    calc(var(--look-x, 0) * 3.5px),
+    calc(var(--look-y, 0) * 2px)
+  );
+}
+.anime .c-iris {
+  transform: translate(
+    calc(var(--look-x, 0) * 2.5px),
+    calc(var(--look-y, 0) * 2px)
+  );
+}
+.anime :is(.c-hair-back, .c-face, .c-features, .c-bangs, .c-hat, .c-iris) {
+  transition: transform 0.18s ease-out;
+}
+.anime .c-upper {
+  animation: c-breathe 3.6s ease-in-out infinite;
+}
+.anime .c-head {
+  transform-origin: 120px 150px;
+  animation: c-tilt 7s ease-in-out infinite;
+}
+.anime .c-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: c-blink 4.6s infinite;
+}
+.anime .c-scarf {
+  transform-origin: 140px 168px;
+  animation: c-sway 2.8s ease-in-out infinite alternate;
+}
+.anime .c-arm,
+.anime .c-leg {
+  transition: transform 0.3s ease;
+}
+.anime .c-arm-left {
+  transform-origin: 93px 174px;
+}
+.anime .c-arm-right {
+  transform-origin: 147px 174px;
+}
+.anime .c-leg-left {
+  transform-origin: 105px 234px;
+}
+.anime .c-leg-right {
+  transform-origin: 135px 234px;
+}
+.anime .c-eyes-happy,
+.anime .c-mouth-open {
+  display: none;
+}
+
+:is(.hero-stage:hover, .hero-stage:focus-visible, .is-waving) .c-mouth-smile {
+  display: none;
+}
+:is(.hero-stage:hover, .hero-stage:focus-visible, .is-waving) .c-mouth-open {
+  display: inline;
+}
+.is-waving .c-eyes-open {
+  display: none;
+}
+.is-waving .c-eyes-happy {
+  display: inline;
+}
+.is-waving .c-arm-right {
+  animation: c-wave 0.45s ease-in-out infinite alternate;
+}
+
+.hero-stage {
+  perspective: 700px;
+  cursor: pointer;
+}
+.hero-halo {
+  position: absolute;
+  inset: 8% 2% 6%;
+  border-radius: 50% 50% 40% 40%;
+  background: radial-gradient(
+    circle at 50% 35%,
+    color-mix(in oklab, var(--primary) 38%, transparent),
+    color-mix(in oklab, var(--accent) 18%, transparent) 50%,
+    transparent 72%
+  );
+}
+.hero-figure {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(0 18px 20px oklch(0 0 0 / 0.4));
+  transform: translateY(calc(var(--scroll, 0) * 48px))
+    rotateY(calc(var(--look-x, 0) * 11deg))
+    rotateX(calc(var(--look-y, 0) * -5deg));
+  transition: transform 0.2s ease-out;
+}
+.hero-stage.paused * {
+  animation-play-state: paused !important;
+}
+
+.companion {
+  position: fixed;
+  left: 0;
+  bottom: 4.25rem;
+  z-index: 20;
+  width: 3.75rem;
+  height: 5.25rem;
+  pointer-events: none;
+  transform: translate3d(var(--x, 8px), 0, 0);
+  transition:
+    opacity 0.35s ease,
+    visibility 0.35s;
+}
+@media (min-width: 640px) {
+  .companion {
+    bottom: 0.5rem;
+    width: 6.5rem;
+    height: 9.1rem;
+  }
+}
+.companion .anime {
+  transform: scaleX(var(--face, 1));
+}
+.companion.is-faded {
+  opacity: 0.3;
+}
+.companion.is-away {
+  opacity: 0;
+  visibility: hidden;
+}
+.companion.is-walking .c-upper {
+  animation: c-bounce 0.26s ease-in-out infinite alternate;
+}
+.companion.is-walking .c-leg-left {
+  animation: c-step 0.52s ease-in-out infinite;
+}
+.companion.is-walking .c-leg-right {
+  animation: c-step 0.52s ease-in-out -0.26s infinite;
+}
+.companion.is-walking .c-arm-right {
+  animation: c-swing 0.52s ease-in-out infinite;
+}
+.companion.is-walking .c-arm-left {
+  animation: c-swing 0.52s ease-in-out -0.26s infinite;
+}
+/* The left hand holds the umbrella, so it stays still in the rain. */
+.companion.is-walking [data-outfit="rain"] .c-arm-left {
+  animation: none;
+}
+
+@keyframes c-breathe {
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+@keyframes c-bounce {
+  to {
+    transform: translateY(-5px);
+  }
+}
+@keyframes c-tilt {
+  30% {
+    transform: rotate(2.5deg);
+  }
+  70% {
+    transform: rotate(-2deg);
+  }
+}
+@keyframes c-blink {
+  0%,
+  93%,
+  100% {
+    transform: scaleY(1);
+  }
+  95.5% {
+    transform: scaleY(0.08);
+  }
+}
+@keyframes c-sway {
+  from {
+    transform: rotate(-5deg);
+  }
+  to {
+    transform: rotate(7deg);
+  }
+}
+@keyframes c-wave {
+  from {
+    transform: rotate(-105deg);
+  }
+  to {
+    transform: rotate(-140deg);
+  }
+}
+@keyframes c-step {
+  0%,
+  100% {
+    transform: rotate(17deg);
+  }
+  50% {
+    transform: rotate(-17deg) translateY(-4px);
+  }
+}
+@keyframes c-swing {
+  0%,
+  100% {
+    transform: rotate(-16deg);
+  }
+  50% {
+    transform: rotate(16deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .anime *,
+  .hero-figure {
+    animation: none !important;
+    transition: none !important;
+  }
+  .hero-figure {
+    transform: none;
+  }
+}

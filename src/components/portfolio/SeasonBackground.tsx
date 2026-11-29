@@ -1,7 +1,21 @@
 import { useEffect, useRef } from "react";
 import type { Season } from "@/lib/season";
 
-type P = { x: number; y: number; vx: number; vy: number; r: number; a: number; t: number };
+type P = {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  r: number;
+  a: number;
+  t: number;
+};
+
+const BASE_COUNT: Record<Season, number> = {
+  rain: 140,
+  winter: 120,
+  summer: 55,
+};
 
 export function SeasonBackground({ season, reduced }: { season: Season; reduced: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -9,83 +23,180 @@ export function SeasonBackground({ season, reduced }: { season: Season; reduced:
 
   useEffect(() => {
     const c = ref.current;
-    if (!c) return;
-    const ctx = c.getContext("2d");
-    if (!ctx) return;
-    let w = 0, h = 0, raf = 0, last = performance.now();
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const ctx = c?.getContext("2d");
+    if (!c || !ctx) return;
+    let w = 0;
+    let h = 0;
+    let raf = 0;
+    let last = performance.now();
+    // Phones get a lower resolution, fewer particles and about 30 frames per second.
+    const small = window.innerWidth < 640;
+    const minFrame = small ? 30 : 0;
+    const dpr = Math.min(window.devicePixelRatio || 1, small ? 1 : 1.5);
     const resize = () => {
-      w = window.innerWidth; h = window.innerHeight;
-      c.width = w * dpr; c.height = h * dpr;
+      w = window.innerWidth;
+      h = window.innerHeight;
+      c.width = w * dpr;
+      c.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
     resize();
-    window.addEventListener("resize", resize);
+
+    // One pre-drawn glow is much cheaper than building a gradient per particle per frame.
+    const glow = document.createElement("canvas");
+    glow.width = glow.height = 64;
+    const g = glow.getContext("2d");
+    if (g) {
+      const fill = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+      fill.addColorStop(0, "rgba(255,214,120,1)");
+      fill.addColorStop(1, "rgba(255,170,60,0)");
+      g.fillStyle = fill;
+      g.fillRect(0, 0, 64, 64);
+    }
+
     const area = (w * h) / (1280 * 800);
-    const count = Math.round((season === "rain" ? 140 : season === "winter" ? 120 : 60) * Math.min(1.4, Math.max(0.4, area)));
-    const ps: P[] = [];
+    const count = Math.round(BASE_COUNT[season] * Math.min(1.4, Math.max(0.35, area)));
     const spawn = (initial: boolean): P => {
       const r = Math.random();
-      if (season === "rain") return { x: Math.random() * (w + 200) - 100, y: initial ? Math.random() * h : -40, vx: -1.2, vy: 14 + r * 10, r: 10 + r * 18, a: 0.15 + r * 0.35, t: 0 };
-      if (season === "winter") { const d = 0.4 + r * 1.6; return { x: Math.random() * w, y: initial ? Math.random() * h : -10, vx: 0, vy: 0.3 + d * 0.5, r: d * 1.6, a: 0.3 + r * 0.6, t: Math.random() * 100 }; }
-      return { x: Math.random() * w, y: initial ? Math.random() * h : h + 10, vx: 0, vy: -(0.15 + r * 0.4), r: 0.8 + r * 2.2, a: 0, t: Math.random() * 100 };
+      const x = Math.random() * w;
+      const anyY = Math.random() * h;
+      if (season === "rain")
+        return {
+          x: Math.random() * (w + 200) - 100,
+          y: initial ? anyY : -40,
+          vx: -1.2,
+          vy: 14 + r * 10,
+          r: 10 + r * 18,
+          a: 0.15 + r * 0.35,
+          t: 0,
+        };
+      if (season === "winter") {
+        const d = 0.4 + r * 1.6;
+        return {
+          x,
+          y: initial ? anyY : -10,
+          vx: 0,
+          vy: 0.3 + d * 0.5,
+          r: d * 1.6,
+          a: 0.3 + r * 0.6,
+          t: r * 100,
+        };
+      }
+      return {
+        x,
+        y: initial ? anyY : h + 10,
+        vx: 0,
+        vy: -(0.15 + r * 0.4),
+        r: 0.8 + r * 2.2,
+        a: 0,
+        t: r * 100,
+      };
     };
-    for (let i = 0; i < count; i++) ps.push(spawn(true));
+    const particles = Array.from({ length: count }, () => spawn(true));
     const ripples: { x: number; y: number; t: number }[] = [];
     let nextFlash = performance.now() + 15000 + Math.random() * 20000;
 
     const draw = (now: number) => {
-      const dt = Math.min(3, (now - last) / 16.67); last = now;
+      if (!reduced) raf = requestAnimationFrame(draw);
+      if (now - last < minFrame) return;
+      const dt = reduced ? 0 : Math.min(3, (now - last) / 16.67);
+      last = now;
       ctx.clearRect(0, 0, w, h);
       if (season === "rain") {
         ctx.lineCap = "round";
-        for (const p of ps) {
-          ctx.strokeStyle = `rgba(170,200,255,${p.a})`; ctx.lineWidth = 1;
-          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + p.vx * 1.5, p.y + p.r); ctx.stroke();
-          if (!reduced) { p.x += p.vx * dt; p.y += p.vy * dt; }
-          if (p.y > h - 10) { if (Math.random() < 0.08 && ripples.length < 30) ripples.push({ x: p.x, y: h - 20 - Math.random() * 60, t: 0 }); Object.assign(p, spawn(false)); }
+        ctx.lineWidth = 1;
+        for (const p of particles) {
+          ctx.strokeStyle = `rgba(170,210,255,${p.a})`;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p.x + p.vx * 1.5, p.y + p.r);
+          ctx.stroke();
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          if (p.y > h - 10) {
+            if (Math.random() < 0.08 && ripples.length < 30)
+              ripples.push({ x: p.x, y: h - 20 - Math.random() * 60, t: 0 });
+            Object.assign(p, spawn(false));
+          }
         }
         for (let i = ripples.length - 1; i >= 0; i--) {
-          const rp = ripples[i]!; rp.t += 0.02 * dt;
-          ctx.strokeStyle = `rgba(150,190,255,${0.35 * (1 - rp.t)})`;
-          ctx.beginPath(); ctx.ellipse(rp.x, rp.y, rp.t * 26, rp.t * 6, 0, 0, Math.PI * 2); ctx.stroke();
-          if (rp.t >= 1) ripples.splice(i, 1);
+          const ripple = ripples[i]!;
+          ripple.t += 0.02 * dt;
+          if (ripple.t >= 1) {
+            ripples.splice(i, 1);
+            continue;
+          }
+          ctx.strokeStyle = `rgba(150,200,255,${0.35 * (1 - ripple.t)})`;
+          ctx.beginPath();
+          ctx.ellipse(ripple.x, ripple.y, ripple.t * 26, ripple.t * 6, 0, 0, Math.PI * 2);
+          ctx.stroke();
         }
         if (!reduced && now > nextFlash && flash.current) {
-          flash.current.animate([{ opacity: 0 }, { opacity: 0.18 }, { opacity: 0.02 }, { opacity: 0.12 }, { opacity: 0 }], { duration: 900 });
+          flash.current.animate?.(
+            [
+              { opacity: 0 },
+              { opacity: 0.12 },
+              { opacity: 0.02 },
+              { opacity: 0.08 },
+              { opacity: 0 },
+            ],
+            { duration: 900 },
+          );
           nextFlash = now + 20000 + Math.random() * 25000;
         }
       } else if (season === "winter") {
         ctx.fillStyle = "#fff";
-        for (const p of ps) {
+        for (const p of particles) {
           p.t += 0.01 * dt;
-          ctx.globalAlpha = p.a; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
-          if (!reduced) { p.y += p.vy * dt; p.x += Math.sin(p.t) * 0.4 * dt; }
+          ctx.globalAlpha = p.a;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+          p.y += p.vy * dt;
+          p.x += Math.sin(p.t) * 0.4 * dt;
           if (p.y > h + 10) Object.assign(p, spawn(false));
         }
         ctx.globalAlpha = 1;
       } else {
-        for (const p of ps) {
+        for (const p of particles) {
           p.t += 0.02 * dt;
-          const a = (0.4 + Math.sin(p.t * 1.7) * 0.4) * 0.9;
-          const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 5);
-          g.addColorStop(0, `rgba(255,214,120,${a})`); g.addColorStop(1, "rgba(255,170,60,0)");
-          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 5, 0, Math.PI * 2); ctx.fill();
-          if (!reduced) { p.y += p.vy * dt; p.x += Math.sin(p.t) * 0.3 * dt; }
+          ctx.globalAlpha = Math.max(0, (0.4 + Math.sin(p.t * 1.7) * 0.4) * 0.9);
+          ctx.drawImage(glow, p.x - p.r * 5, p.y - p.r * 5, p.r * 10, p.r * 10);
+          p.y += p.vy * dt;
+          p.x += Math.sin(p.t) * 0.3 * dt;
           if (p.y < -20) Object.assign(p, spawn(false));
         }
+        ctx.globalAlpha = 1;
       }
-      if (!reduced) raf = requestAnimationFrame(draw);
     };
-    raf = requestAnimationFrame(draw);
-    const onVis = () => { cancelAnimationFrame(raf); if (!document.hidden && !reduced) { last = performance.now(); raf = requestAnimationFrame(draw); } };
-    document.addEventListener("visibilitychange", onVis);
-    return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", resize); document.removeEventListener("visibilitychange", onVis); };
+
+    const start = () => {
+      cancelAnimationFrame(raf);
+      last = performance.now() - 40;
+      raf = requestAnimationFrame(draw);
+    };
+    const onResize = () => {
+      resize();
+      if (reduced) start();
+    };
+    const onVisibility = () => (document.hidden ? cancelAnimationFrame(raf) : start());
+    start();
+    window.addEventListener("resize", onResize);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", onResize);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
   }, [season, reduced]);
 
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-background">
+    <div
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-background"
+    >
       <div className={`season-glow season-${season}`} />
+      <div className={`scenery scenery-${season}`} />
       {season === "summer" && <div className="heat-shimmer" />}
       {season === "rain" && <div className="rain-floor" />}
       <canvas ref={ref} className="absolute inset-0 h-full w-full" />
