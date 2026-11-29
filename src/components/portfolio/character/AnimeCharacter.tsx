@@ -58,6 +58,13 @@ function Leg({ side, outfit }: { side: "left" | "right"; outfit: Outfit }) {
         <path d={`M${x} 234V303`} stroke={outfit.trousers} strokeWidth="22" strokeLinecap="round" />
       )}
       <path
+        d={`M${x + 6} 262V300`}
+        stroke="#000"
+        strokeOpacity=".16"
+        strokeWidth="6"
+        strokeLinecap="round"
+      />
+      <path
         d={`M${x - 13} 301q13-7 26 0l4 13q1 8-7 8h-20q-8 0-7-8z`}
         fill={outfit.shoe}
         stroke={INK}
@@ -85,7 +92,22 @@ function Arm({ side, outfit }: { side: "left" | "right"; outfit: Outfit }) {
       {!outfit.longSleeve && (
         <path d={short} stroke={outfit.sleeve} strokeWidth="20" strokeLinecap="round" />
       )}
+      {outfit.longSleeve && (
+        <path
+          d={side === "left" ? "M80 209L76 220" : "M160 209L164 220"}
+          stroke="#000"
+          strokeOpacity=".22"
+          strokeWidth="16"
+        />
+      )}
       <circle cx={hand} cy="235" r="10" fill={outfit.hand} stroke={INK} strokeWidth="2.5" />
+      <path
+        d={side === "left" ? "M66 237q5 5 10 1" : "M174 237q-5 5-10 1"}
+        stroke={INK}
+        strokeOpacity=".4"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
     </g>
   );
 }
@@ -160,6 +182,36 @@ function Headwear({ season }: { season: Season }) {
   return null;
 }
 
+/** Cel shading down one side of the body and the strap of a student satchel. */
+function Details() {
+  return (
+    <g>
+      <path d="M138 168q9 40 14 90-8 5-18 7 6-48 4-97z" fill="#1b1030" opacity=".16" />
+      <path d="M99 167l54 66" stroke={INK} strokeWidth="9" strokeLinecap="round" />
+      <path d="M99 167l54 66" stroke="#8a5a3c" strokeWidth="5" strokeLinecap="round" />
+      <g stroke={INK} strokeWidth="2.5" strokeLinejoin="round">
+        <path d="M141 226h32q6 0 5 7l-3 24q-1 6-7 6h-22q-6 0-7-6l-3-24q-1-7 5-7z" fill="#a66d47" />
+        <path d="M137 226h40l-3 14q-17 8-34 0z" fill="#8a5a3c" />
+      </g>
+      <circle cx="157" cy="241" r="3.5" fill="#ffd774" />
+    </g>
+  );
+}
+
+/** A small pin in the fringe that changes with the season. */
+function HairClip({ season }: { season: Season }) {
+  return (
+    <g transform="translate(153 74)" stroke={INK} strokeWidth="1.5" strokeLinejoin="round">
+      <circle r="9" fill="#fff" />
+      {season === "summer" && <circle r="4.5" fill="#ffb42e" />}
+      {season === "rain" && <path d="M0-6q9 11 0 11t0-11z" fill="#43b9e8" />}
+      {season === "winter" && (
+        <path d="M0-6v12M-5-3l10 6M5-3l-10 6" stroke="#4f8fe0" strokeWidth="2" />
+      )}
+    </g>
+  );
+}
+
 /** Original anime-style character. Decorative: callers hide it from assistive tech. */
 export function AnimeCharacter({ season }: { season: Season }) {
   const uid = useId().replace(/[^a-zA-Z0-9-]/g, "");
@@ -220,6 +272,7 @@ export function AnimeCharacter({ season }: { season: Season }) {
         )}
         <path d="M110 142h20v28h-20z" fill={SKIN_SHADE} />
         <Torso season={season} />
+        <Details />
         <Arm side="left" outfit={outfit} />
         <Arm side="right" outfit={outfit} />
         {season === "winter" && (
@@ -247,6 +300,11 @@ export function AnimeCharacter({ season }: { season: Season }) {
             </g>
           </g>
           <g className="c-features">
+            <path
+              d="M77 90q20 3 34-14 6 14 17 18 4-12 2-22 14 14 32 18l1-12q-18-34-43-34-34 0-43 46z"
+              fill={SKIN_SHADE}
+              opacity=".45"
+            />
             <g opacity=".5" fill="#ff7f8e">
               <ellipse cx="87" cy="121" rx="9" ry="4.5" />
               <ellipse cx="153" cy="121" rx="9" ry="4.5" />
@@ -264,11 +322,28 @@ export function AnimeCharacter({ season }: { season: Season }) {
                     <ellipse cx={x} cy="103" rx="4.5" ry="7" fill="#10162e" />
                     <circle cx={x + 3.5} cy="96.5" r="3.6" fill="#fff" />
                     <circle cx={x - 3.5} cy="111" r="1.9" fill="#fff" />
+                    <path
+                      d={`M${x + 4} 108l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z`}
+                      fill="#e7ffff"
+                    />
                   </g>
                   <path
                     d={`M${x - 15} 96q15-20 30-1`}
                     stroke={INK}
                     strokeWidth="4.5"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d={x < 120 ? `M${x - 13} 93l-6-3` : `M${x + 13} 93l6-3`}
+                    stroke={INK}
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d={`M${x - 7} 122q7 3 14 0`}
+                    stroke={INK}
+                    strokeOpacity=".45"
+                    strokeWidth="1.5"
                     strokeLinecap="round"
                   />
                 </g>
@@ -305,12 +380,28 @@ export function AnimeCharacter({ season }: { season: Season }) {
               strokeLinejoin="round"
             />
             <path
-              d="M88 52q22-19 50-14"
-              stroke="#9d86d6"
-              strokeWidth="4"
-              strokeLinecap="round"
-              opacity=".65"
+              d="M70 96q-9 28 5 49 0-20 8-31zM170 96q9 28-5 49 0-20-8-31z"
+              fill={`url(#${hair})`}
+              stroke={INK}
+              strokeWidth="2"
+              strokeLinejoin="round"
             />
+            <path
+              d="M80 63l9-9 3 6 12-14 3 7 15-12 4 8 16-6 1 7 14 3"
+              stroke="#b9a2f2"
+              strokeWidth="3.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              opacity=".7"
+            />
+            <path
+              d="M96 74q-1 13-9 22M126 62q9 11 10 27M146 60q12 12 13 28"
+              stroke="#0f0b18"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              opacity=".7"
+            />
+            {season !== "winter" && <HairClip season={season} />}
           </g>
           {season === "rain" && (
             <path
