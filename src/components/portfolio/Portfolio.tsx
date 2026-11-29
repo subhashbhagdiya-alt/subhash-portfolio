@@ -1,16 +1,42 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { seasonForMonth, type Season, type SeasonChoice } from "@/lib/season";
 import { readSetting, writeSetting } from "@/lib/storage";
-import { Companion } from "./character/Companion";
+import { Guide } from "./character/Guide";
 import { HeroCharacter } from "./character/HeroCharacter";
-import { profile } from "./data";
+import { certificates, experience, profile, projects, qualifications } from "./data";
+import { guideStops } from "./guide/script";
 import { Header } from "./Header";
+import { Icon, type IconName } from "./Icon";
 import { Logo } from "./Logo";
 import { SeasonBackground } from "./SeasonBackground";
 import { About, Certificates, Journey, Qualifications } from "./sections/Background";
 import { Contact } from "./sections/Contact";
 import { Person, Skills } from "./sections/Personal";
 import { Projects } from "./sections/Projects";
+import { useActiveSection } from "./useActiveSection";
+
+/** Shortcuts under the hero. Every figure is counted from data.ts. */
+const glance: { href: string; icon: IconName; label: string; value: string }[] = [
+  {
+    href: "#qualification",
+    icon: "cap",
+    label: qualifications[0]!.title,
+    value: qualifications[0]!.status ?? qualifications[0]!.type,
+  },
+  {
+    href: "#qualification",
+    icon: "tool",
+    label: experience[0]!.role,
+    value: `${experience[0]!.duration} of experience`,
+  },
+  { href: "#projects", icon: "rocket", label: "Projects", value: `${projects.length} to explore` },
+  {
+    href: "#certificates",
+    icon: "badge",
+    label: "Certificates",
+    value: `${certificates.length} listed`,
+  },
+];
 
 function useReducedMotion() {
   const [reduced, setReduced] = useState(false);
@@ -71,10 +97,15 @@ export function Portfolio() {
   const { season, choice, autoSeason, pick } = useSeason();
   const reduced = useReducedMotion();
   const [showTop, setShowTop] = useState(false);
+  const section = useActiveSection();
+  const [tourStep, setTourStep] = useState<number | null>(null);
+  const goToStep = useCallback((next: number | null) => {
+    setTourStep(next === null ? null : Math.max(0, Math.min(guideStops.length - 1, next)));
+  }, []);
   useReveal();
 
   useEffect(() => {
-    const onScroll = () => setShowTop(window.scrollY > 600);
+    const onScroll = () => setShowTop(window.scrollY > window.innerHeight * 0.6);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -90,7 +121,7 @@ export function Portfolio() {
         Skip to content
       </a>
       <SeasonBackground season={season} reduced={reduced} />
-      <Header choice={choice} autoSeason={autoSeason} onSeason={pick} />
+      <Header choice={choice} autoSeason={autoSeason} onSeason={pick} active={section} />
 
       <main id="main">
         <section
@@ -135,8 +166,26 @@ export function Portfolio() {
             </div>
           </div>
           <div className="order-1 lg:order-2">
-            <HeroCharacter season={season} reduced={reduced} />
+            <HeroCharacter season={season} reduced={reduced} onTour={() => goToStep(0)} />
           </div>
+          <ul className="rise order-3 col-span-full mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+            {glance.map((item) => (
+              <li key={item.label}>
+                <a
+                  href={item.href}
+                  className="glass tone cap flex h-full flex-col items-start gap-3 rounded-2xl p-4 transition-transform hover:-translate-y-1 sm:flex-row sm:items-center"
+                >
+                  <span className="card-icon">
+                    <Icon name={item.icon} />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block font-display font-bold leading-tight">{item.label}</span>
+                    <span className="mt-1 block text-sm text-muted-foreground">{item.value}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <About />
@@ -161,12 +210,19 @@ export function Portfolio() {
         </div>
       </footer>
 
-      <Companion season={season} reduced={reduced} />
+      <Guide
+        season={season}
+        reduced={reduced}
+        section={section}
+        step={tourStep}
+        onStep={goToStep}
+        pastHero={showTop}
+      />
       <a
         href="#home"
         aria-label="Back to top"
         tabIndex={showTop ? 0 : -1}
-        className={`glass fixed bottom-4 right-4 z-30 grid size-12 place-items-center rounded-full transition-all ${showTop ? "opacity-100" : "pointer-events-none translate-y-4 opacity-0"}`}
+        className={`${tourStep === null ? "" : "max-sm:hidden"} glass fixed bottom-4 right-4 z-30 grid size-12 place-items-center rounded-full transition-all ${showTop ? "opacity-100" : "pointer-events-none translate-y-4 opacity-0"}`}
       >
         ↑
       </a>

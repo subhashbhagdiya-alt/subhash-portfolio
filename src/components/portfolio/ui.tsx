@@ -1,12 +1,17 @@
 import type { ReactNode } from "react";
+import { Icon, type IconName } from "./Icon";
 
 export function Section({
   id,
   title,
+  intro,
+  icon,
   children,
 }: {
   id: string;
   title: string;
+  intro: string;
+  icon: IconName;
   children: ReactNode;
 }) {
   return (
@@ -15,12 +20,18 @@ export function Section({
       aria-labelledby={`${id}-h`}
       className="mx-auto max-w-6xl scroll-mt-24 px-5 py-16 sm:py-24"
     >
-      <h2
-        id={`${id}-h`}
-        className="mb-10 font-display text-3xl font-bold tracking-tight sm:text-5xl"
-      >
-        {title}
-      </h2>
+      <header className="mb-10 flex items-start gap-4">
+        <span className="section-badge mt-1">
+          <Icon name={icon} className="size-6" />
+        </span>
+        <div className="min-w-0">
+          <h2 id={`${id}-h`} className="font-display text-3xl font-extrabold sm:text-5xl">
+            {title}
+          </h2>
+          <span aria-hidden="true" className="brush" />
+          <p className="mt-3 max-w-xl text-muted-foreground">{intro}</p>
+        </div>
+      </header>
       <div className="reveal">{children}</div>
     </section>
   );
@@ -28,20 +39,27 @@ export function Section({
 
 /** Click or press Enter to show details. Uses <details>, so it works before scripts load. */
 export function ExpandableCard({
+  icon,
   kicker,
   title,
   subtitle,
   children,
 }: {
+  icon?: IconName;
   kicker?: string;
   title: string;
   subtitle?: string;
   children: ReactNode;
 }) {
   return (
-    <details className="expand glass group self-start rounded-3xl open:shadow-[var(--shadow-neon)]">
+    <details className="expand glass tone cap group self-start rounded-3xl open:shadow-[var(--shadow-neon)]">
       <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-3xl p-6">
-        <span className="block min-w-0">
+        {icon && (
+          <span className="card-icon">
+            <Icon name={icon} />
+          </span>
+        )}
+        <span className="block min-w-0 flex-1">
           {kicker && <span className="mb-2 block text-sm text-primary">{kicker}</span>}
           <span role="heading" aria-level={3} className="block font-display text-xl font-bold">
             {title}

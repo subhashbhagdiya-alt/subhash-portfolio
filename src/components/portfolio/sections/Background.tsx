@@ -10,11 +10,21 @@ import { Bullets, ExpandableCard, Facts, Section } from "../ui";
 
 export function About() {
   return (
-    <Section id="about" title="A student building with curiosity.">
+    <Section
+      id="about"
+      icon="about"
+      title="A student building with curiosity."
+      intro="What I enjoy, what I’m making and where I want to go."
+    >
       <p className="mb-8 max-w-2xl text-lg leading-relaxed text-muted-foreground">{aboutIntro}</p>
       <div className="grid gap-5 md:grid-cols-3">
-        {aboutTopics.map((topic) => (
-          <ExpandableCard key={topic.title} title={topic.title} subtitle={topic.hint}>
+        {aboutTopics.map((topic, i) => (
+          <ExpandableCard
+            key={topic.title}
+            icon={(["heart", "rocket", "spark"] as const)[i % 3]}
+            title={topic.title}
+            subtitle={topic.hint}
+          >
             <Bullets items={topic.points} />
           </ExpandableCard>
         ))}
@@ -25,10 +35,21 @@ export function About() {
 
 export function Qualifications() {
   return (
-    <Section id="qualification" title="Education and training.">
+    <Section
+      id="qualification"
+      icon="cap"
+      title="Education and training."
+      intro="School, college, vocational training and time on the job."
+    >
       <div className="grid gap-5 md:grid-cols-2">
         {qualifications.map((q) => (
-          <ExpandableCard key={q.id} kicker={q.type} title={q.title} subtitle={q.course}>
+          <ExpandableCard
+            key={q.id}
+            icon={q.type.startsWith("Vocational") ? "tool" : q.type === "Degree" ? "cap" : "book"}
+            kicker={q.status ? `${q.type}, ${q.status.toLowerCase()}` : q.type}
+            title={q.title}
+            subtitle={q.course}
+          >
             <Facts
               items={[
                 ["Institute", q.institute],
@@ -51,6 +72,7 @@ export function Qualifications() {
         {experience.map((job) => (
           <ExpandableCard
             key={job.id}
+            icon="tool"
             kicker={job.duration}
             title={job.role}
             subtitle={job.company}
@@ -88,10 +110,15 @@ export function Journey() {
 
 export function Certificates() {
   return (
-    <Section id="certificates" title="Certificates.">
+    <Section
+      id="certificates"
+      icon="badge"
+      title="Certificates."
+      intro="Online courses I have certificates for."
+    >
       <div className="grid gap-5 md:grid-cols-2">
         {certificates.map((c) => (
-          <ExpandableCard key={c.id} kicker={c.issuer} title={c.title}>
+          <ExpandableCard key={c.id} icon="badge" kicker={c.issuer} title={c.title}>
             <Facts
               items={[
                 ["Issued through", c.issuer],

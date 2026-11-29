@@ -95,7 +95,10 @@ function ContactForm() {
   }
 
   return (
-    <form onSubmit={submit} className="glass relative overflow-hidden rounded-3xl p-6 sm:p-10">
+    <form
+      onSubmit={submit}
+      className="glass tone cap relative overflow-hidden rounded-3xl p-6 sm:p-10"
+    >
       <p className="mb-6 max-w-xl text-lg text-muted-foreground">
         Have an idea, a question or a project to talk about? Send me a message.
       </p>
@@ -168,10 +171,15 @@ function ContactForm() {
 
 export function Contact() {
   return (
-    <Section id="contact" title="Let’s connect.">
+    <Section
+      id="contact"
+      icon="mail"
+      title="Let’s connect."
+      intro="Use the form, or write to me by email."
+    >
       <div className="grid gap-5 lg:grid-cols-[1.2fr_.8fr]">
         <ContactForm />
-        <div className="glass rounded-3xl p-6 sm:p-9">
+        <div className="glass tone cap rounded-3xl p-6 sm:p-9">
           <h3 className="font-display text-xl font-bold">Other ways to connect</h3>
           <p className="mt-5 break-words font-semibold">
             <a href={mailto} className="text-primary hover:underline">
