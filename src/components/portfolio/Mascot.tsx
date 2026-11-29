@@ -115,13 +115,16 @@ export function Mascot({ reduced, season }: { reduced: boolean; season: Season }
                 {season === "rain" && <path d="M32 48q28-18 56 0l-4 5q-24-12-48 0z" fill="#f2c45b"/>}
               </g>
               <g className="m-head">
-                <path d="M38 27q1-20 23-20 23 0 24 24l-5 13H40z" fill="#25202a"/>
+                <path d="M37 32 30 18l14 6L48 7l9 13 9-15 4 16 14-9-4 18 8 8-13 2H40z" fill="#25202a"/>
                 <path d="M42 27q1-16 19-16 18 0 20 17l-3 19q-4 17-19 17T41 47z" fill="url(#faceShade)"/>
-                <path d="M40 30q-2-20 20-23 22 0 26 19-12-8-23-8-10 9-23 12z" fill="#211d26"/>
+                <path d="M39 29q-4-19 18-23 21-3 29 17l-8-3-5 12-6-9-8 9-3-9-8 9-4-7z" fill="#211d26"/>
                 <path d="M47 34q5-3 9 0m10 0q5-3 9 0" stroke="#53382e" strokeWidth="2" strokeLinecap="round" fill="none"/>
                 <g ref={pupils}>
-                  <ellipse cx="52" cy="39" rx="2.4" ry="3.2" fill="#252b39"/><ellipse cx="70" cy="39" rx="2.4" ry="3.2" fill="#252b39"/>
-                  <circle cx="53" cy="38" r=".8" fill="white"/><circle cx="71" cy="38" r=".8" fill="white"/>
+                  <path d="M44 37q7-8 15 0-1 10-7.5 10T44 37zm18 0q7-8 15 0-1 10-7.5 10T62 37z" fill="#fff"/>
+                  <ellipse cx="52" cy="40" rx="3.6" ry="5.2" fill="#36b8d5"/><ellipse cx="70" cy="40" rx="3.6" ry="5.2" fill="#36b8d5"/>
+                  <ellipse cx="52" cy="41" rx="2" ry="3.3" fill="#172b4d"/><ellipse cx="70" cy="41" rx="2" ry="3.3" fill="#172b4d"/>
+                  <circle cx="53.2" cy="37.8" r="1.5" fill="white"/><circle cx="71.2" cy="37.8" r="1.5" fill="white"/>
+                  <path d="M43 35q8-7 17 0m1 0q9-7 17 0" fill="none" stroke="#211d26" strokeWidth="2.8" strokeLinecap="round"/>
                 </g>
                 <path d="M61 40l-2 7 4 1" fill="none" stroke="#a96d55" strokeWidth="1.4" strokeLinecap="round"/>
                 <path d="M55 53q6 5 12 0" fill="none" stroke="#8e4c4b" strokeWidth="1.8" strokeLinecap="round"/>
