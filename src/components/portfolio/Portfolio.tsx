@@ -4,7 +4,7 @@ import { Mascot } from "./Mascot";
 import { projects, skills, type Category, type Project } from "./data";
 import { seasonForMonth, type Season, type SeasonChoice } from "@/lib/season";
 
-const NAV = [["About", "about"], ["Skills", "skills"], ["Projects", "projects"], ["Journey", "journey"], ["Contact", "contact"]] as const;
+const NAV = [["About", "about"], ["Qualification", "qualification"], ["Certificates", "certificates"], ["Projects", "projects"], ["Person", "person"], ["Skills", "skills"], ["Contact", "contact"]] as const;
 const FILTERS: ("All" | Category)[] = ["All", "AI", "Web", "App", "Education", "Gaming"];
 const SEASONS: { id: SeasonChoice; label: string; icon: string }[] = [
   { id: "auto", label: "Auto", icon: "◎" }, { id: "summer", label: "Summer", icon: "☀" },
@@ -92,7 +92,7 @@ export function Portfolio() {
 
       <header className="fixed inset-x-0 top-0 z-40 px-3 pt-3">
         <nav aria-label="Main" className="glass mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-2xl px-4 py-2.5">
-          <a href="#top" className="flex shrink-0 items-center gap-2 font-display font-bold"><Logo className="size-8" /><span>Subhash</span></a>
+          <a href="#top" className="flex shrink-0 items-center gap-2 font-display font-bold"><Logo className="size-8" /><span>Baby</span></a>
           <ul className="hidden gap-6 text-sm text-muted-foreground lg:flex">
             {NAV.map(([l, id]) => <li key={id}><a href={`#${id}`} className="transition-colors hover:text-foreground">{l}</a></li>)}
           </ul>
@@ -120,7 +120,7 @@ export function Portfolio() {
               <span className="glass absolute -bottom-1 -right-1 grid size-9 place-items-center rounded-full"><Logo className="size-6" /></span>
             </div>
           </div>
-          <p className="rise mb-4 text-sm font-semibold uppercase tracking-[0.35em] text-primary">Hello, I’m Subhash 👋</p>
+          <p className="rise mb-4 text-sm font-semibold uppercase tracking-[0.35em] text-primary">Hello, I’m Baby 👋</p>
           <h1 className="rise font-display text-5xl font-extrabold leading-[0.95] tracking-tight sm:text-7xl lg:text-8xl" style={{ animationDelay: ".15s" }}>
             I turn ideas into <span className="text-neon">digital projects</span>.
           </h1>
@@ -142,6 +142,72 @@ export function Portfolio() {
                 <li className="flex gap-2"><span className="text-primary">✦</span>Working with Computers and Devices</li>
                 <li className="flex gap-2"><span className="text-primary">✦</span>Working and Collaborating Online</li>
               </ul>
+            </div>
+          </div>
+        </Section>
+
+
+        <Section id="qualification" eyebrow="Qualification" title="Education & professional training.">
+          <div className="grid gap-5 md:grid-cols-2">
+            <details className="glass group rounded-3xl p-6 open:shadow-[var(--shadow-neon)]">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4">
+                <div><p className="text-xs uppercase tracking-widest text-primary">Vocational qualification</p><h3 className="mt-2 font-display text-2xl font-bold">ITI — MRAC</h3><p className="mt-1 text-sm text-muted-foreground">Mechanic Refrigeration & Air Conditioning</p></div>
+                <span className="text-2xl text-primary transition-transform group-open:rotate-45">＋</span>
+              </summary>
+              <div className="mt-5 border-t border-border pt-4 text-sm leading-relaxed text-muted-foreground">
+                <p>Trade-focused technical education covering refrigeration and air-conditioning systems, their components, servicing concepts and practical fundamentals.</p>
+                <p className="mt-3 text-xs">Completion year and institute details have not been provided yet.</p>
+              </div>
+            </details>
+            <details className="glass group rounded-3xl p-6 open:shadow-[var(--shadow-neon)]">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4">
+                <div><p className="text-xs uppercase tracking-widest text-primary">Skill development</p><h3 className="mt-2 font-display text-2xl font-bold">Tata Strive — TSEC</h3><p className="mt-1 text-sm text-muted-foreground">Skill Development Training</p></div>
+                <span className="text-2xl text-primary transition-transform group-open:rotate-45">＋</span>
+              </summary>
+              <div className="mt-5 border-t border-border pt-4 text-sm leading-relaxed text-muted-foreground">
+                <p>Skill-development training through the Tata Strive TSEC programme.</p>
+                <p className="mt-3 text-xs">Training dates and detailed module list have not been provided yet.</p>
+              </div>
+            </details>
+          </div>
+        </Section>
+
+        <Section id="certificates" eyebrow="Certificates" title="Courses & learning records.">
+          <div className="grid gap-5 md:grid-cols-2">
+            {[
+              ["Working with Computers and Devices", "LinkedIn Learning", "Digital confidence, computer fundamentals and working effectively with devices."],
+              ["Working and Collaborating Online", "LinkedIn Learning", "Online collaboration and productive ways of working with people and digital tools."],
+            ].map(([name, issuer, description]) => (
+              <details key={name} className="glass group rounded-3xl p-6 open:shadow-[var(--shadow-neon)]">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4">
+                  <div><p className="text-xs uppercase tracking-widest text-primary">{issuer}</p><h3 className="mt-2 font-display text-xl font-bold">{name}</h3><p className="mt-1 text-sm text-muted-foreground">Learning certificate</p></div>
+                  <span className="text-2xl text-primary transition-transform group-open:rotate-45">＋</span>
+                </summary>
+                <div className="mt-5 border-t border-border pt-4 text-sm leading-relaxed text-muted-foreground">
+                  <p>{description}</p>
+                  <p className="mt-3 text-xs">Certificate ID, issue date and public credential link are not on file yet.</p>
+                </div>
+              </details>
+            ))}
+          </div>
+        </Section>
+
+        <Section id="person" eyebrow="Personal profile" title="A little more about me.">
+          <div className="grid gap-5 md:grid-cols-[1.2fr_.8fr]">
+            <div className="glass rounded-3xl p-7 sm:p-9">
+              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">Profile</p>
+              <h3 className="mt-3 font-display text-4xl font-extrabold">Baby</h3>
+              <p className="mt-2 text-lg text-muted-foreground">Student · Aspiring digital creator</p>
+              <p className="mt-5 max-w-2xl leading-relaxed text-muted-foreground">I enjoy learning new skills and turning practical ideas into useful digital experiences. My interests include AI-powered tools, websites, apps, education and creative technology.</p>
+            </div>
+            <div className="glass rounded-3xl p-7">
+              <h3 className="font-display text-xl font-bold">Quick details</h3>
+              <dl className="mt-5 space-y-4 text-sm">
+                <div><dt className="text-muted-foreground">Name</dt><dd className="mt-1 font-semibold">Baby</dd></div>
+                <div><dt className="text-muted-foreground">Current focus</dt><dd className="mt-1 font-semibold">Learning & building projects</dd></div>
+                <div><dt className="text-muted-foreground">Email</dt><dd className="mt-1 break-all font-semibold"><a className="text-primary hover:underline" href="mailto:subhash14551221@gmail.com">subhash14551221@gmail.com</a></dd></div>
+                <div><dt className="text-muted-foreground">Interests</dt><dd className="mt-1 font-semibold">AI · Web · Apps · Education</dd></div>
+              </dl>
             </div>
           </div>
         </Section>
@@ -212,7 +278,7 @@ export function Portfolio() {
 
       <footer className="border-t border-border px-5 py-10">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 text-sm text-muted-foreground sm:flex-row">
-          <div className="flex items-center gap-2"><Logo className="size-6" /><span>Subhash | Digital Portfolio</span></div>
+          <div className="flex items-center gap-2"><Logo className="size-6" /><span>Baby | Digital Portfolio</span></div>
           <p>Building Ideas Into Digital Experiences · © {new Date().getFullYear()}</p>
         </div>
       </footer>
