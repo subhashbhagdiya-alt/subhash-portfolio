@@ -47,6 +47,48 @@ export function Portfolio() {
   const [menu, setMenu] = useState(false);
   const [showTop, setShowTop] = useState(false);
   const [autoSeason, setAutoSeason] = useState<Season>("winter");
+  const [contactSending, setContactSending] = useState(false);
+  const [contactStatus, setContactStatus] = useState<{ type: "success" | "error"; message: string } | null>(null);
+
+  async function handleContactSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    if (String(data.get("website") ?? "").trim()) return;
+    const name = String(data.get("name") ?? "").trim();
+    const email = String(data.get("email") ?? "").trim();
+    const message = String(data.get("message") ?? "").trim();
+    const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+    const supabaseKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+
+    if (!supabaseUrl || !supabaseKey) {
+      setContactStatus({ type: "error", message: "Contact form is temporarily unavailable. Please email directly." });
+      return;
+    }
+
+    setContactSending(true);
+    setContactStatus(null);
+    try {
+      const response = await fetch(`${supabaseUrl}/rest/v1/contact_messages`, {
+        method: "POST",
+        headers: {
+          apikey: supabaseKey,
+          Authorization: `Bearer ${supabaseKey}`,
+          "Content-Type": "application/json",
+          Prefer: "return=minimal",
+        },
+        body: JSON.stringify({ name, email, message }),
+      });
+      if (!response.ok) throw new Error("Contact submission failed");
+      form.reset();
+      setContactStatus({ type: "success", message: "Message sent successfully. Thank you for reaching out!" });
+    } catch {
+      setContactStatus({ type: "error", message: "Message could not be sent. Please try again or email directly." });
+    } finally {
+      setContactSending(false);
+    }
+  }
+
   const dialog = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -264,14 +306,39 @@ export function Portfolio() {
         </Section>
 
         <Section id="contact" eyebrow="Contact" title="Let's connect.">
-          <div className="glass rounded-3xl p-7 sm:p-10">
-            <p className="max-w-xl text-lg text-muted-foreground">Have an idea, a question or a project to talk about? Send me an email.</p>
-            <dl className="mt-8 grid gap-4 sm:grid-cols-3">
-              <div className="rounded-2xl border border-primary/40 bg-primary/5 p-5"><dt className="text-sm font-semibold">Email</dt><dd className="mt-1 break-all text-sm"><a href="mailto:subhash14551221@gmail.com" className="text-primary hover:underline">subhash14551221@gmail.com</a></dd></div>
+          <div className="grid gap-5 lg:grid-cols-[1.2fr_.8fr]">
+            <form onSubmit={handleContactSubmit} className="glass rounded-3xl p-7 sm:p-10">
+              <p className="mb-6 max-w-xl text-lg text-muted-foreground">Have an idea, a question or a project to talk about? Send me a message.</p>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <label className="grid gap-2 text-sm font-medium">Your name
+                  <input name="name" required minLength={2} maxLength={80} autoComplete="name" className="rounded-xl border border-border bg-background/70 px-4 py-3 outline-none focus:border-primary" placeholder="Your name" />
+                </label>
+                <label className="grid gap-2 text-sm font-medium">Email address
+                  <input name="email" type="email" required maxLength={254} autoComplete="email" className="rounded-xl border border-border bg-background/70 px-4 py-3 outline-none focus:border-primary" placeholder="you@example.com" />
+                </label>
+              </div>
+              <label className="mt-4 grid gap-2 text-sm font-medium">Message
+                <textarea name="message" required minLength={10} maxLength={3000} rows={5} className="resize-y rounded-xl border border-border bg-background/70 px-4 py-3 outline-none focus:border-primary" placeholder="Write your message..." />
+              </label>
+              <div aria-hidden="true" className="pointer-events-none absolute -left-[10000px] h-px w-px overflow-hidden">
+                <label>Leave this field empty<input name="website" tabIndex={-1} autoComplete="off" /></label>
+              </div>
+              <button type="submit" disabled={contactSending} className="mt-5 rounded-full bg-[image:var(--gradient-neon)] px-7 py-3 font-semibold text-primary-foreground shadow-[var(--shadow-neon)] disabled:cursor-not-allowed disabled:opacity-60">
+                {contactSending ? "Sending..." : "Send message"}
+              </button>
+              {contactStatus && <p role="status" aria-live="polite" className={`mt-4 text-sm ${contactStatus.type === "success" ? "text-live" : "text-destructive"}`}>{contactStatus.message}</p>}
+            </form>
+            <div className="glass rounded-3xl p-7 sm:p-9">
+              <h3 className="font-display text-xl font-bold">Other ways to connect</h3>
+              <div className="mt-5 rounded-2xl border border-primary/40 bg-primary/5 p-5">
+                <p className="text-sm font-semibold">Email</p>
+                <a href="mailto:subhash14551221@gmail.com" className="mt-1 block break-all text-sm text-primary hover:underline">subhash14551221@gmail.com</a>
+              </div>
               {["LinkedIn", "GitHub"].map((c) => (
-                <div key={c} className="rounded-2xl border border-dashed border-border p-5"><dt className="text-sm font-semibold">{c}</dt><dd className="mt-1 text-sm text-muted-foreground">Coming soon</dd></div>
+                <div key={c} className="mt-4 rounded-2xl border border-dashed border-border p-5"><p className="text-sm font-semibold">{c}</p><p className="mt-1 text-sm text-muted-foreground">Coming soon</p></div>
               ))}
-            </dl>
+              <p className="mt-5 text-xs text-muted-foreground">Your message is stored securely and is not publicly readable.</p>
+            </div>
           </div>
         </Section>
       </main>
