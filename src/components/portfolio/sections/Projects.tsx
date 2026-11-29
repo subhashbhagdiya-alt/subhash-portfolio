@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { projects, type Category, type Project } from "../data";
+import { Icon, type IconName } from "../Icon";
 import { Bullets, Section } from "../ui";
 
 const FILTERS: ("All" | Category)[] = ["All", "AI", "Web", "App", "Education", "Gaming"];
@@ -11,6 +12,25 @@ const toneClass: Record<Project["tone"], string> = {
   planning: "text-planning border-planning/40 bg-planning/10",
   soon: "text-soon border-soon/40 bg-soon/10",
 };
+
+const categoryIcon: Record<Category, IconName> = {
+  AI: "spark",
+  Web: "globe",
+  App: "phone",
+  Education: "book",
+  Gaming: "game",
+};
+
+/** Patterned banner in the colour of the project's status. */
+function Cover({ project }: { project: Project }) {
+  return (
+    <span aria-hidden="true" className={`cover ${toneClass[project.tone]}`}>
+      <span className="cover-icon">
+        <Icon name={categoryIcon[project.categories[0]!]} className="size-8" />
+      </span>
+    </span>
+  );
+}
 
 function Status({ project }: { project: Project }) {
   return (
@@ -103,7 +123,12 @@ export function Projects() {
   const list = filter === "All" ? projects : projects.filter((p) => p.categories.includes(filter));
 
   return (
-    <Section id="projects" title="Things I’m building.">
+    <Section
+      id="projects"
+      icon="rocket"
+      title="Things I’m building."
+      intro="Each card shows its real stage. Open one for features and progress."
+    >
       <div role="group" aria-label="Filter projects" className="mb-8 flex flex-wrap gap-2">
         {FILTERS.map((f) => (
           <button
@@ -124,8 +149,9 @@ export function Projects() {
               type="button"
               onClick={() => setOpen(p)}
               aria-haspopup="dialog"
-              className="glass flex h-full w-full flex-col rounded-3xl p-6 text-left transition-all hover:-translate-y-1 hover:shadow-[var(--shadow-neon)]"
+              className="glass cap flex h-full w-full flex-col overflow-hidden rounded-3xl p-6 text-left transition-all hover:-translate-y-1 hover:shadow-[var(--shadow-neon)]"
             >
+              <Cover project={p} />
               <Status project={p} />
               <span className="mt-4 block font-display text-2xl font-bold">{p.title}</span>
               <span className="mt-2 block flex-1 text-sm text-muted-foreground">{p.summary}</span>

@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 
 import { AnimeCharacter } from "@/components/portfolio/character/AnimeCharacter";
 import { certificates, nav, projects, qualifications } from "@/components/portfolio/data";
+import { guideStops } from "@/components/portfolio/guide/script";
 import { Portfolio } from "@/components/portfolio/Portfolio";
 
 describe("Portfolio", () => {
@@ -40,6 +41,14 @@ describe("Portfolio", () => {
       renderToString(<AnimeCharacter season={season} />),
     );
     expect(new Set(looks).size).toBe(3);
+  });
+
+  it("guides visitors through every section after the hero, in page order", () => {
+    expect(guideStops.map((stop) => stop.id)).toEqual(nav.slice(1).map((item) => item.id));
+  });
+
+  it("offers the guided tour from the first screen", () => {
+    expect(html).toContain("Take the tour");
   });
 
   it("keeps project ids unique", () => {
