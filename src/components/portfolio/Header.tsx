@@ -10,42 +10,16 @@ const SEASONS: { id: SeasonChoice; label: string; icon: string }[] = [
   { id: "rain", label: "Rain", icon: "☂" },
 ];
 
-/** The last section whose top has passed the upper third of the screen. */
-function useActiveSection() {
-  const [active, setActive] = useState<string>(nav[0].id);
-  useEffect(() => {
-    const update = () => {
-      const atEnd =
-        window.scrollY > 0 &&
-        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-      let current: string = nav[0].id;
-      for (const { id } of nav) {
-        const el = document.getElementById(id);
-        if (el && (atEnd || el.getBoundingClientRect().top <= window.innerHeight * 0.35))
-          current = id;
-      }
-      setActive(current);
-    };
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
-  }, []);
-  return active;
-}
-
 type Props = {
   choice: SeasonChoice;
   autoSeason: Season;
   onSeason: (choice: SeasonChoice) => void;
+  /** The section currently on screen. */
+  active: string;
 };
 
-export function Header({ choice, autoSeason, onSeason }: Props) {
+export function Header({ choice, autoSeason, onSeason, active }: Props) {
   const [menu, setMenu] = useState(false);
-  const active = useActiveSection();
 
   useEffect(() => {
     if (!menu) return;
@@ -72,7 +46,7 @@ export function Header({ choice, autoSeason, onSeason }: Props) {
     <header className="fixed inset-x-0 top-0 z-40 px-3 pt-3">
       <nav
         aria-label="Main"
-        className="glass mx-auto flex max-w-6xl items-center justify-between gap-2 rounded-2xl px-3 py-2.5 sm:px-4"
+        className="glass relative mx-auto flex max-w-6xl items-center justify-between gap-2 rounded-2xl px-3 py-2.5 sm:px-4"
       >
         <a href="#home" className="flex shrink-0 items-center gap-2 font-display font-bold">
           <Logo className="size-8" />
@@ -112,6 +86,7 @@ export function Header({ choice, autoSeason, onSeason }: Props) {
             <span aria-hidden="true">{menu ? "✕" : "☰"}</span>
           </button>
         </div>
+        <span aria-hidden="true" className="scroll-progress" />
       </nav>
       {menu && (
         <ul

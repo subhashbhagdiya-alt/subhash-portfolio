@@ -9,7 +9,9 @@ const CAPTION: Record<Season, string> = {
   winter: "Wrapped up for winter",
 };
 
-export function HeroCharacter({ season, reduced }: { season: Season; reduced: boolean }) {
+type Props = { season: Season; reduced: boolean; onTour: () => void };
+
+export function HeroCharacter({ season, reduced, onTour }: Props) {
   const stage = useRef<HTMLButtonElement>(null);
   const timer = useRef<number>(undefined);
   const [waving, setWaving] = useState(false);
@@ -52,13 +54,23 @@ export function HeroCharacter({ season, reduced }: { season: Season; reduced: bo
 
   return (
     <figure className="mx-auto flex flex-col items-center">
+      <div className="bubble hero-bubble mb-3 max-w-[17rem] text-center">
+        <p className="text-sm">I’m your guide. Want to see around?</p>
+        <button
+          type="button"
+          onClick={onTour}
+          className="mt-2 rounded-full bg-primary px-4 py-1.5 text-xs font-bold text-primary-foreground transition-transform hover:scale-105"
+        >
+          Take the tour
+        </button>
+      </div>
       <button
         ref={stage}
         type="button"
         onClick={wave}
         aria-label="Say hello to the character"
         data-testid="hero-character"
-        className={`hero-stage relative h-48 w-36 rounded-[45%_45%_2rem_2rem] sm:h-80 sm:w-60 lg:h-[28rem] lg:w-80 ${waving ? "is-waving" : ""}`}
+        className={`hero-stage relative h-44 w-32 rounded-[45%_45%_2rem_2rem] sm:h-80 sm:w-60 lg:h-[min(25rem,44svh)] lg:w-72 ${waving ? "is-waving" : ""}`}
       >
         <span aria-hidden="true" className="hero-halo" />
         <span className="hero-figure">
