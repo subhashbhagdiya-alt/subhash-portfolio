@@ -173,3 +173,18 @@ body { font-family: var(--font-sans); }
 @keyframes m-swing { from { transform: rotate(-18deg); } to { transform: rotate(18deg); } }
 @keyframes m-wave { from { transform: rotate(-20deg); } to { transform: rotate(-150deg); } }
 @keyframes m-hop { 40% { transform: translateY(-14px); } }
+
+/* Human companion */
+.human-buddy { transform: scaleX(var(--face, 1)); transition: transform .3s ease; }
+.human-buddy .m-body { transform-origin: 60px 92px; animation: human-breathe 3.8s ease-in-out infinite; }
+.human-buddy .m-head { transform-origin: 60px 58px; animation: human-look 5s ease-in-out infinite; }
+.human-buddy .m-legs .m-leg-l { transform-origin: 50px 92px; }
+.human-buddy .m-legs .m-leg-r { transform-origin: 70px 92px; }
+.human-buddy.walking .m-leg-l { animation: human-step .42s ease-in-out infinite alternate; }
+.human-buddy.walking .m-leg-r { animation: human-step .42s ease-in-out infinite alternate-reverse; }
+.human-buddy.wave .m-body { animation: human-wave .28s ease-in-out 3 alternate; }
+@keyframes human-breathe { 50% { transform: translateY(-1px) scaleY(1.012); } }
+@keyframes human-look { 50% { transform: rotate(2deg) translateY(1px); } }
+@keyframes human-step { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+@keyframes human-wave { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+@media (prefers-reduced-motion: reduce) { .human-buddy, .human-buddy * { animation: none !important; transition: none !important; } }
