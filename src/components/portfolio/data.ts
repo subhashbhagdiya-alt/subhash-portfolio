@@ -26,7 +26,7 @@ export const nav = [
 ] as const;
 
 export const aboutIntro =
-  "I’m pursuing a B.A. and have one year of experience as an Assistant Technician. I also enjoy turning ideas into websites, apps and AI-powered tools.";
+  "I have ITI training in Mechanic Refrigeration & Air Conditioning and around one year of Assistant Technician experience. Alongside my B.A., I use AI tools to help plan, build and improve websites, apps and learning projects.";
 
 export const aboutTopics = [
   {
@@ -72,6 +72,7 @@ export const qualifications: Qualification[] = [
     course: "Bachelor of Arts",
     type: "Degree",
     status: "Pursuing",
+    details: ["Currently studying in the 3rd year."],
   },
   {
     id: "iti-mrac",
@@ -80,6 +81,8 @@ export const qualifications: Qualification[] = [
     course: "MRAC — Mechanic Refrigeration & Air Conditioning",
     type: "Vocational qualification",
     status: "Completed",
+    year: "2023",
+    details: ["Training in refrigeration and air conditioning servicing, maintenance and troubleshooting."],
   },
   {
     id: "tata-strive-tsec",
@@ -87,6 +90,7 @@ export const qualifications: Qualification[] = [
     institute: "Tata Strive",
     course: "TSEC",
     type: "Skill Development Training",
+    year: "2025",
   },
   {
     id: "class-12",
@@ -94,6 +98,7 @@ export const qualifications: Qualification[] = [
     course: "Higher Secondary",
     type: "School education",
     status: "Completed",
+    year: "2021",
   },
   {
     id: "class-10",
@@ -111,12 +116,15 @@ export const experience = [
     company: "Weartech Engineering Pvt. Ltd., Bhopal",
     duration: "1 year",
     duties: [
-      "AC installation and servicing (split, cassette and tower AC)",\n      "Refrigerator servicing and basic troubleshooting",\n      "Compressor replacement and gas charging",
+      "AC installation and servicing (split, cassette and tower AC)",
+      "Refrigerator servicing and basic troubleshooting",
+      "Compressor replacement and gas charging",
       "Troubleshooting and maintenance",
       "Customer handling",
       "Service coordination",
       "Documentation",
       "Team support",
+      "Preventive maintenance and basic fault diagnosis",
     ],
   },
 ];
@@ -272,6 +280,17 @@ export const projects: Project[] = [
 export type SkillGroup = { title: string; skills: { name: string; desc?: string }[] };
 
 export const skillGroups: SkillGroup[] = [
+  {
+    title: "Refrigeration & Air Conditioning",
+    skills: [
+      { name: "Split, cassette & tower AC servicing" },
+      { name: "AC installation and maintenance" },
+      { name: "Compressor replacement" },
+      { name: "Refrigerator servicing" },
+      { name: "Gas charging" },
+      { name: "Troubleshooting & basic fault diagnosis" },
+    ],
+  },
   {
     title: "Work and office",
     skills: [
