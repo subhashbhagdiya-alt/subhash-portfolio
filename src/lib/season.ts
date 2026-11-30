@@ -4,7 +4,7 @@ export type SeasonStyle = "spring" | "summer" | "autumn" | "rain" | "winter";
 
 export const SEASON_IDS: Season[] = [
   "spring", "summer", "autumn", "winter",
-  "vasant", "grishma", "varsha", "sharad", "hemant", "shishir",
+  "rain", "vasant", "grishma", "varsha", "sharad", "hemant", "shishir",
 ];
 
 /** Indian six-ritu calendar: month is 0-11. */
