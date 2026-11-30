@@ -93,7 +93,7 @@ export function Header({ choice, autoSeason, onSeason }: Props) {
               <button type="button" onClick={(event) => { onSeason("auto"); event.currentTarget.closest("details")?.removeAttribute("open"); }} aria-pressed={choice === "auto"} className="mb-3 w-full rounded-xl px-3 py-2 text-left text-sm hover:bg-secondary">◎ Auto · Current ritu ({autoSeason})</button>
               <p className="mb-1 px-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">4 Seasons</p>
               <div className="grid grid-cols-2 gap-1">
-                {FOUR_SEASONS.map(s => <button key={s.id} type="button" onClick={(event) => { onSeason(s.id); event.currentTarget.closest("details")?.removeAttribute("open"); }} aria-pressed={choice === s.id} className="rounded-xl px-2 py-2 text-left text-sm hover:bg-secondary">{s.icon} {s.label}</button>)}
+                {FOUR_SEASONS.map(s => <button key={s.id} type="button" onClick={(event) => { onSeason(s.id); event.currentTarget.closest("details")?.removeAttribute("open"); }} aria-pressed={choice === s.id} className={`rounded-xl px-2 py-2 text-left text-sm hover:bg-secondary ${choice === s.id ? "bg-secondary text-foreground" : ""}`}>{s.icon} {s.label}</button>)}
               </div>
               <p className="mb-1 mt-3 px-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">6 Indian Ritu</p>
               <div className="grid grid-cols-2 gap-1">
