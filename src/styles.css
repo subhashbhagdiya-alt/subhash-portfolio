@@ -110,8 +110,8 @@
     color-mix(in oklab, var(--primary) 60%, transparent);
 }
 
-/* Seasonal colour themes. :root holds the winter values and is also the default. */
-:root:has([data-season="summer"]) {
+\n:root:has([data-season="spring"]), :root:has([data-season="vasant"]) { --background: oklch(0.16 0.04 330); --card: oklch(0.26 0.05 330 / 0.5); --popover: oklch(0.2 0.045 330); --primary: oklch(0.84 0.13 340); --primary-foreground: oklch(0.17 0.04 330); --secondary: oklch(0.3 0.05 330); --muted: oklch(0.28 0.04 330); --muted-foreground: oklch(0.8 0.04 340); --accent: oklch(0.75 0.15 290); --ring: oklch(0.84 0.13 340); }\n:root:has([data-season="autumn"]), :root:has([data-season="sharad"]) { --background: oklch(0.16 0.04 65); --card: oklch(0.26 0.05 65 / 0.5); --popover: oklch(0.2 0.045 65); --primary: oklch(0.82 0.14 65); --primary-foreground: oklch(0.17 0.04 65); --secondary: oklch(0.3 0.05 65); --muted: oklch(0.28 0.04 65); --muted-foreground: oklch(0.8 0.04 65); --accent: oklch(0.72 0.16 35); --ring: oklch(0.82 0.14 65); }\n:root:has([data-season="hemant"]), :root:has([data-season="shishir"]) { --background: oklch(0.13 0.03 265); }\n\n/* Seasonal colour themes. :root holds the winter values and is also the default. */
+:root:has([data-season="summer"]), :root:has([data-season="grishma"]) {
   --background: oklch(0.17 0.035 42);
   --card: oklch(0.27 0.055 45 / 0.5);
   --popover: oklch(0.21 0.045 42);
@@ -123,7 +123,7 @@
   --accent: oklch(0.73 0.18 32);
   --ring: oklch(0.84 0.15 78);
 }
-:root:has([data-season="rain"]) {
+:root:has([data-season="rain"]), :root:has([data-season="varsha"]) {
   --background: oklch(0.16 0.03 215);
   --card: oklch(0.25 0.04 215 / 0.5);
   --popover: oklch(0.2 0.035 215);
@@ -198,7 +198,7 @@ body {
       transparent 70%
     );
 }
-.season-winter {
+.season-spring { background: radial-gradient(60% 50% at 70% 5%, oklch(0.75 0.13 340 / 0.38), transparent 70%), radial-gradient(50% 40% at 10% 100%, oklch(0.5 0.12 150 / 0.22), transparent 70%); }\n.season-autumn { background: radial-gradient(60% 50% at 80% 5%, oklch(0.75 0.16 65 / 0.4), transparent 70%), radial-gradient(50% 40% at 10% 100%, oklch(0.5 0.12 35 / 0.25), transparent 70%); }\n.season-winter {
   background:
     radial-gradient(
       60% 50% at 50% 0%,
@@ -323,7 +323,7 @@ summary::-webkit-details-marker {
       transparent 61%
     );
 }
-.scenery-winter {
+.scenery-spring { background: radial-gradient(60% 100% at 15% 100%, oklch(0.5 0.1 150) 0 60%, transparent 61%), radial-gradient(75% 80% at 80% 100%, oklch(0.4 0.09 330) 0 60%, transparent 61%); }\n.scenery-autumn { background: radial-gradient(60% 100% at 15% 100%, oklch(0.48 0.1 40) 0 60%, transparent 61%), radial-gradient(75% 80% at 80% 100%, oklch(0.4 0.09 70) 0 60%, transparent 61%); }\n.scenery-winter {
   background:
     radial-gradient(
       60% 75% at 20% 100%,
