@@ -54,7 +54,7 @@ function useSeason() {
     update();
     const saved = readSetting("season");
     if (saved === "auto" || SEASON_IDS.includes(saved as Season))
-      setChoice(saved);
+      setChoice(saved as SeasonChoice);
     document.addEventListener("visibilitychange", update);
     return () => document.removeEventListener("visibilitychange", update);
   }, []);
