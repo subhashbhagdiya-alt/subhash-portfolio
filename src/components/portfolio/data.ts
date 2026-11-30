@@ -170,6 +170,7 @@ export const projects: Project[] = [
       "Currently in active development.",
     ],
     stack: ["Web platform", "Planning", "AI-assisted building"],
+    links: [{ label: "Open live website", url: "https://exam-prep-direct-box.vercel.app" }],
   },
   {
     id: "viralpilot",
