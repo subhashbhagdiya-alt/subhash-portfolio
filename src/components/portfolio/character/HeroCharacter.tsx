@@ -4,17 +4,9 @@ import { AnimeCharacter } from "./AnimeCharacter";
 import { useLook } from "./useLook";
 
 const CAPTION: Record<Season, string> = {
-  spring: "Spring blooms",
-  summer: "Dressed for summer",
-  autumn: "Autumn colours",
-  winter: "Wrapped up for winter",
-  rain: "Ready for the rain",
-  vasant: "Vasant ke phool",
-  grishma: "Grishma sunshine",
-  varsha: "Varsha rain",
-  sharad: "Sharad skies",
-  hemant: "Hemant chill",
-  shishir: "Shishir winter",
+  spring: "Spring blooms", summer: "Dressed for summer", autumn: "Autumn colours", winter: "Wrapped up for winter",
+  rain: "Ready for the rain", vasant: "Vasant ke phool", grishma: "Grishma sunshine",
+  varsha: "Varsha rain", sharad: "Sharad skies", hemant: "Hemant chill", shishir: "Shishir winter",
 };
 
 export function HeroCharacter({ season, reduced }: { season: Season; reduced: boolean }) {
