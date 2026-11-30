@@ -6,10 +6,10 @@
 export type Link = { label: string; url: string };
 
 export const profile = {
-  name: "Subhash Bhagdiya",
-  role: "Student / Aspiring Digital Creator",
+  name: "Subhash",
+  role: "RAC Technician · Student · Digital Project Builder",
   email: "subhash14551221@gmail.com",
-  bio: "I enjoy learning new skills and turning practical ideas into useful digital experiences. I want to build a career in Customer Support and Office Management.",
+  bio: "An ITI-trained Refrigeration & Air Conditioning technician with hands-on service experience, currently pursuing B.A. and exploring AI-assisted website and app projects.",
   languages: ["Hindi (Fluent)", "English (Basic)"],
   interests: ["AI-powered tools", "Websites", "Apps", "Education", "Creative technology"],
 };
@@ -47,8 +47,8 @@ export const aboutTopics = [
     title: "My career goal",
     hint: "Where I want to work next",
     points: [
-      "Build a career in Customer Support and Office Management.",
-      "Use my customer handling, communication and office coordination skills.",
+      "Grow as an RAC / AC service technician, and explore digital support roles.",
+      "Apply customer handling, troubleshooting, communication and coordination skills.",
       "Keep learning as a quick, responsible team player.",
     ],
   },
@@ -111,7 +111,7 @@ export const experience = [
     company: "Weartech Engineering Pvt. Ltd., Bhopal",
     duration: "1 year",
     duties: [
-      "Installation and servicing of air conditioners",
+      "AC installation and servicing (split, cassette and tower AC)",\n      "Refrigerator servicing and basic troubleshooting",\n      "Compressor replacement and gas charging",
       "Troubleshooting and maintenance",
       "Customer handling",
       "Service coordination",
