@@ -97,7 +97,7 @@ export function Header({ choice, autoSeason, onSeason }: Props) {
               </div>
               <p className="mb-1 mt-3 px-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">6 Indian Ritu</p>
               <div className="grid grid-cols-2 gap-1">
-                {SIX_RITU.map(s => <button key={s.id} type="button" onClick={(event) => { onSeason(s.id); event.currentTarget.closest("details")?.removeAttribute("open"); }} aria-pressed={choice === s.id} className="rounded-xl px-2 py-2 text-left text-sm hover:bg-secondary">{s.icon} {s.label}</button>)}
+                {SIX_RITU.map(s => <button key={s.id} type="button" onClick={(event) => { onSeason(s.id); event.currentTarget.closest("details")?.removeAttribute("open"); }} aria-pressed={choice === s.id} className={`rounded-xl px-2 py-2 text-left text-sm hover:bg-secondary ${choice === s.id ? "bg-secondary text-foreground" : ""}`}>{s.icon} {s.label}</button>)}
               </div>
             </div>
           </details>
