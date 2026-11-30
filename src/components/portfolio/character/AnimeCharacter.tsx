@@ -194,7 +194,7 @@ export function AnimeCharacter({ season }: { season: Season }) {
 
       <ellipse cx="120" cy="325" rx="55" ry="7" fill="#000" opacity=".28" />
 
-      {season === "rain" && (
+      {visual === "rain" && (
         <g className="c-umbrella">
           <path
             d="M2 88C4 20 130 2 150 66q-17-11-33-1-17-9-37 4-18-8-39 9-18-7-39 10z"
@@ -218,14 +218,14 @@ export function AnimeCharacter({ season }: { season: Season }) {
       </g>
 
       <g className="c-upper">
-        {season === "rain" && (
+        {visual === "rain" && (
           <path d="M80 142q-8 48 40 42 48 6 40-42z" fill="#e0ac22" stroke={INK} strokeWidth="2.5" />
         )}
         <path d="M110 142h20v28h-20z" fill={SKIN_SHADE} />
         <Torso season={visual} />
         <Arm side="left" outfit={outfit} />
         <Arm side="right" outfit={outfit} />
-        {season === "winter" && (
+        {visual === "winter" && (
           <g stroke={INK} strokeWidth="2.5" strokeLinejoin="round">
             <path className="c-scarf" d="M133 166l22 6-4 51-9-6-9 6z" fill="#d84653" />
             <path d="M90 152q30 19 60 0l4 16q-34 22-68 0z" fill="#e4535f" />
@@ -315,7 +315,7 @@ export function AnimeCharacter({ season }: { season: Season }) {
               opacity=".65"
             />
           </g>
-          {season === "rain" && (
+          {visual === "rain" && (
             <path
               className="c-ahoge"
               d="M118 29q-4-25 24-23-17 6-12 23z"
