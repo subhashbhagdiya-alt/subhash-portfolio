@@ -1,5 +1,5 @@
 import { useId } from "react";
-import type { Season } from "@/lib/season";
+import { seasonStyle, type Season } from "@/lib/season";
 
 const INK = "#241c2e";
 const SKIN = "#ffd9bd";
@@ -15,7 +15,7 @@ type Outfit = {
   sole: string;
 };
 
-const OUTFITS: Record<Season, Outfit> = {
+const OUTFITS: Record<ReturnType<typeof seasonStyle>, Outfit> = {\n  spring: { sleeve: "#ffe8f3", longSleeve: false, hand: SKIN, trousers: "#6b8fbd", shorts: true, shoe: "#e78ebc", sole: "#fff8ee" },\n  autumn: { sleeve: "#d9773b", longSleeve: true, hand: SKIN, trousers: "#68482f", shorts: false, shoe: "#8a5537", sole: "#f3dfbf" },
   summer: {
     sleeve: "#fff3df",
     longSleeve: false,
@@ -96,7 +96,7 @@ function Torso({ season }: { season: Season }) {
     strokeWidth: 2.5,
     strokeLinejoin: "round" as const,
   };
-  if (season === "summer")
+  if (visual === "summer")
     return (
       <g>
         <path d="M96 164q24-9 48 0l10 76q-34 11-68 0z" fill="#fff3df" {...line} />
@@ -105,7 +105,7 @@ function Torso({ season }: { season: Season }) {
         <circle cx="132" cy="188" r="6" fill="#ffc94a" />
       </g>
     );
-  if (season === "rain")
+  if (visual === "rain")
     return (
       <g>
         <path d="M95 163q25-9 50 0l17 98q-42 14-84 0z" fill="#f6c63f" {...line} />
@@ -138,7 +138,7 @@ function Headwear({ season }: { season: Season }) {
         <ellipse cx="120" cy="55" rx="70" ry="10" fill="#f4c866" stroke={INK} strokeWidth="2.5" />
       </g>
     );
-  if (season === "winter")
+  if (visual === "winter")
     return (
       <g>
         <circle cx="120" cy="14" r="13" fill="#eef3ff" stroke={INK} strokeWidth="2.5" />
@@ -165,13 +165,13 @@ export function AnimeCharacter({ season }: { season: Season }) {
   const uid = useId().replace(/[^a-zA-Z0-9-]/g, "");
   const iris = `iris-${uid}`;
   const hair = `hair-${uid}`;
-  const outfit = OUTFITS[season];
+  const visual = seasonStyle(season);\n  const outfit = OUTFITS[visual];
 
   return (
     <svg
       viewBox="0 0 240 336"
       className="anime size-full overflow-visible"
-      data-outfit={season}
+      data-outfit={visual}
       fill="none"
       aria-hidden="true"
       focusable="false"
@@ -219,7 +219,7 @@ export function AnimeCharacter({ season }: { season: Season }) {
           <path d="M80 142q-8 48 40 42 48 6 40-42z" fill="#e0ac22" stroke={INK} strokeWidth="2.5" />
         )}
         <path d="M110 142h20v28h-20z" fill={SKIN_SHADE} />
-        <Torso season={season} />
+        <Torso season={visual} />
         <Arm side="left" outfit={outfit} />
         <Arm side="right" outfit={outfit} />
         {season === "winter" && (
