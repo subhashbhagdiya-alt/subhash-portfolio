@@ -1,4 +1,4 @@
-export type Season = "spring" | "summer" | "autumn" | "winter" | "vasant" | "grishma" | "varsha" | "sharad" | "hemant" | "shishir";
+export type Season = "spring" | "summer" | "autumn" | "winter" | "rain" | "vasant" | "grishma" | "varsha" | "sharad" | "hemant" | "shishir";
 export type SeasonChoice = Season | "auto";
 export type SeasonStyle = "spring" | "summer" | "autumn" | "rain" | "winter";
 
