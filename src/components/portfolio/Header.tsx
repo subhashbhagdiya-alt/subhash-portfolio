@@ -4,18 +4,13 @@ import { nav, profile } from "./data";
 import { Logo } from "./Logo";
 
 const FOUR_SEASONS: { id: Season; label: string; icon: string }[] = [
-  { id: "spring", label: "Spring", icon: "🌸" },
-  { id: "summer", label: "Summer", icon: "☀️" },
-  { id: "autumn", label: "Autumn", icon: "🍂" },
-  { id: "winter", label: "Winter", icon: "❄️" },
+  { id: "spring", label: "Spring", icon: "🌸" }, { id: "summer", label: "Summer", icon: "☀️" },
+  { id: "autumn", label: "Autumn", icon: "🍂" }, { id: "winter", label: "Winter", icon: "❄️" },
 ];
 const SIX_RITU: { id: Season; label: string; icon: string }[] = [
-  { id: "vasant", label: "Vasant", icon: "🌸" },
-  { id: "grishma", label: "Grishma", icon: "☀️" },
-  { id: "varsha", label: "Varsha", icon: "🌧️" },
-  { id: "sharad", label: "Sharad", icon: "🍁" },
-  { id: "hemant", label: "Hemant", icon: "🌫️" },
-  { id: "shishir", label: "Shishir", icon: "❄️" },
+  { id: "vasant", label: "Vasant", icon: "🌸" }, { id: "grishma", label: "Grishma", icon: "☀️" },
+  { id: "varsha", label: "Varsha", icon: "🌧️" }, { id: "sharad", label: "Sharad", icon: "🍁" },
+  { id: "hemant", label: "Hemant", icon: "🌫️" }, { id: "shishir", label: "Shishir", icon: "❄️" },
 ];
 
 /** The last section whose top has passed the upper third of the screen. */
@@ -95,28 +90,19 @@ export function Header({ choice, autoSeason, onSeason }: Props) {
               {choice === "auto" ? `Auto · ${autoSeason}` : choice[0].toUpperCase() + choice.slice(1)}
             </summary>
             <div className="glass absolute right-0 top-full mt-2 w-64 max-h-[70svh] overflow-y-auto rounded-2xl p-3 shadow-2xl">
-              <button type="button" onClick={() => onSeason("auto")} aria-pressed={choice === "auto"} className="mb-3 w-full rounded-xl px-3 py-2 text-left text-sm hover:bg-secondary">
-                ◎ Auto · Current ritu ({autoSeason})
-              </button>
+              <button type="button" onClick={(event) => { onSeason("auto"); event.currentTarget.closest("details")?.removeAttribute("open"); }} aria-pressed={choice === "auto"} className="mb-3 w-full rounded-xl px-3 py-2 text-left text-sm hover:bg-secondary">◎ Auto · Current ritu ({autoSeason})</button>
               <p className="mb-1 px-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">4 Seasons</p>
               <div className="grid grid-cols-2 gap-1">
-                {FOUR_SEASONS.map(s => <button key={s.id} type="button" onClick={() => onSeason(s.id)} aria-pressed={choice === s.id} className="rounded-xl px-2 py-2 text-left text-sm hover:bg-secondary">{s.icon} {s.label}</button>)}
+                {FOUR_SEASONS.map(s => <button key={s.id} type="button" onClick={(event) => { onSeason(s.id); event.currentTarget.closest("details")?.removeAttribute("open"); }} aria-pressed={choice === s.id} className="rounded-xl px-2 py-2 text-left text-sm hover:bg-secondary">{s.icon} {s.label}</button>)}
               </div>
               <p className="mb-1 mt-3 px-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">6 Indian Ritu</p>
               <div className="grid grid-cols-2 gap-1">
-                {SIX_RITU.map(s => <button key={s.id} type="button" onClick={() => onSeason(s.id)} aria-pressed={choice === s.id} className="rounded-xl px-2 py-2 text-left text-sm hover:bg-secondary">{s.icon} {s.label}</button>)}
+                {SIX_RITU.map(s => <button key={s.id} type="button" onClick={(event) => { onSeason(s.id); event.currentTarget.closest("details")?.removeAttribute("open"); }} aria-pressed={choice === s.id} className="rounded-xl px-2 py-2 text-left text-sm hover:bg-secondary">{s.icon} {s.label}</button>)}
               </div>
             </div>
           </details>
-          <button
-            type="button"
-            className="rounded-xl border border-border px-3 py-2 lg:hidden"
-            aria-expanded={menu}
-            aria-controls="mobile-nav"
-            onClick={() => setMenu(!menu)}
-          >
-            <span className="sr-only">Menu</span>
-            <span aria-hidden="true">{menu ? "✕" : "☰"}</span>
+          <button type="button" className="rounded-xl border border-border px-3 py-2 lg:hidden" aria-expanded={menu} aria-controls="mobile-nav" onClick={() => setMenu(!menu)}>
+            <span className="sr-only">Menu</span><span aria-hidden="true">{menu ? "✕" : "☰"}</span>
           </button>
         </div>
       </nav>
