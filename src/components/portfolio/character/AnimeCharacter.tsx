@@ -1,5 +1,5 @@
 import { useId } from "react";
-import { seasonStyle, type Season } from "@/lib/season";
+import { seasonStyle, type Season, type SeasonStyle } from "@/lib/season";
 
 const INK = "#241c2e";
 const SKIN = "#ffd9bd";
@@ -15,7 +15,9 @@ type Outfit = {
   sole: string;
 };
 
-const OUTFITS: Record<ReturnType<typeof seasonStyle>, Outfit> = {\n  spring: { sleeve: "#ffe8f3", longSleeve: false, hand: SKIN, trousers: "#6b8fbd", shorts: true, shoe: "#e78ebc", sole: "#fff8ee" },\n  autumn: { sleeve: "#d9773b", longSleeve: true, hand: SKIN, trousers: "#68482f", shorts: false, shoe: "#8a5537", sole: "#f3dfbf" },
+const OUTFITS: Record<ReturnType<typeof seasonStyle>, Outfit> = {
+  spring: { sleeve: "#ffe8f3", longSleeve: false, hand: SKIN, trousers: "#6b8fbd", shorts: true, shoe: "#e78ebc", sole: "#fff8ee" },
+  autumn: { sleeve: "#d9773b", longSleeve: true, hand: SKIN, trousers: "#68482f", shorts: false, shoe: "#8a5537", sole: "#f3dfbf" },
   summer: {
     sleeve: "#fff3df",
     longSleeve: false,
@@ -90,7 +92,7 @@ function Arm({ side, outfit }: { side: "left" | "right"; outfit: Outfit }) {
   );
 }
 
-function Torso({ season }: { season: Season }) {
+function Torso({ season }: { season: SeasonStyle }) {
   const line = {
     stroke: INK,
     strokeWidth: 2.5,
@@ -129,7 +131,7 @@ function Torso({ season }: { season: Season }) {
   );
 }
 
-function Headwear({ season }: { season: Season }) {
+function Headwear({ season }: { season: SeasonStyle }) {
   if (season === "summer")
     return (
       <g>
@@ -165,7 +167,8 @@ export function AnimeCharacter({ season }: { season: Season }) {
   const uid = useId().replace(/[^a-zA-Z0-9-]/g, "");
   const iris = `iris-${uid}`;
   const hair = `hair-${uid}`;
-  const visual = seasonStyle(season);\n  const outfit = OUTFITS[visual];
+  const visual = seasonStyle(season);
+  const outfit = OUTFITS[visual];
 
   return (
     <svg
@@ -322,7 +325,7 @@ export function AnimeCharacter({ season }: { season: Season }) {
             />
           )}
           <g className="c-hat">
-            <Headwear season={season} />
+            <Headwear season={visual} />
           </g>
         </g>
       </g>
