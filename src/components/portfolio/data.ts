@@ -6,7 +6,7 @@
 export type Link = { label: string; url: string };
 
 export const profile = {
-  name: "Baby",
+  name: "Subhash Bhagdiya",
   role: "Student / Aspiring Digital Creator",
   email: "subhash14551221@gmail.com",
   bio: "I enjoy learning new skills and turning practical ideas into useful digital experiences. I want to build a career in Customer Support and Office Management.",
