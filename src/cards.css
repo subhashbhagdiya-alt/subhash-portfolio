@@ -1,0 +1,435 @@
+/*
+ * Cards. Every ritu dresses them in its own material: blossom, sunshine, rain,
+ * autumn leaves, frost and snow. Each one also answers to a pointer or a finger.
+ * Any element with the "cap" class is a card.
+ */
+:root:has([data-ritu]) .cap {
+  --corner: 128px;
+  transition:
+    translate 0.25s ease,
+    scale 0.2s ease,
+    transform 0.15s ease-out,
+    background-size 0.5s cubic-bezier(0.2, 1.3, 0.4, 1),
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+/* Small tiles get smaller artwork so the text stays clear. */
+:root:has([data-ritu]) a.cap {
+  --corner: 62px;
+}
+/* A mouse tilts the card like a collectible; the art in the corners grows. */
+:root:has([data-ritu]) .cap:is(:hover, .is-touched) {
+  --touch: 24%;
+  --corner: 158px;
+  transform: perspective(900px) rotateX(var(--rx, 0deg))
+    rotateY(var(--ry, 0deg));
+}
+:root:has([data-ritu]) a.cap:is(:hover, .is-touched) {
+  --corner: 82px;
+}
+:root:has([data-ritu]) .cap.is-touched {
+  --touch: 48%;
+  --corner: 196px;
+  scale: 0.985;
+}
+:root:has([data-ritu]) a.cap.is-touched {
+  --corner: 104px;
+}
+
+/* Phones: narrower cards, so the artwork stays further from the words. */
+@media (max-width: 639px) {
+  :root:has([data-ritu]) .cap {
+    --corner: 80px;
+  }
+  :root:has([data-ritu]) a.cap {
+    --corner: 48px;
+  }
+  :root:has([data-ritu]) .cap:is(:hover, .is-touched) {
+    --corner: 104px;
+  }
+  :root:has([data-ritu]) .cap.is-touched {
+    --corner: 140px;
+  }
+  :root:has([data-ritu]) a.cap:is(:hover, .is-touched) {
+    --corner: 70px;
+  }
+}
+/* Vasant: flowering vines that bloom wider when touched. */
+:root:has([data-ritu="vasant"]) .cap {
+  --muted-foreground: oklch(0.92 0.035 345);
+  text-shadow: 0 1px 3px rgb(6 8 24 / 0.75);
+  background:
+    radial-gradient(
+      190px circle at var(--tx, -400px) var(--ty, -400px),
+      color-mix(in oklab, #ffd1e6 var(--touch, 0%), transparent),
+      transparent 72%
+    ),
+    url("/cards/vasant-a.svg") left top / calc(var(--corner) * 0.66)
+      calc(var(--corner) * 0.66) no-repeat,
+    url("/cards/vasant-b.svg") right bottom / var(--corner) var(--corner)
+      no-repeat,
+    linear-gradient(
+      152deg,
+      rgb(255 158 200 / 0.28),
+      rgb(255 214 110 / 0.1) 48%,
+      rgb(130 214 110 / 0.18)
+    ),
+    var(--card);
+  border-color: rgb(255 185 215 / 0.75);
+  box-shadow:
+    inset 0 0 34px rgb(255 160 205 / 0.34),
+    inset 0 0 3px rgb(255 185 215 / 0.75),
+    0 20px 46px -22px rgb(255 130 190 / 0.6);
+}
+:root:has([data-ritu="vasant"]) .cap::before {
+  inset: -7px 1.1rem auto 1.1rem;
+  height: 20px;
+  border-radius: 0;
+  background: url("/cards/vasant-top.svg") repeat-x;
+}
+:root:has([data-ritu="vasant"]) .cap.is-touched {
+  border-color: #ffd3e6;
+  box-shadow:
+    inset 0 0 66px rgb(255 190 220 / 0.7),
+    inset 0 0 6px #ffd3e6,
+    0 0 36px -6px rgb(255 190 220 / 0.7);
+}
+
+/* Grishma: sunshine, a mango-leaf toran, melon and heat haze. */
+:root:has([data-ritu="grishma"]) .cap {
+  --muted-foreground: oklch(0.93 0.04 85);
+  text-shadow: 0 1px 3px rgb(6 8 24 / 0.75);
+  background:
+    radial-gradient(
+      190px circle at var(--tx, -400px) var(--ty, -400px),
+      color-mix(in oklab, #ffe27a var(--touch, 0%), transparent),
+      transparent 72%
+    ),
+    url("/cards/grishma-a.svg") left top / calc(var(--corner) * 0.78)
+      calc(var(--corner) * 0.78) no-repeat,
+    url("/cards/grishma-b.svg") right bottom / calc(var(--corner) * 0.82)
+      calc(var(--corner) * 0.82) no-repeat,
+    url("/cards/grishma-heat.svg") left bottom / 120px 20px repeat-x,
+    linear-gradient(
+      152deg,
+      rgb(255 190 50 / 0.3),
+      rgb(255 120 60 / 0.1) 45%,
+      rgb(255 80 90 / 0.16)
+    ),
+    var(--card);
+  border-color: rgb(255 206 100 / 0.78);
+  box-shadow:
+    inset 0 0 34px rgb(255 186 60 / 0.34),
+    inset 0 0 3px rgb(255 206 100 / 0.78),
+    0 20px 46px -22px rgb(255 150 40 / 0.65);
+}
+:root:has([data-ritu="grishma"]) .cap::before {
+  inset: -2px 0.9rem auto 0.9rem;
+  height: 26px;
+  border-radius: 0;
+  background: url("/cards/grishma-top.svg") repeat-x;
+}
+:root:has([data-ritu="grishma"]) .cap.is-touched {
+  border-color: #ffe9a8;
+  box-shadow:
+    inset 0 0 66px rgb(255 214 100 / 0.75),
+    inset 0 0 6px #ffe9a8,
+    0 0 36px -6px rgb(255 214 100 / 0.75);
+}
+
+/* Varsha: wet glass with beads of water, drips and a pool; a touch makes ripples. */
+:root:has([data-ritu="varsha"]) .cap {
+  --muted-foreground: oklch(0.92 0.035 215);
+  text-shadow: 0 1px 3px rgb(6 8 24 / 0.75);
+  background:
+    repeating-radial-gradient(
+      circle at var(--tx, -400px) var(--ty, -400px),
+      transparent 0 17px,
+      rgb(200 246 255 / var(--touch, 0%)) 19px,
+      transparent 21px 30px
+    ),
+    radial-gradient(
+      190px circle at var(--tx, -400px) var(--ty, -400px),
+      color-mix(in oklab, #a8ecff var(--touch, 0%), transparent),
+      transparent 72%
+    ),
+    url("/cards/varsha-drops.svg") left top / 150px 150px,
+    url("/cards/varsha-pool.svg") left bottom / 120px 22px repeat-x,
+    linear-gradient(
+      152deg,
+      rgb(190 240 255 / 0.24),
+      rgb(60 160 200 / 0.08) 30%,
+      rgb(190 240 255 / 0.03) 52%,
+      rgb(215 248 255 / 0.18) 59%,
+      rgb(50 140 190 / 0.14)
+    ),
+    var(--card);
+  border-color: rgb(165 232 250 / 0.72);
+  box-shadow:
+    inset 0 0 34px rgb(120 214 240 / 0.34),
+    inset 0 0 3px rgb(165 232 250 / 0.72),
+    0 20px 46px -22px rgb(60 190 230 / 0.6);
+}
+:root:has([data-ritu="varsha"]) .cap::before {
+  inset: -2px 0.9rem auto 0.9rem;
+  height: 26px;
+  border-radius: 0;
+  background: url("/cards/varsha-top.svg") repeat-x;
+}
+:root:has([data-ritu="varsha"]) .cap.is-touched {
+  border-color: #d4f6ff;
+  box-shadow:
+    inset 0 0 66px rgb(165 232 255 / 0.65),
+    inset 0 0 6px #d4f6ff,
+    0 0 36px -6px rgb(165 232 255 / 0.65);
+}
+@media (hover: none) {
+  :root:has([data-ritu="varsha"]) .cap:not(.is-touched) {
+    --touch: 0%;
+  }
+}
+
+/* Sharad: falling maple leaves, a pile of them below and moonlight from above. */
+:root:has([data-ritu="sharad"]) .cap {
+  --muted-foreground: oklch(0.92 0.04 70);
+  text-shadow: 0 1px 3px rgb(6 8 24 / 0.75);
+  background:
+    radial-gradient(
+      190px circle at var(--tx, -400px) var(--ty, -400px),
+      color-mix(in oklab, #ffc27a var(--touch, 0%), transparent),
+      transparent 72%
+    ),
+    url("/cards/sharad-a.svg") left top / calc(var(--corner) * 0.64)
+      calc(var(--corner) * 0.64) no-repeat,
+    url("/cards/sharad-b.svg") right bottom / calc(var(--corner) * 0.9)
+      calc(var(--corner) * 0.9) no-repeat,
+    url("/cards/sharad-pile.svg") left bottom / 120px 22px repeat-x,
+    radial-gradient(
+      70% 55% at 85% 0%,
+      rgb(255 238 190 / 0.28),
+      transparent 70%
+    ),
+    linear-gradient(
+      152deg,
+      rgb(255 130 40 / 0.24),
+      rgb(170 50 40 / 0.1) 55%,
+      rgb(255 180 60 / 0.16)
+    ),
+    var(--card);
+  border-color: rgb(255 168 95 / 0.74);
+  box-shadow:
+    inset 0 0 34px rgb(255 135 55 / 0.32),
+    inset 0 0 3px rgb(255 168 95 / 0.74),
+    0 20px 46px -22px rgb(230 100 40 / 0.62);
+}
+:root:has([data-ritu="sharad"]) .cap::before {
+  inset: -7px 1.1rem auto 1.1rem;
+  height: 20px;
+  border-radius: 0;
+  background: url("/cards/sharad-top.svg") repeat-x;
+}
+:root:has([data-ritu="sharad"]) .cap.is-touched {
+  border-color: #ffd2a0;
+  box-shadow:
+    inset 0 0 66px rgb(255 168 80 / 0.7),
+    inset 0 0 6px #ffd2a0,
+    0 0 36px -6px rgb(255 168 80 / 0.7);
+}
+
+/* Winter (Hemant and Shishir): frozen solid, with ice over the card and icicles on top. */
+:root:has(:is([data-ritu="shishir"], [data-ritu="hemant"])) .cap {
+  --muted-foreground: oklch(0.91 0.03 235);
+  text-shadow: 0 1px 3px rgb(6 8 24 / 0.75);
+  background:
+    radial-gradient(
+      190px circle at var(--tx, -400px) var(--ty, -400px),
+      color-mix(in oklab, white var(--touch, 0%), transparent),
+      transparent 72%
+    ),
+    url("/cards/frost-a.svg") left top / calc(var(--corner) * 1.15)
+      calc(var(--corner) * 1.15) no-repeat,
+    url("/cards/frost-b.svg") right bottom / calc(var(--corner) * 1.3)
+      calc(var(--corner) * 1.3) no-repeat,
+    linear-gradient(
+      152deg,
+      rgb(205 234 255 / 0.26),
+      rgb(120 172 235 / 0.1) 32%,
+      rgb(190 226 255 / 0.05) 55%,
+      rgb(225 244 255 / 0.2) 62%,
+      rgb(130 185 240 / 0.14)
+    ),
+    var(--card);
+  border-color: rgb(235 247 255 / 0.8);
+  box-shadow:
+    inset 0 0 34px rgb(200 232 255 / 0.44),
+    inset 0 0 3px rgb(235 247 255 / 0.8),
+    0 20px 46px -22px rgb(110 185 255 / 0.65);
+}
+:root:has(:is([data-ritu="shishir"], [data-ritu="hemant"])) .cap::before {
+  inset: -2px 0.9rem auto 0.9rem;
+  height: 26px;
+  border-radius: 0;
+  background: url("/cards/icicles.svg") repeat-x;
+}
+:root:has(:is([data-ritu="shishir"], [data-ritu="hemant"])) .cap.is-touched {
+  border-color: white;
+  box-shadow:
+    inset 0 0 66px rgb(225 244 255 / 0.75),
+    inset 0 0 6px white,
+    0 0 36px -6px rgb(225 244 255 / 0.75);
+}
+
+/* Hemant, early winter: frost with drops of morning dew along the bottom. */
+:root:has([data-ritu="hemant"]) .cap {
+  background:
+    radial-gradient(
+      190px circle at var(--tx, -400px) var(--ty, -400px),
+      color-mix(in oklab, white var(--touch, 0%), transparent),
+      transparent 72%
+    ),
+    url("/cards/frost-a.svg") left top / calc(var(--corner) * 1.15)
+      calc(var(--corner) * 1.15) no-repeat,
+    url("/cards/frost-b.svg") right bottom / calc(var(--corner) * 1.3)
+      calc(var(--corner) * 1.3) no-repeat,
+    url("/cards/hemant-dew.svg") left bottom / 120px 22px repeat-x,
+    linear-gradient(
+      152deg,
+      rgb(205 234 255 / 0.26),
+      rgb(120 172 235 / 0.1) 32%,
+      rgb(190 226 255 / 0.05) 55%,
+      rgb(225 244 255 / 0.2) 62%,
+      rgb(130 185 240 / 0.14)
+    ),
+    var(--card);
+}
+
+/* Shishir, deep winter: snow has settled along the bottom. */
+:root:has([data-ritu="shishir"]) .cap {
+  background:
+    radial-gradient(
+      190px circle at var(--tx, -400px) var(--ty, -400px),
+      color-mix(in oklab, white var(--touch, 0%), transparent),
+      transparent 72%
+    ),
+    url("/cards/frost-a.svg") left top / calc(var(--corner) * 1.15)
+      calc(var(--corner) * 1.15) no-repeat,
+    url("/cards/frost-b.svg") right bottom / calc(var(--corner) * 1.3)
+      calc(var(--corner) * 1.3) no-repeat,
+    url("/cards/shishir-snow.svg") left bottom / 120px 24px repeat-x,
+    linear-gradient(
+      152deg,
+      rgb(205 234 255 / 0.26),
+      rgb(120 172 235 / 0.1) 32%,
+      rgb(190 226 255 / 0.05) 55%,
+      rgb(225 244 255 / 0.2) 62%,
+      rgb(130 185 240 / 0.14)
+    ),
+    var(--card);
+}
+
+/* The roaming character's magic: sparks fly to a card and it lights up. */
+.spell-spark {
+  position: fixed;
+  z-index: 55;
+  width: 16px;
+  height: 16px;
+  margin: -8px;
+  pointer-events: none;
+  background: radial-gradient(circle, white 20%, var(--spark, #ffe14d) 60%);
+  clip-path: polygon(
+    50% 0,
+    62% 38%,
+    100% 50%,
+    62% 62%,
+    50% 100%,
+    38% 62%,
+    0 50%,
+    38% 38%
+  );
+  animation: spell 0.75s cubic-bezier(0.45, 0, 0.5, 1) both;
+}
+.spell-spark:nth-of-type(3n) {
+  --spark: #ff93d0;
+}
+.spell-spark:nth-of-type(3n + 1) {
+  --spark: #7ff3ff;
+}
+@keyframes spell {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+  20% {
+    opacity: 1;
+  }
+  55% {
+    translate: calc(var(--dx) * 0.5) calc(var(--dy) * 0.5 - 40px);
+    scale: 1.4;
+  }
+  to {
+    translate: var(--dx) var(--dy);
+    rotate: 200deg;
+    scale: 0.5;
+  }
+}
+:root:has([data-ritu]) .cap.is-enchanted {
+  outline: 3px solid var(--primary);
+  outline-offset: 5px;
+  animation: enchant 1.5s cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+@keyframes enchant {
+  20% {
+    translate: 0 -10px;
+    rotate: -2.5deg;
+    filter: brightness(1.35) saturate(1.3);
+  }
+  45% {
+    rotate: 2.5deg;
+  }
+  70% {
+    translate: 0 -4px;
+    rotate: -1deg;
+  }
+}
+:root:has([data-ritu]) .cap.is-fixing {
+  animation: fixing 0.28s ease-in-out infinite;
+}
+@keyframes fixing {
+  25% {
+    rotate: -1.2deg;
+    translate: -3px 0;
+  }
+  75% {
+    rotate: 1.2deg;
+    translate: 3px 0;
+  }
+}
+.card-stamp {
+  position: fixed;
+  z-index: 55;
+  translate: -100% -50%;
+  rotate: -7deg;
+  pointer-events: none;
+  border: 2px solid white;
+  border-radius: 999px;
+  background: oklch(0.62 0.16 150);
+  color: white;
+  padding: 0.2rem 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px -8px black;
+  animation: stamp 0.4s cubic-bezier(0.2, 1.8, 0.4, 1) both;
+}
+@keyframes stamp {
+  from {
+    opacity: 0;
+    scale: 2.2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:has([data-ritu]) .cap {
+    transform: none !important;
+    transition: none;
+  }
+}
