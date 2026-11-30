@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import type { Season } from "@/lib/season";
+import { seasonStyle, type Season } from "@/lib/season";
 
 type P = {
   x: number;
@@ -55,12 +55,12 @@ export function SeasonBackground({ season, reduced }: { season: Season; reduced:
     }
 
     const area = (w * h) / (1280 * 800);
-    const count = Math.round(BASE_COUNT[season] * Math.min(1.4, Math.max(0.35, area)));
+    const count = Math.round(BASE_COUNT[style] * Math.min(1.4, Math.max(0.35, area)));
     const spawn = (initial: boolean): P => {
       const r = Math.random();
       const x = Math.random() * w;
       const anyY = Math.random() * h;
-      if (season === "rain")
+      if (style === "rain")
         return {
           x: Math.random() * (w + 200) - 100,
           y: initial ? anyY : -40,
@@ -70,7 +70,7 @@ export function SeasonBackground({ season, reduced }: { season: Season; reduced:
           a: 0.15 + r * 0.35,
           t: 0,
         };
-      if (season === "winter") {
+      if (style === "winter") {
         const d = 0.4 + r * 1.6;
         return {
           x,
@@ -195,10 +195,10 @@ export function SeasonBackground({ season, reduced }: { season: Season; reduced:
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-background"
     >
-      <div className={`season-glow season-${season}`} />
-      <div className={`scenery scenery-${season}`} />
-      {season === "summer" && <div className="heat-shimmer" />}
-      {season === "rain" && <div className="rain-floor" />}
+      <div className={`season-glow season-${style}`} />
+      <div className={`scenery scenery-${style}`} />
+      {style === "summer" && <div className="heat-shimmer" />}
+      {style === "rain" && <div className="rain-floor" />}
       <canvas ref={ref} className="absolute inset-0 h-full w-full" />
       <div ref={flash} className="absolute inset-0 bg-[oklch(0.9_0.05_250)] opacity-0" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,var(--background)_100%)] opacity-70" />
