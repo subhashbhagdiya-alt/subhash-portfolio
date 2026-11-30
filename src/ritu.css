@@ -1,0 +1,289 @@
+/*
+ * Six-ritu refinements, loaded after styles.css.
+ * styles.css colours the three base looks (data-season); this file adds the
+ * ritu themes, the burst from a tapped card and the calendar panel. Cards are
+ * in cards.css.
+ */
+
+/* Colour themes. Grishma, Varsha and Shishir use the base themes as they are. */
+:root:has([data-ritu="vasant"]) {
+  --background: oklch(0.17 0.045 330);
+  --card: oklch(0.28 0.07 335 / 0.55);
+  --popover: oklch(0.22 0.055 330);
+  --primary: oklch(0.83 0.12 355);
+  --primary-foreground: oklch(0.18 0.04 330);
+  --secondary: oklch(0.32 0.065 330);
+  --muted: oklch(0.29 0.045 330);
+  --muted-foreground: oklch(0.83 0.035 340);
+  --accent: oklch(0.86 0.14 95);
+  --ring: oklch(0.83 0.12 355);
+}
+:root:has([data-ritu="sharad"]) {
+  --background: oklch(0.15 0.035 320);
+  --card: oklch(0.26 0.055 35 / 0.55);
+  --popover: oklch(0.2 0.045 340);
+  --primary: oklch(0.79 0.15 55);
+  --primary-foreground: oklch(0.18 0.04 40);
+  --secondary: oklch(0.3 0.055 25);
+  --muted: oklch(0.28 0.04 25);
+  --muted-foreground: oklch(0.82 0.035 60);
+  --accent: oklch(0.68 0.18 22);
+  --ring: oklch(0.79 0.15 55);
+}
+:root:has([data-ritu="hemant"]) {
+  --background: oklch(0.15 0.032 220);
+  --card: oklch(0.25 0.04 215 / 0.55);
+  --popover: oklch(0.19 0.036 220);
+  --primary: oklch(0.87 0.08 195);
+  --primary-foreground: oklch(0.17 0.03 220);
+  --secondary: oklch(0.29 0.04 215);
+  --muted: oklch(0.27 0.03 215);
+  --muted-foreground: oklch(0.8 0.03 210);
+  --accent: oklch(0.82 0.11 85);
+  --ring: oklch(0.87 0.08 195);
+}
+
+.season-glow.ritu-vasant {
+  background:
+    radial-gradient(
+      60% 50% at 80% 0%,
+      oklch(0.75 0.14 350 / 0.4),
+      transparent 70%
+    ),
+    radial-gradient(
+      60% 40% at 10% 100%,
+      oklch(0.7 0.15 110 / 0.25),
+      transparent 70%
+    );
+}
+.season-glow.ritu-sharad {
+  background:
+    radial-gradient(
+      60% 55% at 75% 5%,
+      oklch(0.65 0.14 50 / 0.38),
+      transparent 70%
+    ),
+    radial-gradient(
+      60% 40% at 10% 100%,
+      oklch(0.45 0.14 20 / 0.3),
+      transparent 70%
+    );
+}
+.season-glow.ritu-hemant {
+  background:
+    radial-gradient(
+      60% 45% at 40% 0%,
+      oklch(0.7 0.07 200 / 0.28),
+      transparent 70%
+    ),
+    linear-gradient(to bottom, transparent 55%, oklch(0.75 0.04 210 / 0.18));
+}
+
+.sun-soft {
+  opacity: 0.55;
+  scale: 0.8;
+}
+.moon-harvest {
+  width: clamp(5rem, 12vw, 9rem);
+  background:
+    radial-gradient(
+      circle at 34% 36%,
+      oklch(0.8 0.08 70) 0 11%,
+      transparent 12%
+    ),
+    radial-gradient(
+      circle at 64% 62%,
+      oklch(0.82 0.08 70) 0 15%,
+      transparent 16%
+    ),
+    oklch(0.91 0.09 80);
+  box-shadow: 0 0 80px 18px oklch(0.75 0.13 65 / 0.4);
+}
+.mist {
+  position: absolute;
+  bottom: 4vh;
+  left: -30vw;
+  width: 120vw;
+  height: 22vh;
+  border-radius: 50%;
+  background: oklch(0.85 0.03 210 / 0.22);
+  filter: blur(38px);
+  animation: mist 22s ease-in-out infinite alternate;
+}
+.mist-two {
+  bottom: 22vh;
+  left: 10vw;
+  height: 14vh;
+  animation-delay: -11s;
+  animation-duration: 31s;
+}
+@keyframes mist {
+  to {
+    translate: 28vw 0;
+  }
+}
+
+/* The burst thrown out from a tap. */
+.card-burst {
+  position: fixed;
+  z-index: 60;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  --tint: #ffffff;
+  --tint-two: #bfe4ff;
+}
+.card-burst i,
+.card-burst b {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+}
+.card-burst i {
+  width: 11px;
+  height: 11px;
+  margin: -6px;
+  background: var(--tint);
+  animation: burst-piece 0.85s cubic-bezier(0.15, 0.7, 0.4, 1) both;
+}
+.card-burst i:nth-of-type(even) {
+  background: var(--tint-two);
+}
+.card-burst b {
+  width: 120px;
+  height: 120px;
+  margin: -60px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in oklab, var(--tint) 65%, transparent),
+    transparent 65%
+  );
+  animation: burst-ring 0.8s ease-out both;
+}
+.card-burst:is([data-burst="shishir"], [data-burst="hemant"]) i {
+  width: 10px;
+  height: 18px;
+  margin: -9px -5px;
+  clip-path: polygon(50% 0, 100% 38%, 62% 100%, 0 58%);
+}
+.card-burst:is([data-burst="shishir"], [data-burst="hemant"]) b {
+  width: 160px;
+  height: 160px;
+  margin: -80px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='none' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round' d='M50 50L62 36 60 24 74 4M50 50L70 54 80 48 98 52M50 50L58 70 70 76 74 96M50 50L38 66 40 80 24 94M50 50L28 48 18 56 2 52M50 50L40 32 26 28 18 8M60 24l-9-8M80 48l8-14M70 76l16 2M40 80l8 14M18 56L12 72M26 28L10 32'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+.card-burst[data-burst="vasant"] {
+  --tint: #ff93c2;
+  --tint-two: #ffe066;
+}
+.card-burst[data-burst="vasant"] i {
+  width: 12px;
+  height: 16px;
+  border-radius: 90% 0 90% 0;
+}
+.card-burst[data-burst="grishma"] {
+  --tint: #ffd23f;
+  --tint-two: #ff8a4c;
+}
+.card-burst[data-burst="grishma"] i {
+  width: 15px;
+  height: 15px;
+  clip-path: polygon(
+    50% 0,
+    62% 38%,
+    100% 50%,
+    62% 62%,
+    50% 100%,
+    38% 62%,
+    0 50%,
+    38% 38%
+  );
+}
+.card-burst[data-burst="varsha"] {
+  --tint: #9deaff;
+  --tint-two: #63bdf2;
+}
+.card-burst[data-burst="varsha"] i {
+  width: 7px;
+  height: 12px;
+  border-radius: 50% 50% 50% 50% / 70% 70% 30% 30%;
+}
+.card-burst[data-burst="varsha"] b {
+  border: 2px solid var(--tint);
+  background: none;
+  box-shadow:
+    0 0 0 14px rgb(157 234 255 / 0.12),
+    inset 0 0 0 16px rgb(157 234 255 / 0.12);
+}
+.card-burst[data-burst="sharad"] {
+  --tint: #ff8a3d;
+  --tint-two: #d9482c;
+}
+.card-burst[data-burst="sharad"] i {
+  width: 15px;
+  height: 15px;
+  border-radius: 0 90% 0 90%;
+}
+@keyframes burst-piece {
+  0% {
+    opacity: 1;
+    scale: 0.35;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    translate: var(--dx) var(--dy);
+    rotate: var(--turn);
+    opacity: 0;
+    scale: 1;
+  }
+}
+@keyframes burst-ring {
+  from {
+    opacity: 1;
+    scale: 0.15;
+  }
+  to {
+    opacity: 0;
+    scale: 1.25;
+  }
+}
+
+/* Calendar panel. */
+.season-tile {
+  display: block;
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  background: color-mix(in oklab, var(--secondary) 55%, transparent);
+  padding: 0.6rem 0.75rem;
+}
+button.season-tile {
+  display: flex;
+  transition: border-color 0.2s ease;
+}
+button.season-tile:hover {
+  border-color: var(--primary);
+}
+.season-tile[aria-current="date"],
+.season-tile[aria-pressed="true"] {
+  border-color: var(--primary);
+  background: color-mix(in oklab, var(--primary) 22%, transparent);
+}
+.now-tag {
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  padding: 0.1rem 0.55rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+.festival-today {
+  border-radius: 1rem;
+  background: var(--gradient-neon);
+  color: var(--primary-foreground);
+  padding: 0.85rem 1rem;
+}
