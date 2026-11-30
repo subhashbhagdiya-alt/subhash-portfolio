@@ -38,7 +38,7 @@ describe("Portfolio", () => {
   it("renders all four season and six ritu choices with five visual styles", () => {
     const looks = (["spring", "summer", "autumn", "winter", "rain", "vasant", "grishma", "varsha", "sharad", "hemant", "shishir"] as const).map((season) => renderToString(<AnimeCharacter season={season} />));
     expect(new Set(looks).size).toBe(5);
-    expect(html).toContain("Hello, I’m Subhash");
+    expect(html).toContain("Hello, I’m Subhash");\n    expect(html).not.toContain("Baby");
     expect(html).toContain("4 Seasons");
     expect(html).toContain("6 Indian Ritu");
   });
