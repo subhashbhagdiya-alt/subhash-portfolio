@@ -9,6 +9,9 @@ export const profile = {
   name: "Subhash",
   role: "RAC Technician · Student · Digital Project Builder",
   email: "subhash14551221@gmail.com",
+  /** The professional summary on the resume. */
+  summary:
+    "Hardworking and dedicated, with one year of experience as an Assistant Technician. Good communication skills, basic computer knowledge, customer handling and office coordination. A quick learner and responsible team player.",
   bio: "An ITI-trained Refrigeration & Air Conditioning technician with hands-on service experience, currently pursuing B.A. and exploring AI-assisted website and app projects.",
   languages: ["Hindi (Fluent)", "English (Basic)"],
   interests: ["AI-powered tools", "Websites", "Apps", "Education", "Creative technology"],
@@ -82,7 +85,9 @@ export const qualifications: Qualification[] = [
     type: "Vocational qualification",
     status: "Completed",
     year: "2023",
-    details: ["Training in refrigeration and air conditioning servicing, maintenance and troubleshooting."],
+    details: [
+      "Training in refrigeration and air conditioning servicing, maintenance and troubleshooting.",
+    ],
   },
   {
     id: "tata-strive-tsec",

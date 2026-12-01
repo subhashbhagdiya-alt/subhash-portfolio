@@ -4,6 +4,7 @@ import {
   certificates,
   experience,
   journey,
+  profile,
   qualifications,
 } from "../data";
 import { Bullets, ExpandableCard, Facts, Section } from "../ui";
@@ -16,7 +17,21 @@ export function About() {
       title="A student building with curiosity."
       intro="What I enjoy, what I’m making and where I want to go."
     >
-      <p className="mb-8 max-w-2xl text-lg leading-relaxed text-muted-foreground">{aboutIntro}</p>
+      <p className="mb-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">{aboutIntro}</p>
+      <div className="glass tone cap mb-8 max-w-3xl rounded-3xl p-6 sm:p-7">
+        <h3 className="font-display text-xl font-bold">From my resume</h3>
+        <p className="mt-2 leading-relaxed text-muted-foreground">{profile.summary}</p>
+        <ul className="mt-4 flex flex-wrap gap-2 text-sm">
+          {experience.map((job) => (
+            <li
+              key={job.id}
+              className="rounded-full border border-primary/40 bg-primary/10 px-4 py-2"
+            >
+              {job.role}, {job.company} ({job.duration})
+            </li>
+          ))}
+        </ul>
+      </div>
       <div className="grid gap-5 md:grid-cols-3">
         {aboutTopics.map((topic, i) => (
           <ExpandableCard
@@ -140,6 +155,18 @@ export function Certificates() {
           </ExpandableCard>
         ))}
       </div>
+      <p className="mt-6 text-sm text-muted-foreground">
+        My resume also lists training:{" "}
+        {qualifications
+          .filter((q) => q.id === "iti-mrac" || q.id === "tata-strive-tsec")
+          .map((q) => q.title)
+          .join(" and ")}
+        . Details are under{" "}
+        <a href="#qualification" className="font-semibold text-primary underline">
+          Qualification
+        </a>
+        .
+      </p>
     </Section>
   );
 }
