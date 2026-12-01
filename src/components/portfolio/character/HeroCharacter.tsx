@@ -1,20 +1,47 @@
 import { useEffect, useRef, useState } from "react";
-import type { Season } from "@/lib/season";
+import type { Ritu } from "@/lib/season";
 import { AnimeCharacter } from "./AnimeCharacter";
+import type { Pose } from "./poses";
 import { useLook } from "./useLook";
 
-const CAPTION: Record<Season, string> = {
-  spring: "Spring blooms", summer: "Dressed for summer", autumn: "Autumn colours", winter: "Wrapped up for winter",
-  rain: "Ready for the rain", vasant: "Vasant ke phool", grishma: "Grishma sunshine",
-  varsha: "Varsha rain", sharad: "Sharad skies", hemant: "Hemant chill", shishir: "Shishir winter",
+const CAPTION: Record<Ritu, string> = {
+  vasant: "Dressed for Vasant, the spring",
+  grishma: "Dressed for Grishma, the summer",
+  varsha: "Ready for Varsha, the rains",
+  sharad: "Dressed for Sharad, the autumn",
+  hemant: "Cosy for Hemant, the early winter",
+  shishir: "Wrapped up for Shishir, deep winter",
 };
 
-type Props = { season: Season; reduced: boolean; onTour: () => void };
+/** What the character gets up to while it is on the stage. */
+const SHOW: Pose[] = ["idle", "wave", "dance", "wink", "cast", "cheer", "jump", "fix", "point"];
 
-export function HeroCharacter({ season, reduced, onTour }: Props) {
+type Props = {
+  ritu: Ritu;
+  reduced: boolean;
+  onTour: () => void;
+  /** Time-of-day greeting, once the clock is known. */
+  hello?: string;
+  /** Today's festival or special day, if one is listed. */
+  festival?: string;
+  /** True while the character is out roaming the page. */
+  away?: boolean;
+  onRecall?: () => void;
+};
+
+export function HeroCharacter({
+  ritu,
+  reduced,
+  onTour,
+  hello,
+  festival,
+  away = false,
+  onRecall,
+}: Props) {
   const stage = useRef<HTMLButtonElement>(null);
   const timer = useRef<number>(undefined);
   const [waving, setWaving] = useState(false);
+  const [act, setAct] = useState(0);
   useLook(stage, !reduced);
 
   // Idle animation pauses while the hero is off screen.
@@ -22,11 +49,20 @@ export function HeroCharacter({ season, reduced, onTour }: Props) {
     const el = stage.current;
     if (!el || typeof IntersectionObserver === "undefined") return;
     const observer = new IntersectionObserver(([entry]) => {
-      el.classList.toggle("paused", !entry?.isIntersecting);
+      el.toggleAttribute("data-paused", !entry?.isIntersecting);
     });
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
+
+  // A new trick every few seconds.
+  useEffect(() => {
+    if (reduced || away) return;
+    const next = window.setInterval(() => {
+      if (!stage.current?.hasAttribute("data-paused")) setAct((n) => (n + 1) % SHOW.length);
+    }, 2600);
+    return () => window.clearInterval(next);
+  }, [reduced, away]);
 
   // Parallax: the character drifts as the hero scrolls away.
   useEffect(() => {
@@ -46,16 +82,20 @@ export function HeroCharacter({ season, reduced, onTour }: Props) {
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
-  const wave = () => {
+  const tap = () => {
+    if (away) return onRecall?.();
     setWaving(true);
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setWaving(false), 1800);
   };
 
+  const pose: Pose = waving ? "wave" : SHOW[act]!;
+
   return (
     <figure className="mx-auto flex flex-col items-center">
       <div className="bubble hero-bubble mb-3 max-w-[17rem] text-center">
-        <p className="text-sm">I’m your guide. Want to see around?</p>
+        <p className="text-sm">{hello ? `${hello}! ` : ""}I’m your guide. Want to see around?</p>
+        {festival && <p className="mt-1 text-xs font-bold text-primary">Today: {festival}</p>}
         <button
           type="button"
           onClick={onTour}
@@ -67,18 +107,28 @@ export function HeroCharacter({ season, reduced, onTour }: Props) {
       <button
         ref={stage}
         type="button"
-        onClick={wave}
-        aria-label="Say hello to the character"
+        onClick={tap}
+        aria-label={away ? "Call the character back" : "Say hello to the character"}
         data-testid="hero-character"
-        className={`hero-stage relative h-44 w-32 rounded-[45%_45%_2rem_2rem] sm:h-80 sm:w-60 lg:h-[min(25rem,44svh)] lg:w-72 ${waving ? "is-waving" : ""}`}
+        className={`hero-stage relative h-48 w-36 rounded-[45%_45%_2rem_2rem] sm:h-80 sm:w-60 lg:h-[min(25rem,44svh)] lg:w-72 ${away ? "is-out" : ""}`}
       >
         <span aria-hidden="true" className="hero-halo" />
+        <span aria-hidden="true" className="hero-circle" />
         <span className="hero-figure">
-          <AnimeCharacter season={season} />
+          {/* The key replays the little hop each time the trick changes. */}
+          <span key={pose} className="hero-hop">
+            <AnimeCharacter ritu={ritu} pose={pose} />
+          </span>
         </span>
       </button>
       <figcaption className="mt-3 text-center text-sm text-muted-foreground">
-        <span aria-live="polite">{waving ? "Hi there!" : CAPTION[season]}</span>
+        <span aria-live="polite">
+          {away
+            ? "Out exploring. Tap the circle to call back."
+            : waving
+              ? "Hi there!"
+              : CAPTION[ritu]}
+        </span>
       </figcaption>
     </figure>
   );
