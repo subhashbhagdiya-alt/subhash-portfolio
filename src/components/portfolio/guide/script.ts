@@ -17,12 +17,12 @@ export const guideStops: GuideStop[] = [
   {
     id: "about",
     title: "About",
-    line: `Let’s start with the short story. Open any of the ${aboutTopics.length} cards to see interests, current building and the career goal.`,
+    line: `${profile.name} has ${experience[0]!.duration} of experience as an ${experience[0]!.role}. Open the ${aboutTopics.length} cards for interests, projects and the career goal.`,
   },
   {
     id: "qualification",
     title: "Qualification",
-    line: `Education and training are here, followed by work experience as ${experience[0]!.role}. Tap a card for details.`,
+    line: `Education and training come first, then work at ${experience[0]!.company}. Tap a card for details.`,
   },
   {
     id: "certificates",
@@ -32,7 +32,10 @@ export const guideStops: GuideStop[] = [
   {
     id: "projects",
     title: "Projects",
-    line: `${projects.length} projects at different stages. Filter them, then tap one to see features and progress.`,
+    line:
+      projects.length === 1
+        ? `${projects[0]!.title} is the project listed here. Tap the card to see its details and links.`
+        : `${projects.length} projects, such as ${list(projects.slice(0, 3).map((p) => p.title))}. Tap one to see features and progress.`,
   },
   {
     id: "person",
