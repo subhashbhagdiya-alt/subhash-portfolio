@@ -16,7 +16,7 @@ describe("Portfolio", () => {
     }
   });
 
-  it("renders every project, qualification and certificate", () => {
+  it("renders portfolio content and shows the public display name", () => {
     for (const { title } of [...projects, ...qualifications, ...certificates]) {
       expect(html).toContain(title.replace(/&/g, "&amp;"));
     }
@@ -36,11 +36,13 @@ describe("Portfolio", () => {
     }
   });
 
-  it("dresses the character differently in each season", () => {
-    const looks = (["summer", "rain", "winter"] as const).map((season) =>
-      renderToString(<AnimeCharacter season={season} />),
-    );
-    expect(new Set(looks).size).toBe(3);
+  it("renders all four season and six ritu choices with five visual styles", () => {
+    const looks = (["spring", "summer", "autumn", "winter", "rain", "vasant", "grishma", "varsha", "sharad", "hemant", "shishir"] as const).map((season) => renderToString(<AnimeCharacter season={season} />));
+    expect(new Set(looks).size).toBe(5);
+    expect(html).toContain("Subhash");
+    expect(html).not.toContain("Baby");
+    expect(html).toContain("4 Seasons");
+    expect(html).toContain("6 Indian Ritu");
   });
 
   it("guides visitors through every section after the hero, in page order", () => {

@@ -6,10 +6,10 @@
 export type Link = { label: string; url: string };
 
 export const profile = {
-  name: "Baby",
-  role: "Student / Aspiring Digital Creator",
+  name: "Subhash",
+  role: "RAC Technician · Student · Digital Project Builder",
   email: "subhash14551221@gmail.com",
-  bio: "I enjoy learning new skills and turning practical ideas into useful digital experiences. I want to build a career in Customer Support and Office Management.",
+  bio: "An ITI-trained Refrigeration & Air Conditioning technician with hands-on service experience, currently pursuing B.A. and exploring AI-assisted website and app projects.",
   languages: ["Hindi (Fluent)", "English (Basic)"],
   interests: ["AI-powered tools", "Websites", "Apps", "Education", "Creative technology"],
 };
@@ -26,7 +26,7 @@ export const nav = [
 ] as const;
 
 export const aboutIntro =
-  "I’m pursuing a B.A. and have one year of experience as an Assistant Technician. I also enjoy turning ideas into websites, apps and AI-powered tools.";
+  "I have ITI training in Mechanic Refrigeration & Air Conditioning and around one year of Assistant Technician experience. Alongside my B.A., I use AI tools to help plan, build and improve websites, apps and learning projects.";
 
 export const aboutTopics = [
   {
@@ -47,8 +47,8 @@ export const aboutTopics = [
     title: "My career goal",
     hint: "Where I want to work next",
     points: [
-      "Build a career in Customer Support and Office Management.",
-      "Use my customer handling, communication and office coordination skills.",
+      "Grow as an RAC / AC service technician, and explore digital support roles.",
+      "Apply customer handling, troubleshooting, communication and coordination skills.",
       "Keep learning as a quick, responsible team player.",
     ],
   },
@@ -72,6 +72,7 @@ export const qualifications: Qualification[] = [
     course: "Bachelor of Arts",
     type: "Degree",
     status: "Pursuing",
+    details: ["Currently studying in the 3rd year."],
   },
   {
     id: "iti-mrac",
@@ -80,6 +81,8 @@ export const qualifications: Qualification[] = [
     course: "MRAC — Mechanic Refrigeration & Air Conditioning",
     type: "Vocational qualification",
     status: "Completed",
+    year: "2023",
+    details: ["Training in refrigeration and air conditioning servicing, maintenance and troubleshooting."],
   },
   {
     id: "tata-strive-tsec",
@@ -87,6 +90,7 @@ export const qualifications: Qualification[] = [
     institute: "Tata Strive",
     course: "TSEC",
     type: "Skill Development Training",
+    year: "2025",
   },
   {
     id: "class-12",
@@ -94,6 +98,7 @@ export const qualifications: Qualification[] = [
     course: "Higher Secondary",
     type: "School education",
     status: "Completed",
+    year: "2021",
   },
   {
     id: "class-10",
@@ -111,12 +116,15 @@ export const experience = [
     company: "Weartech Engineering Pvt. Ltd., Bhopal",
     duration: "1 year",
     duties: [
-      "Installation and servicing of air conditioners",
+      "AC installation and servicing (split, cassette and tower AC)",
+      "Refrigerator servicing and basic troubleshooting",
+      "Compressor replacement and gas charging",
       "Troubleshooting and maintenance",
       "Customer handling",
       "Service coordination",
       "Documentation",
       "Team support",
+      "Preventive maintenance and basic fault diagnosis",
     ],
   },
 ];
@@ -160,117 +168,34 @@ export const projects: Project[] = [
   {
     id: "exampre",
     title: "ExamPre",
-    status: "Ongoing",
-    tone: "progress",
+    status: "Live website",
+    tone: "live",
     categories: ["Web", "Education"],
     summary: "An exam preparation platform designed to make practice and revision more organised.",
     details: [
       "Structured practice for exam preparation.",
       "Focus on clear organisation of subjects and topics.",
-      "Currently in active development.",
+      "Live website available to visit.",
     ],
-    stack: ["Web platform", "Planning", "AI-assisted building"],
-  },
-  {
-    id: "viralpilot",
-    title: "ViralPilot AI",
-    status: "Rendering test pending",
-    tone: "pending",
-    categories: ["AI", "Web"],
-    summary:
-      "Turns long YouTube videos into short highlight clips with captions, ready for any platform.",
-    details: [
-      "Extracts highlight moments from YouTube videos.",
-      "Adds captions to clips.",
-      "Exports in 9:16, 1:1 and 16:9 aspect ratios.",
-      "Renders and downloads clips using FFmpeg.",
-      "Next step: completing the rendering test.",
-    ],
-    stack: ["AI", "FFmpeg", "Video processing"],
-  },
-  {
-    id: "handwrite",
-    title: "Handwrite AI",
-    status: "Concept · In progress",
-    tone: "progress",
-    categories: ["AI"],
-    summary: "A handwriting recognition concept that turns handwritten text into digital text.",
-    details: [
-      "Exploring handwriting recognition with AI.",
-      "Currently at concept and early build stage.",
-    ],
-    stack: ["AI", "Recognition"],
-  },
-  {
-    id: "tricktable",
-    title: "Trick Table Maths",
-    status: "Website live · APK pending",
-    tone: "live",
-    categories: ["Web", "App", "Education"],
-    summary: "A learning website for maths tricks and multiplication tables.",
-    details: [
-      "Maths shortcuts and tricks for faster calculation.",
-      "Multiplication tables for learners.",
-      "Website is live.",
-      "Android app (APK) is pending.",
-    ],
-    stack: ["Website", "Android APK", "Education"],
-  },
-  {
-    id: "privacyflip",
-    title: "Privacy Flip",
-    status: "Concept · APK pending",
-    tone: "pending",
-    categories: ["App"],
-    summary: "A privacy utility app concept for keeping personal content protected.",
-    details: ["Privacy-focused utility idea.", "Android app (APK) is pending."],
-    stack: ["Android", "Utility", "Privacy"],
-  },
-  {
-    id: "bgmi",
-    title: "BGMI Tournament App",
-    status: "Planning",
-    tone: "planning",
-    categories: ["App", "Gaming"],
-    summary: "A tournament app for BGMI players with match modes, maps, prizes and rewards.",
-    details: [
-      "Modes: Solo, Duo, Squad and TDM.",
-      "Maps: Livik, Erangel and Miramar.",
-      "Tournament prizes and a leaderboard.",
-      "Reward points for players.",
-      "Currently in the planning stage.",
-    ],
-    stack: ["App design", "Gaming", "Leaderboards"],
-  },
-  {
-    id: "mathnotes",
-    title: "Math Formula & Short Tricks Notes",
-    status: "Pending",
-    tone: "pending",
-    categories: ["Education"],
-    summary: "A 50–100 page collection of maths formulas and short tricks.",
-    details: [
-      "Planned length: 50–100 pages.",
-      "Formulas and short tricks in one place.",
-      "Writing is pending.",
-    ],
-    stack: ["Notes", "Education"],
-  },
-  {
-    id: "aiweb",
-    title: "AI Website Project",
-    status: "Details coming soon",
-    tone: "soon",
-    categories: ["AI", "Web"],
-    summary: "An AI-powered website project. Name and details are not confirmed yet.",
-    details: ["Details coming soon."],
-    stack: ["AI", "Web"],
+    stack: ["Web platform", "Education"],
+    links: [{ label: "Open live website", url: "https://exam-prep-direct-box.vercel.app" }],
   },
 ];
 
 export type SkillGroup = { title: string; skills: { name: string; desc?: string }[] };
 
 export const skillGroups: SkillGroup[] = [
+  {
+    title: "Refrigeration & Air Conditioning",
+    skills: [
+      { name: "Split, cassette & tower AC servicing" },
+      { name: "AC installation and maintenance" },
+      { name: "Compressor replacement" },
+      { name: "Refrigerator servicing" },
+      { name: "Gas charging" },
+      { name: "Troubleshooting & basic fault diagnosis" },
+    ],
+  },
   {
     title: "Work and office",
     skills: [

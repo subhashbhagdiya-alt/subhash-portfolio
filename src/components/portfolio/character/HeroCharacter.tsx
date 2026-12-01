@@ -4,9 +4,9 @@ import { AnimeCharacter } from "./AnimeCharacter";
 import { useLook } from "./useLook";
 
 const CAPTION: Record<Season, string> = {
-  summer: "Dressed for summer",
-  rain: "Ready for the rain",
-  winter: "Wrapped up for winter",
+  spring: "Spring blooms", summer: "Dressed for summer", autumn: "Autumn colours", winter: "Wrapped up for winter",
+  rain: "Ready for the rain", vasant: "Vasant ke phool", grishma: "Grishma sunshine",
+  varsha: "Varsha rain", sharad: "Sharad skies", hemant: "Hemant chill", shishir: "Shishir winter",
 };
 
 type Props = { season: Season; reduced: boolean; onTour: () => void };

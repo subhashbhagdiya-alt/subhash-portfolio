@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { seasonForMonth, type Season, type SeasonChoice } from "@/lib/season";
+import { seasonForMonth, SEASON_IDS, type Season, type SeasonChoice } from "@/lib/season";
 import { readSetting, writeSetting } from "@/lib/storage";
 import { Companion } from "./character/Companion";
 import { HeroCharacter } from "./character/HeroCharacter";
@@ -53,8 +53,8 @@ function useSeason() {
     const update = () => setAutoSeason(seasonForMonth(new Date().getMonth()));
     update();
     const saved = readSetting("season");
-    if (saved === "auto" || saved === "summer" || saved === "winter" || saved === "rain")
-      setChoice(saved);
+    if (saved === "auto" || SEASON_IDS.includes(saved as Season))
+      setChoice(saved as SeasonChoice);
     document.addEventListener("visibilitychange", update);
     return () => document.removeEventListener("visibilitychange", update);
   }, []);
