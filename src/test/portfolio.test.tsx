@@ -1,10 +1,13 @@
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
+import { createDeck, ROUTINES } from "@/components/portfolio/character/acts";
 import { AnimeCharacter } from "@/components/portfolio/character/AnimeCharacter";
+import { POSES, type Pose } from "@/components/portfolio/character/poses";
 import { certificates, nav, projects, qualifications } from "@/components/portfolio/data";
 import { guideStops } from "@/components/portfolio/guide/script";
 import { Portfolio } from "@/components/portfolio/Portfolio";
+import { FOUR_SEASONS, RITUS } from "@/lib/season";
 
 describe("Portfolio", () => {
   const html = renderToString(<Portfolio />);
@@ -16,7 +19,7 @@ describe("Portfolio", () => {
     }
   });
 
-  it("renders portfolio content and shows the public display name", () => {
+  it("renders every project, qualification and certificate", () => {
     for (const { title } of [...projects, ...qualifications, ...certificates]) {
       expect(html).toContain(title.replace(/&/g, "&amp;"));
     }
@@ -36,13 +39,39 @@ describe("Portfolio", () => {
     }
   });
 
-  it("renders all four season and six ritu choices with five visual styles", () => {
-    const looks = (["spring", "summer", "autumn", "winter", "rain", "vasant", "grishma", "varsha", "sharad", "hemant", "shishir"] as const).map((season) => renderToString(<AnimeCharacter season={season} />));
-    expect(new Set(looks).size).toBe(5);
+  it("dresses the character differently in each ritu", () => {
+    const looks = RITUS.map((ritu) => renderToString(<AnimeCharacter ritu={ritu.id} />));
+    expect(new Set(looks).size).toBe(6);
+  });
+
+  it("draws every pose differently", () => {
+    const poses = Object.keys(POSES) as Pose[];
+    const drawn = poses.map((pose) => renderToString(<AnimeCharacter ritu="sharad" pose={pose} />));
+    expect(new Set(drawn).size).toBe(poses.length);
+  });
+
+  it("performs every act before repeating, starting with magic", () => {
+    const deal = createDeck(() => 0.42);
+    const dealt = Array.from({ length: ROUTINES.length * 3 }, () => deal().id);
+    expect(dealt[0]).toBe("magic");
+    expect(new Set(dealt.slice(0, ROUTINES.length)).size).toBe(ROUTINES.length);
+    expect(dealt.some((id, i) => i > 0 && id === dealt[i - 1])).toBe(false);
+  });
+
+  it("shows the professional summary from the resume", () => {
+    expect(html).toContain("From my resume");
+    expect(html).toContain("one year of experience as an Assistant Technician");
+  });
+
+  it("shows the name from the resume", () => {
     expect(html).toContain("Subhash");
     expect(html).not.toContain("Baby");
-    expect(html).toContain("4 Seasons");
-    expect(html).toContain("6 Indian Ritu");
+  });
+
+  it("has a panel for the date, seasons, ritus and festivals", () => {
+    expect(html).toContain('id="today"');
+    for (const { hindi } of RITUS) expect(html).toContain(hindi);
+    for (const { english } of FOUR_SEASONS) expect(html).toContain(english);
   });
 
   it("guides visitors through every section after the hero, in page order", () => {

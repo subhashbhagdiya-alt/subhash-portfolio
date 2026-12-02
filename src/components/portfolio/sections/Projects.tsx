@@ -3,7 +3,12 @@ import { projects, type Category, type Project } from "../data";
 import { Icon, type IconName } from "../Icon";
 import { Bullets, Section } from "../ui";
 
-const FILTERS: ("All" | Category)[] = ["All", "AI", "Web", "App", "Education", "Gaming"];
+const CATEGORIES: Category[] = ["AI", "Web", "App", "Education", "Gaming"];
+/** Only categories that have a project get a filter button. */
+const FILTERS: ("All" | Category)[] = [
+  "All",
+  ...CATEGORIES.filter((category) => projects.some((p) => p.categories.includes(category))),
+];
 
 const toneClass: Record<Project["tone"], string> = {
   live: "text-live border-live/40 bg-live/10",
