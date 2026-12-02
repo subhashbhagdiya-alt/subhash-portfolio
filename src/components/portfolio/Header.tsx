@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { Ritu, RituChoice } from "@/lib/season";
+import type { FourSeason, Ritu, RituChoice } from "@/lib/season";
 import { nav, profile } from "./data";
 import { Logo } from "./Logo";
 import { RituPicker } from "./RituPicker";
@@ -7,12 +7,13 @@ import { RituPicker } from "./RituPicker";
 type Props = {
   choice: RituChoice;
   autoRitu: Ritu;
+  season: FourSeason;
   onRitu: (choice: RituChoice) => void;
   /** The section currently on screen. */
   active: string;
 };
 
-export function Header({ choice, autoRitu, onRitu, active }: Props) {
+export function Header({ choice, autoRitu, season, onRitu, active }: Props) {
   const [menu, setMenu] = useState(false);
 
   useEffect(() => {
@@ -50,7 +51,7 @@ export function Header({ choice, autoRitu, onRitu, active }: Props) {
           {links(false)}
         </ul>
         <div className="flex items-center gap-2">
-          <RituPicker choice={choice} autoRitu={autoRitu} onPick={onRitu} />
+          <RituPicker choice={choice} autoRitu={autoRitu} season={season} onPick={onRitu} />
           <button
             type="button"
             className="rounded-xl border border-border px-3 py-2 lg:hidden"

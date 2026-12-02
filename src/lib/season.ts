@@ -108,6 +108,18 @@ export const FOUR_SEASONS = [
   { english: "Winter", hindi: "सर्दी", months: "December to February" },
 ] as const;
 
+export type FourSeason = (typeof FOUR_SEASONS)[number]["english"];
+
+/** The season each ritu falls in, used when a ritu is picked by hand. */
+export const RITU_SEASON: Record<Ritu, FourSeason> = {
+  vasant: "Spring",
+  grishma: "Summer",
+  varsha: "Summer",
+  sharad: "Autumn",
+  hemant: "Winter",
+  shishir: "Winter",
+};
+
 /** The four-season calendar of the northern hemisphere. month is 0-11. */
 export function seasonOfYear(month: number) {
   return FOUR_SEASONS[Math.floor(((month + 10) % 12) / 3)]!;

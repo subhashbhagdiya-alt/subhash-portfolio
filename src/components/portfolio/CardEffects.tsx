@@ -23,6 +23,8 @@ export function CardEffects({ ritu, reduced }: { ritu: Ritu; reduced: boolean })
       const box = card.getBoundingClientRect();
       card.style.setProperty("--tx", `${Math.round(x - box.left)}px`);
       card.style.setProperty("--ty", `${Math.round(y - box.top)}px`);
+      if (box.width)
+        card.style.setProperty("--foil-x", `${Math.round(((x - box.left) / box.width) * 100)}%`);
       return box;
     };
     const onMove = (event: PointerEvent) => {

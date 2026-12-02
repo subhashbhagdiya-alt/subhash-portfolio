@@ -4,14 +4,20 @@ import {
   RITUS,
   rituInfo,
   SEASON_RITU,
+  type FourSeason,
   type Ritu,
   type RituChoice,
 } from "@/lib/season";
 
-type Props = { choice: RituChoice; autoRitu: Ritu; onPick: (choice: RituChoice) => void };
+type Props = {
+  choice: RituChoice;
+  autoRitu: Ritu;
+  season: FourSeason;
+  onPick: (choice: RituChoice) => void;
+};
 
 /** One header button that opens the list of six ritus and the automatic setting. */
-export function RituPicker({ choice, autoRitu, onPick }: Props) {
+export function RituPicker({ choice, autoRitu, season, onPick }: Props) {
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const current = rituInfo(choice === "auto" ? autoRitu : choice);
@@ -61,14 +67,14 @@ export function RituPicker({ choice, autoRitu, onPick }: Props) {
         data-testid="ritu-button"
         aria-expanded={open}
         aria-controls="ritu-menu"
-        aria-label={`Season theme: ${current.name}${choice === "auto" ? ", automatic" : ""}`}
+        aria-label={`Season and ritu: ${season} and ${current.name}${choice === "auto" ? ", automatic" : ""}`}
         onClick={() => setOpen(!open)}
         className="flex items-center gap-1.5 rounded-full border border-border px-3 py-2 text-xs font-semibold transition-colors hover:bg-secondary"
       >
         <span aria-hidden="true" className="text-primary">
           {current.icon}
         </span>
-        {current.name}
+        {season} + {current.name}
         <span aria-hidden="true" className="text-muted-foreground">
           ▾
         </span>

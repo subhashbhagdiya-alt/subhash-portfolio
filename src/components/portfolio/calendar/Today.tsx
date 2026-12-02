@@ -14,7 +14,8 @@ export function DateChip() {
     const iso = indiaDate(now);
     const ritu = rituForDate(monthOf(iso), dayOf(iso));
     const info = RITUS.find((item) => item.id === ritu)!;
-    text = `${formatDay(now, "short")}, ${formatTime(now)} IST, ${info.name} ritu`;
+    const season = seasonOfYear(monthOf(iso)).english;
+    text = `${formatDay(now, "short")}, ${formatTime(now)} IST · ${season} + ${info.name} ritu`;
   }
   return (
     <a
