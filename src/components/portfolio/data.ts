@@ -39,11 +39,10 @@ export const aboutTopics = [
   },
   {
     title: "What I’m building",
-    hint: "Projects at different stages",
+    hint: "Live work you can open",
     points: [
-      "Learning platforms such as ExamPre and Trick Table Maths.",
-      "AI ideas such as ViralPilot AI and Handwrite AI.",
-      "App concepts such as Privacy Flip and a BGMI tournament app.",
+      "ExamPre, a live exam preparation website.",
+      "More website, AI and app ideas, added here once they have a live link.",
     ],
   },
   {
