@@ -39,7 +39,7 @@
 }
 .welcome-girl {
   height: min(15rem, 32svh);
-  aspect-ratio: 240 / 336;
+  aspect-ratio: 240 / 304;
 }
 .welcome-hello {
   color: var(--primary);
