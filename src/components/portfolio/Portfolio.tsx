@@ -40,7 +40,7 @@ const glance: { href: string; icon: IconName; label: string; value: string }[] =
     href: "#qualification",
     icon: "tool",
     label: experience[0]!.role,
-    value: `${experience[0]!.duration} of experience`,
+    value: "Previous role",
   },
   { href: "#projects", icon: "rocket", label: "Projects", value: `${projects.length} to explore` },
   {
