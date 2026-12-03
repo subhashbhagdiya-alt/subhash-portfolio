@@ -27,7 +27,7 @@ export function About() {
               key={job.id}
               className="rounded-full border border-primary/40 bg-primary/10 px-4 py-2"
             >
-              {job.role}, {job.company} ({job.duration})
+              {job.role}, {job.company}
             </li>
           ))}
         </ul>
@@ -88,7 +88,7 @@ export function Qualifications() {
           <ExpandableCard
             key={job.id}
             icon="tool"
-            kicker={job.duration}
+            kicker="Previous role"
             title={job.role}
             subtitle={job.company}
           >

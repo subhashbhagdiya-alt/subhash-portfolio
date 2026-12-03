@@ -9,12 +9,13 @@ export const profile = {
   name: "Subhash",
   role: "RAC Technician · Student · Digital Project Builder",
   email: "subhash14551221@gmail.com",
+  socialLinks: [{ label: "GitHub", url: "https://github.com/subhashbhagdiya-alt" }],
   /** The professional summary on the resume. */
   summary:
-    "Hardworking and dedicated, with one year of experience as an Assistant Technician. Good communication skills, basic computer knowledge, customer handling and office coordination. A quick learner and responsible team player.",
+    "ITI-trained Refrigeration & Air Conditioning technician with Assistant Technician experience. Skilled in AC servicing, basic troubleshooting, customer handling and service coordination. Good communication skills, basic computer knowledge and a responsible, team-oriented approach.",
   bio: "An ITI-trained Refrigeration & Air Conditioning technician with hands-on service experience, currently pursuing B.A. and exploring AI-assisted website and app projects.",
   languages: ["Hindi (Fluent)", "English (Basic)"],
-  interests: ["AI-powered tools", "Websites", "Apps", "Education", "Creative technology"],
+  interests: ["AI", "Website Building", "AI Tools", "BGMI", "Chess"],
 };
 
 export const nav = [
@@ -29,13 +30,13 @@ export const nav = [
 ] as const;
 
 export const aboutIntro =
-  "I have ITI training in Mechanic Refrigeration & Air Conditioning and around one year of Assistant Technician experience. Alongside my B.A., I use AI tools to help plan, build and improve websites, apps and learning projects.";
+  "I have ITI training in Mechanic Refrigeration & Air Conditioning and experience as an Assistant Technician. Alongside my B.A. studies, I use AI tools to plan, build and improve website, app and learning projects.";
 
 export const aboutTopics = [
   {
     title: "What I’m interested in",
     hint: "The areas I like exploring",
-    points: ["AI-powered tools", "Websites and apps", "Education and creative technology"],
+    points: ["Exploring AI and AI tools", "Building websites and digital projects", "BGMI and chess"],
   },
   {
     title: "What I’m building",
@@ -70,16 +71,15 @@ export type Qualification = {
 export const qualifications: Qualification[] = [
   {
     id: "ba",
-    title: "B.A. — 3rd Year",
+    title: "B.A. — 2nd Year",
     course: "Bachelor of Arts",
     type: "Degree",
     status: "Pursuing",
-    details: ["Currently studying in the 3rd year."],
+    details: ["Currently pursuing the B.A. degree."],
   },
   {
     id: "iti-mrac",
     title: "ITI — MRAC",
-    institute: "ITI",
     course: "MRAC — Mechanic Refrigeration & Air Conditioning",
     type: "Vocational qualification",
     status: "Completed",
@@ -118,7 +118,6 @@ export const experience = [
     id: "weartech",
     role: "Assistant Technician",
     company: "Weartech Engineering Pvt. Ltd., Bhopal",
-    duration: "1 year",
     duties: [
       "AC installation and servicing (split, cassette and tower AC)",
       "Refrigerator servicing and basic troubleshooting",
@@ -171,7 +170,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: "exampre",
-    title: "ExamPre",
+    title: "ExamPrep",
     status: "Live website",
     tone: "live",
     categories: ["Web", "Education"],
@@ -240,7 +239,7 @@ export const journey = [
   {
     stage: "Work",
     title: "Assistant Technician",
-    text: "One year at Weartech Engineering Pvt. Ltd., Bhopal.",
+    text: "Assistant Technician at Weartech Engineering Pvt. Ltd., Bhopal.",
   },
   {
     stage: "Certificates",
@@ -250,6 +249,6 @@ export const journey = [
   {
     stage: "Now",
     title: "B.A. and projects",
-    text: "Pursuing B.A. (3rd year) and building AI, web, app and education projects.",
+    text: "Pursuing B.A. and building AI, web, app and education projects.",
   },
 ];
