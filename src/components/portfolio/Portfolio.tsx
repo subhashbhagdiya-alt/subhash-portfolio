@@ -173,7 +173,7 @@ export function Portfolio() {
               I turn ideas into <span className="text-neon">digital projects</span>.
             </h1>
             <p
-              className="rise mx-auto mt-5 max-w-xl text-base text-muted-foreground sm:text-xl lg:mx-0"
+              className="hero-description rise mx-auto mt-5 max-w-xl text-base text-muted-foreground sm:text-xl lg:mx-0"
               style={{ animationDelay: ".24s" }}
             >
               Building ideas into digital experiences. I’m a student and aspiring creator exploring
