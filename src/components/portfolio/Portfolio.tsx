@@ -1,5 +1,14 @@
 import { useCallback, useEffect, useState } from "react";
-import { rituForDate, rituFromSaved, rituInfo, type Ritu, type RituChoice } from "@/lib/season";
+import {
+  RITU_SEASON,
+  rituForDate,
+  rituFromSaved,
+  rituInfo,
+  seasonOfYear,
+  type FourSeason,
+  type Ritu,
+  type RituChoice,
+} from "@/lib/season";
 import { readSetting, writeSetting } from "@/lib/storage";
 import { greeting, useToday } from "./calendar/clock";
 import { festivalsOn } from "./calendar/festivals";
@@ -93,12 +102,17 @@ function useRitu(today: string | null) {
     ? rituForDate(Number(today.slice(5, 7)) - 1, Number(today.slice(8, 10)))
     : "hemant";
   const ritu: Ritu = choice === "auto" ? autoRitu : choice;
-  return { ritu, choice, autoRitu, pick };
+  // Both run together: the calendar season and the ritu. A hand-picked ritu brings its season.
+  const season: FourSeason =
+    choice === "auto" && today
+      ? seasonOfYear(Number(today.slice(5, 7)) - 1).english
+      : RITU_SEASON[ritu];
+  return { ritu, season, choice, autoRitu, pick };
 }
 
 export function Portfolio() {
   const today = useToday();
-  const { ritu, choice, autoRitu, pick } = useRitu(today?.iso ?? null);
+  const { ritu, season, choice, autoRitu, pick } = useRitu(today?.iso ?? null);
   const festivals = today ? festivalsOn(today.iso) : [];
   const mood = festivals.find((item) => item.mood)?.mood;
   const reduced = useReducedMotion();
@@ -125,6 +139,7 @@ export function Portfolio() {
     <div
       data-season={rituInfo(ritu).base}
       data-ritu={ritu}
+      data-four={season}
       className="relative min-h-screen text-foreground"
     >
       <a
@@ -133,9 +148,9 @@ export function Portfolio() {
       >
         Skip to content
       </a>
-      <SeasonBackground ritu={ritu} reduced={reduced} mood={mood} />
+      <SeasonBackground ritu={ritu} season={season} reduced={reduced} mood={mood} />
       <CardEffects ritu={ritu} reduced={reduced} />
-      <Header choice={choice} autoRitu={autoRitu} onRitu={pick} active={section} />
+      <Header choice={choice} autoRitu={autoRitu} season={season} onRitu={pick} active={section} />
 
       <main id="main">
         <section

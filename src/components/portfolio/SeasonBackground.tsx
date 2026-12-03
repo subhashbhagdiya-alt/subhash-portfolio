@@ -1,12 +1,12 @@
 import { useEffect, useRef } from "react";
-import { rituInfo, type Ritu } from "@/lib/season";
+import { rituInfo, type FourSeason, type Ritu } from "@/lib/season";
 import type { Mood } from "./calendar/festivals";
 import { createRituEffect } from "./season/ritu";
 import { Scenery } from "./season/Scenery";
 
-type Props = { ritu: Ritu; reduced: boolean; mood?: Mood };
+type Props = { ritu: Ritu; season: FourSeason; reduced: boolean; mood?: Mood };
 
-export function SeasonBackground({ ritu, reduced, mood }: Props) {
+export function SeasonBackground({ ritu, season, reduced, mood }: Props) {
   const backRef = useRef<HTMLCanvasElement>(null);
   const frontRef = useRef<HTMLCanvasElement>(null);
 
@@ -19,7 +19,7 @@ export function SeasonBackground({ ritu, reduced, mood }: Props) {
 
     let width = 0;
     let height = 0;
-    let effect = createRituEffect(ritu, 1, 1, true, mood);
+    let effect = createRituEffect(ritu, 1, 1, true, mood, season);
     let raf = 0;
     let last = performance.now();
     let wind = 0;
@@ -45,7 +45,7 @@ export function SeasonBackground({ ritu, reduced, mood }: Props) {
         canvas.height = height * dpr;
         ctx?.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
-      if (rebuild) effect = createRituEffect(ritu, width, height, small, mood);
+      if (rebuild) effect = createRituEffect(ritu, width, height, small, mood, season);
     };
 
     const draw = (now: number) => {
@@ -94,7 +94,7 @@ export function SeasonBackground({ ritu, reduced, mood }: Props) {
       window.removeEventListener("scroll", onScroll);
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, [ritu, reduced, mood]);
+  }, [ritu, season, reduced, mood]);
 
   return (
     <>
@@ -102,6 +102,7 @@ export function SeasonBackground({ ritu, reduced, mood }: Props) {
         aria-hidden="true"
         data-testid="season-scene"
         data-scene={ritu}
+        data-four={season}
         className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-background"
       >
         <div className={`season-glow season-${rituInfo(ritu).base} ritu-${ritu}`} />

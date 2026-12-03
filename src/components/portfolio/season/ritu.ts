@@ -1,4 +1,4 @@
-import type { Ritu } from "@/lib/season";
+import type { FourSeason, Ritu } from "@/lib/season";
 import type { Mood } from "../calendar/festivals";
 import { createEffect, type Effect } from "./effects";
 
@@ -335,18 +335,69 @@ function weather(ritu: Ritu, width: number, height: number, small: boolean): Eff
   }
 }
 
+/**
+ * The four-season layer that plays together with the ritu: blossom in spring, glow in
+ * summer, falling leaves in autumn and snow in winter. It is skipped when the ritu
+ * already draws the very same thing.
+ */
+function seasonLayer(
+  season: FourSeason,
+  ritu: Ritu,
+  width: number,
+  height: number,
+  small: boolean,
+) {
+  const light = { glow: "#fff0a8", glows: 0, kites: 0 };
+  switch (season) {
+    case "Spring":
+      if (ritu === "vasant") return null;
+      return drift(
+        {
+          ...light,
+          colors: ["#ffc2d9", "#fff0f5", "#ff9ec4"],
+          shape: "petal",
+          count: 16,
+          butterflies: small ? 1 : 3,
+        },
+        width,
+        height,
+        small,
+      );
+    case "Summer":
+      return ritu === "grishma" ? null : createEffect("summer", width, height, small);
+    case "Autumn":
+      if (ritu === "sharad") return null;
+      return drift(
+        {
+          ...light,
+          colors: ["#ff8a3d", "#f5b940", "#b8452a"],
+          shape: "leaf",
+          count: 16,
+          butterflies: 0,
+        },
+        width,
+        height,
+        small,
+      );
+    case "Winter":
+      return ritu === "shishir" ? null : createEffect("winter", width, height, small);
+  }
+}
+
 export function createRituEffect(
   ritu: Ritu,
   width: number,
   height: number,
   small: boolean,
   mood?: Mood,
+  season?: FourSeason,
 ): Effect {
-  const sky = weather(ritu, width, height, small);
-  if (!mood) return sky;
-  const party = celebration(mood, width, height);
+  const layers: Effect[] = [weather(ritu, width, height, small)];
+  const extra = season ? seasonLayer(season, ritu, width, height, small) : null;
+  if (extra) layers.push(extra);
+  if (mood) layers.push(celebration(mood, width, height));
+  if (layers.length === 1) return layers[0]!;
   return (frame) => {
-    sky(frame);
-    party(frame);
+    for (const layer of layers) layer(frame);
   };
 }
