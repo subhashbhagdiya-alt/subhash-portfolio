@@ -197,10 +197,14 @@ export function Contact() {
             <CopyEmail />
           </div>
           <dl className="mt-6 grid gap-4">
-            {["LinkedIn", "GitHub"].map((c) => (
-              <div key={c} className="rounded-2xl border border-dashed border-border p-5">
-                <dt className="text-sm font-semibold">{c}</dt>
-                <dd className="mt-1 text-sm text-muted-foreground">Coming soon</dd>
+            {profile.socialLinks.map((link) => (
+              <div key={link.label} className="rounded-2xl border border-border p-5">
+                <dt className="text-sm font-semibold">{link.label}</dt>
+                <dd className="mt-1 text-sm">
+                  <a href={link.url} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                    View profile
+                  </a>
+                </dd>
               </div>
             ))}
           </dl>
