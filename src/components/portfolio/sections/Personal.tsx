@@ -84,7 +84,7 @@ export function Skills() {
       title="What I work with."
       intro="Work strengths, project building and everyday digital skills."
     >
-      <div className="grid gap-5 lg:grid-cols-3">
+      <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
         {skillGroups.map((group, i) => (
           <div key={group.title} className="glass tone cap rounded-3xl p-6">
             <span className="card-icon mb-4">
