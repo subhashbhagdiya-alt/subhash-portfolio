@@ -27,18 +27,40 @@ function Leg({ side, limb, clothes }: { side: Side; limb: Limb; clothes: Clothes
   const knee: [number, number] = [(hip[0] + limb.bend[0]) / 2, (hip[1] + limb.bend[1]) / 2];
   return (
     <g className={`a-leg a-leg-${side}`} style={{ transformOrigin: `${hip[0]}px ${hip[1]}px` }}>
-      <path
-        d={taper(hip, limb.bend, limb.end, 25, 16)}
-        fill={clothes.shorts ? SKIN : clothes.trousers}
-        {...line}
-      />
-      {clothes.shorts && (
-        <path d={taper(hip, knee, limb.bend, 28, 24)} fill={clothes.trousers} {...line} />
-      )}
+      <path d={taper(hip, limb.bend, limb.end, 21, 13)} fill={SKIN} {...line} />
+      {/* Knee socks with a coloured band. */}
+      <path d={taper(knee, limb.bend, limb.end, 17, 14)} fill="#f7f3ff" {...line} />
+      <path d={taper(knee, knee, [knee[0], knee[1] + 3], 17, 17)} fill={clothes.trim} {...line} />
       <g transform={`translate(${x + toe} ${y})`}>
         <path d="M-14 2q2-13 14-12t14 11q3 13-7 14H-8q-10-1-6-13z" fill={clothes.shoe} {...line} />
         <path d="M-12 12h24" stroke={clothes.sole} strokeWidth="4.5" strokeLinecap="round" />
         <path d="M-7-3q7-4 13 0" stroke="#fff" strokeOpacity=".7" strokeWidth="2.5" />
+      </g>
+    </g>
+  );
+}
+
+function Tail({ trim, hair, mirror }: { trim: string; hair: string; mirror?: boolean }) {
+  return (
+    <g transform={mirror ? "matrix(-1 0 0 1 240 0)" : undefined}>
+      <g
+        className={`a-tail ${mirror ? "a-tail-late" : ""}`}
+        style={{ transformOrigin: "70px 92px" }}
+      >
+        <path
+          d="M72 86C32 80 6 128 14 190c3 28 18 50 30 50-8-26-2-50 12-72 8-14 22-30 30-44z"
+          fill={`url(#${hair})`}
+          {...line}
+        />
+        <path
+          d="M30 140q-6 30 6 60"
+          stroke="#a99cff"
+          strokeWidth="3"
+          strokeLinecap="round"
+          opacity=".6"
+        />
+        <path d="M68 90l-18-14q-5 14 2 26zM68 90l15-18q7 12-1 24z" fill={trim} {...line} />
+        <circle cx="68" cy="90" r="4.5" fill={trim} {...line} />
       </g>
     </g>
   );
@@ -140,6 +162,8 @@ export function AnimeCharacter({ ritu, pose = "idle" }: { ritu: Ritu; pose?: Pos
           </>
         )}
         <g className="a-upper">
+          <Tail trim={clothes.trim} hair={hair} />
+          <Tail trim={clothes.trim} hair={hair} mirror />
           <g className="a-hair-back">
             <path
               className="a-locks"
