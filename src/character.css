@@ -625,3 +625,69 @@ html.overflow-hidden .roamer {
     transform: none;
   }
 }
+
+/* Marvel roster: each page load selects one hero; their signature power remains visible while they perform. */
+.marvel-character .marvel-power {
+  transform-origin: 120px 205px;
+  opacity: .72;
+  pointer-events: none;
+}
+.marvel-character .marvel-power[data-active] {
+  opacity: 1;
+}
+.marvel-character .marvel-burst {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: marvel-burst 1.1s ease-out infinite;
+}
+.marvel-character .power-repulsor circle,
+.marvel-character .power-vibranium path,
+.marvel-character .power-mystic ellipse {
+  animation: marvel-pulse 1.35s ease-in-out infinite alternate;
+}
+.marvel-character .power-lightning,
+.marvel-character .power-claws,
+.marvel-character .power-katanas {
+  animation: marvel-strike .7s ease-in-out infinite alternate;
+}
+.marvel-character .power-chaos,
+.marvel-character .power-illusion,
+.marvel-character .power-cosmic,
+.marvel-character .power-gamma {
+  animation: marvel-aura 2s ease-in-out infinite alternate;
+}
+.marvel-character .power-web {
+  animation: marvel-web 2.2s ease-in-out infinite alternate;
+}
+.marvel-character[data-pose="cast"] .marvel-power,
+.marvel-character[data-pose="cheer"] .marvel-power,
+.marvel-character[data-pose="jump"] .marvel-power,
+.marvel-character[data-pose="fly"] .marvel-power {
+  opacity: 1;
+}
+@keyframes marvel-burst {
+  0% { scale: .45; opacity: .95; }
+  100% { scale: 1.5; opacity: 0; }
+}
+@keyframes marvel-pulse {
+  from { opacity: .45; }
+  to { opacity: 1; }
+}
+@keyframes marvel-strike {
+  from { translate: -2px 2px; }
+  to { translate: 3px -3px; }
+}
+@keyframes marvel-aura {
+  from { opacity: .4; scale: .94; }
+  to { opacity: 1; scale: 1.06; }
+}
+@keyframes marvel-web {
+  from { opacity: .45; }
+  to { opacity: .9; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marvel-character .marvel-power,
+  .marvel-character .marvel-burst {
+    animation: none !important;
+  }
+}
