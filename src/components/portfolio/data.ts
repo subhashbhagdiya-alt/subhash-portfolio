@@ -6,7 +6,7 @@
 export type Link = { label: string; url: string };
 
 export const profile = {
-  name: "Subhash",
+  name: "Subhash Bhagdiya",
   role: "RAC Technician · Student · Digital Project Builder",
   email: "subhash14551221@gmail.com",
   socialLinks: [{ label: "GitHub", url: "https://github.com/subhashbhagdiya-alt" }],
@@ -42,7 +42,7 @@ export const aboutTopics = [
     title: "What I’m building",
     hint: "Live work you can open",
     points: [
-      "ExamPre, a live exam preparation website.",
+      "ExamPrep, a live exam preparation website.",
       "More website, AI and app ideas, added here once they have a live link.",
     ],
   },
@@ -181,7 +181,10 @@ export const projects: Project[] = [
       "Live website available to visit.",
     ],
     stack: ["Web platform", "Education"],
-    links: [{ label: "Open live website", url: "https://exam-prep-direct-box.vercel.app" }],
+    links: [
+      { label: "Open live website", url: "https://exam-prep-direct-box.vercel.app" },
+      { label: "View source code", url: "https://github.com/subhashbhagdiya-alt/exam-mock-platform" },
+    ],
   },
 ];
 

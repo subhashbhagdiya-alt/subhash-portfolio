@@ -72,7 +72,7 @@ describe("Portfolio", () => {
   });
 
   it("shows the name from the resume", () => {
-    expect(html).toContain("Subhash");
+    expect(html).toContain("Subhash Bhagdiya");
     expect(html).not.toContain("Baby");
   });
 
@@ -88,6 +88,16 @@ describe("Portfolio", () => {
 
   it("offers the guided tour from the first screen", () => {
     expect(html).toContain("Take the tour");
+  });
+
+  it("shows the correct ExamPrep project title and verified source link", () => {
+    const project = projects.find((item) => item.id === "exampre");
+    expect(project?.title).toBe("ExamPrep");
+    expect(project?.links).toContainEqual({
+      label: "View source code",
+      url: "https://github.com/subhashbhagdiya-alt/exam-mock-platform",
+    });
+    expect(html).not.toContain("ExamPre, a live exam preparation website.");
   });
 
   it("keeps project ids unique", () => {
