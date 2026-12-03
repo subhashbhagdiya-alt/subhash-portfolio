@@ -77,7 +77,7 @@ describe("Portfolio", () => {
 
   it("shows the professional summary from the resume", () => {
     expect(html).toContain("From my resume");
-    expect(html).toContain("Assistant Technician experience");
+    expect(html).toContain("experience as an Assistant Technician");
     expect(html).not.toContain("one year of experience");
   });
 
