@@ -9,6 +9,7 @@ export const profile = {
   name: "Subhash",
   role: "RAC Technician · Student · Digital Project Builder",
   email: "subhash14551221@gmail.com",
+  socialLinks: [{ label: "GitHub", url: "https://github.com/subhashbhagdiya-alt" }],
   /** The professional summary on the resume. */
   summary:
     "ITI-trained Refrigeration & Air Conditioning technician with Assistant Technician experience. Skilled in AC servicing, basic troubleshooting, customer handling and service coordination. Good communication skills, basic computer knowledge and a responsible, team-oriented approach.",
