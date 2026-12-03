@@ -62,11 +62,11 @@ describe("Portfolio", () => {
     expect(new Set(looks).size).toBe(6);
   });
 
-  it("uses the original male anime guide design", () => {
+  it("renders a Marvel hero SVG with its power identity", () => {
     const character = renderToString(<AnimeCharacter ritu="hemant" pose="idle" />);
-    expect(character).toContain('data-character="male-guide"');
-    expect(character).toContain("male-iris-");
-    expect(character).toContain("male-hair-");
+    expect(character).toContain('data-character="spider-man"');
+    expect(character).toContain('data-hero="Spider-Man"');
+    expect(character).toContain('data-power="web"');
   });
 
   it("draws every pose differently", () => {
