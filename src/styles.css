@@ -783,3 +783,52 @@ summary::-webkit-details-marker {
   .hero-visual::before,
   .hero-visual::after { transition: none; }
 }
+
+
+/* Stage 4 — keep the cinematic scene, but reduce continuous work on phones. */
+@media (max-width: 639px) {
+  .glass {
+    backdrop-filter: blur(8px) saturate(125%);
+  }
+
+  /* Keep each seasonal layer visible while stopping decorative infinite loops. */
+  .heat-shimmer,
+  .stars,
+  .aurora,
+  .sun-rays,
+  .cloud,
+  .glass-drops,
+  .lit,
+  .sway {
+    animation: none;
+  }
+
+  .season-glow,
+  .hero-visual::before,
+  .hero-visual::after {
+    transition-duration: 0.2s;
+  }
+
+  /* Avoid text and cards being pushed wider by long labels or URLs. */
+  main,
+  main section,
+  .hero-copy,
+  .hero-visual {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  img,
+  svg,
+  video,
+  canvas {
+    max-width: 100%;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .cap:hover,
+  .glass:hover {
+    transform: none;
+  }
+}
