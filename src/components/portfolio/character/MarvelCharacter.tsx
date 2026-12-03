@@ -79,7 +79,7 @@ export function MarvelCharacter({ ritu, pose = "idle" }: { ritu: Ritu; pose?: Po
   const left = SHOULDERS.left, right = SHOULDERS.right;
   const uid = hero.id;
   return <svg viewBox="0 0 240 336" className="anime marvel-character size-full overflow-visible"
-    data-character={hero.id} data-hero={hero.name} data-power={hero.power} data-action={hero.action} data-line={hero.line} data-ritu={ritu} data-pose={signaturePose}
+    data-character={hero.id} data-hero={hero.name} data-power={hero.power} data-action={hero.action} data-line={hero.line} data-ritu={ritu} data-pose={pose} data-action-pose={signaturePose}
     fill="none" aria-hidden="true" focusable="false">
     <defs>
       <linearGradient id={`suit-${uid}`} x1="0" y1="0" x2="1" y2="1"><stop stopColor={hero.suit}/><stop offset="1" stopColor={hero.shade}/></linearGradient>
