@@ -25,6 +25,11 @@ export const guideStops: GuideStop[] = [
     line: `Education and training come first, then work at ${experience[0]!.company}. Tap a card for details.`,
   },
   {
+    id: "resume",
+    title: "Resume",
+    line: "A print-ready summary of verified experience, education, technical skills and certificates. Use Save resume as PDF to export it.",
+  },
+  {
     id: "certificates",
     title: "Certificates",
     line: `There are ${certificates.length} certificates here, from ${list(issuers)}.`,
