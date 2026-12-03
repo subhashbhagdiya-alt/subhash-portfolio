@@ -41,3 +41,5 @@ Complete stages in order. Do not start a later stage until the current stage is 
 - 2026-12-03: Added the user's confirmed interests (AI, website building, AI tools, BGMI, and chess) to the Person section data on `stage-3-interests-hobbies`. This is a content update only; the full Stage 3 profile/resume audit remains pending.
 
 - 2026-12-03: Stage 3 accuracy pass removed the unsupported employment duration. Follow-up review also fixed stale duration references in the hero and experience cards, which otherwise displayed undefined values. Added the known GitHub profile link and removed the unverified LinkedIn placeholder. Full Stage 3 audit and link verification remain pending.
+
+- 2026-12-03: Additional Stage 3 pass corrected B.A. year to 2nd year, removed an unverified generic ITI institute label, corrected the live project title to ExamPrep, updated stale resume regression assertions, and changed the four skill groups to a balanced 2x2 / 4-column responsive layout. Latest branch commits are saved; CI is not configured to run for PRs targeting stacked feature branches (workflow only targets `main`).
