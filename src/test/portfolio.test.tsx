@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { createDeck, ROUTINES } from "@/components/portfolio/character/acts";
 import { AnimeCharacter } from "@/components/portfolio/character/AnimeCharacter";
 import { POSES, type Pose } from "@/components/portfolio/character/poses";
-import { certificates, nav, projects, qualifications } from "@/components/portfolio/data";
+import { certificates, experience, nav, projects, qualifications, skillGroups } from "@/components/portfolio/data";
 import { guideStops } from "@/components/portfolio/guide/script";
 import { Portfolio } from "@/components/portfolio/Portfolio";
 import { FOUR_SEASONS, RITUS } from "@/lib/season";
@@ -27,6 +27,16 @@ describe("Portfolio", () => {
 
   it("shows work experience", () => {
     expect(html).toContain("Weartech Engineering Pvt. Ltd., Bhopal");
+  });
+
+  it("limits the RAC profile to verified skills and duties", () => {
+    const text = JSON.stringify({ experience, skillGroups });
+    for (const claim of ["AC installation", "Documentation", "Preventive maintenance", "Service coordination"]) {
+      expect(text).not.toContain(claim);
+    }
+    for (const skill of ["Compressor replacement", "Gas charging", "Refrigerator servicing"]) {
+      expect(text).toContain(skill);
+    }
   });
 
   it("offers a working email link", () => {
@@ -67,7 +77,7 @@ describe("Portfolio", () => {
 
   it("shows the professional summary from the resume", () => {
     expect(html).toContain("From my resume");
-    expect(html).toContain("Assistant Technician experience");
+    expect(html).toContain("experience as an Assistant Technician");
     expect(html).not.toContain("one year of experience");
   });
 
