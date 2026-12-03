@@ -43,11 +43,13 @@ export function HeroCharacter({
   const [waving, setWaving] = useState(false);
   const [act, setAct] = useState(0);
   const [heroLabel, setHeroLabel] = useState("Marvel hero");
+  const [heroAction, setHeroAction] = useState("Power move");
   useLook(stage, !reduced);
 
   useEffect(() => {
     const svg = stage.current?.querySelector<SVGSVGElement>("svg[data-hero]");
     if (svg?.dataset["hero"]) setHeroLabel(svg.dataset["hero"]);
+    if (svg?.dataset["action"]) setHeroAction(svg.dataset["action"]);
   }, [act, waving, ritu]);
 
   // Idle animation pauses while the hero is off screen.
@@ -100,7 +102,7 @@ export function HeroCharacter({
   return (
     <figure className="mx-auto flex flex-col items-center">
       <div className="bubble hero-bubble mb-3 max-w-[17rem] text-center">
-        <p className="text-sm">{hello ? `${hello}! ` : ""}I’m {heroLabel}. Want to see around?</p>
+        <p className="text-sm">{hello ? `${hello}! ` : ""}I’m {heroLabel}. {heroAction}! Want to see around?</p>
         {festival && <p className="mt-1 text-xs font-bold text-primary">Today: {festival}</p>}
         <button
           type="button"
@@ -133,7 +135,7 @@ export function HeroCharacter({
             ? "Out exploring. Tap the circle to call back."
             : waving
               ? "Hi there!"
-              : `${heroLabel} • ${CAPTION[ritu]}`}
+              : `${heroLabel} • ${heroAction} • ${CAPTION[ritu]}`}
         </span>
       </figcaption>
     </figure>
