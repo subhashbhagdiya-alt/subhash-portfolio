@@ -213,6 +213,7 @@ export const skillGroups: SkillGroup[] = [
     title: "Building ideas",
     skills: [
       { name: "AI-assisted building", desc: "Using AI tools to plan, build and improve projects." },
+      { name: "AI-assisted website building", desc: "Using AI tools to plan, build and refine website projects." },
       { name: "Website & app planning", desc: "Shaping ideas into features, screens and steps." },
       { name: "Project design", desc: "Designing project structure, flow and presentation." },
     ],
