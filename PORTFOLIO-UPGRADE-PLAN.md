@@ -10,9 +10,9 @@ Complete stages in order. Do not start a later stage until the current stage is 
 - [ ] Review preview before merge.
 
 ## Stage 2 — Website visual system
-- [ ] Align hero, typography, cards, glow, spacing, and character presentation.
-- [ ] Preserve season + Ritu behaviour and content hierarchy.
-- [ ] Check desktop and mobile screenshots.
+- [x] Refine hero hierarchy, typography, responsive spacing, character stage framing, and glass borders.
+- [x] Preserve season + Ritu behaviour and existing content order in the implementation.
+- [ ] Check desktop and mobile screenshots and confirm visual polish.
 
 ## Stage 3 — Profile and resume accuracy
 - [ ] Audit education, qualifications, RAC skills, certificates, experience, and contact links.
@@ -32,3 +32,5 @@ Complete stages in order. Do not start a later stage until the current stage is 
 
 ## Execution log
 - 2026-12-03: Approved plan recorded on branch `stage-1-male-anime-character`. Stage 1 implementation started.
+
+- 2026-12-03: Stage 2 visual-system changes committed on `stage-2-visual-system`; Vercel preview reached READY. CI and desktop/mobile visual review remain pending. PR #4 is stacked on PR #3.
