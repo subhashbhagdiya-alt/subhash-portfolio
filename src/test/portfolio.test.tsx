@@ -44,6 +44,13 @@ describe("Portfolio", () => {
     expect(new Set(looks).size).toBe(6);
   });
 
+  it("uses the original male anime guide design", () => {
+    const character = renderToString(<AnimeCharacter ritu="hemant" pose="idle" />);
+    expect(character).toContain('data-character="male-guide"');
+    expect(character).toContain("male-iris-");
+    expect(character).toContain("male-hair-");
+  });
+
   it("draws every pose differently", () => {
     const poses = Object.keys(POSES) as Pose[];
     const drawn = poses.map((pose) => renderToString(<AnimeCharacter ritu="sharad" pose={pose} />));
