@@ -6,7 +6,7 @@
 export type Link = { label: string; url: string };
 
 export const profile = {
-  name: "Subhash Bhagdiya",
+  name: "Subhash",
   role: "RAC Technician · Student · Digital Project Builder",
   email: "subhash14551221@gmail.com",
   socialLinks: [{ label: "GitHub", url: "https://github.com/subhashbhagdiya-alt" }],
