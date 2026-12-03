@@ -29,6 +29,14 @@ describe("Portfolio", () => {
     expect(html).toContain("Weartech Engineering Pvt. Ltd., Bhopal");
   });
 
+  it("provides a print-ready resume with verified sections", () => {
+    expect(html).toContain('id="resume"');
+    expect(html).toContain("Save resume as PDF");
+    for (const heading of ["Professional Summary", "Work Experience", "Education &amp; Training", "Technical Skills", "Certificates"]) {
+      expect(html).toContain(heading);
+    }
+  });
+
   it("limits the RAC profile to verified skills and duties", () => {
     const text = JSON.stringify({ experience, skillGroups });
     for (const claim of ["AC installation", "Documentation", "Preventive maintenance", "Service coordination"]) {
