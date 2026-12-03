@@ -3,7 +3,7 @@
 
 alter table public.contact_messages
   add constraint contact_messages_email_format_check
-  check (email ~ '^[^[:space:]@]+@[^[:space:]@]+\\.[^[:space:]@]+$');
+  check (email ~ '^[^[:space:]@]+@[^[:space:]@]+[.][^[:space:]@]+$');
 
 create index if not exists contact_messages_email_created_at_idx
   on public.contact_messages (lower(email), created_at desc);
