@@ -90,7 +90,8 @@ describe("Portfolio", () => {
   });
 
   it("shows the name from the resume", () => {
-    expect(html).toContain("Subhash Bhagdiya");
+    expect(html).toContain("Subhash");
+    expect(html).not.toContain("Subhash Bhagdiya");
     expect(html).not.toContain("Baby");
   });
 

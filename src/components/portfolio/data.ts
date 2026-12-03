@@ -6,7 +6,7 @@
 export type Link = { label: string; url: string };
 
 export const profile = {
-  name: "Subhash Bhagdiya",
+  name: "Subhash",
   role: "RAC Technician · Student · Digital Project Builder",
   email: "subhash14551221@gmail.com",
   socialLinks: [{ label: "GitHub", url: "https://github.com/subhashbhagdiya-alt" }],
@@ -15,7 +15,7 @@ export const profile = {
     "ITI-trained Refrigeration & Air Conditioning technician with experience as an Assistant Technician. Skills include AC servicing, compressor replacement, gas charging, refrigerator servicing and basic troubleshooting.",
   bio: "An ITI-trained Refrigeration & Air Conditioning technician with hands-on service experience, currently pursuing B.A. and exploring AI-assisted website and app projects.",
   languages: ["Hindi (Fluent)", "English (Basic)"],
-  interests: ["AI", "Website Building", "AI Tools", "BGMI", "Chess"],
+  interests: ["AI", "AI Tools", "AI-assisted Website Building", "BGMI", "Chess"],
 };
 
 export const nav = [
