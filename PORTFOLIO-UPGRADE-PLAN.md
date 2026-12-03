@@ -34,3 +34,5 @@ Complete stages in order. Do not start a later stage until the current stage is 
 - 2026-12-03: Approved plan recorded on branch `stage-1-male-anime-character`. Stage 1 implementation started.
 
 - 2026-12-03: Stage 2 visual-system changes committed on `stage-2-visual-system`; Vercel preview reached READY. CI and desktop/mobile visual review remain pending. PR #4 is stacked on PR #3.
+
+- 2026-12-03: Added the user's confirmed interests (AI, website building, AI tools, BGMI, and chess) to the Person section data on `stage-3-interests-hobbies`. This is a content update only; the full Stage 3 profile/resume audit remains pending.
