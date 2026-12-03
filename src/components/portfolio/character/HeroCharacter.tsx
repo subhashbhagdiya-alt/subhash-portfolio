@@ -48,7 +48,7 @@ export function HeroCharacter({
   useEffect(() => {
     const svg = stage.current?.querySelector<SVGSVGElement>("svg[data-hero]");
     if (svg?.dataset["hero"]) setHeroLabel(svg.dataset["hero"]);
-  }, [act, pose, ritu]);
+  }, [act, waving, ritu]);
 
   // Idle animation pauses while the hero is off screen.
   useEffect(() => {
