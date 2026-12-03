@@ -17,7 +17,8 @@ Complete stages in order. Do not start a later stage until the current stage is 
 ## Stage 3 — Profile and resume accuracy
 - [ ] Complete the audit of education, qualifications, RAC skills, certificates, experience, and contact links.
 - [x] Remove unverified employment duration and keep the role/company wording consistent.
-- [ ] Verify public links and project destinations.
+- [x] Add the verified GitHub profile link and remove the placeholder LinkedIn entry.
+- [ ] Verify remaining public links and project destinations.
 
 ## Stage 4 — Mobile and performance
 - [ ] Profile animation, scrolling, touch interactions, and rendering on mobile.
@@ -37,4 +38,4 @@ Complete stages in order. Do not start a later stage until the current stage is 
 
 - 2026-12-03: Added the user's confirmed interests (AI, website building, AI tools, BGMI, and chess) to the Person section data on `stage-3-interests-hobbies`. This is a content update only; the full Stage 3 profile/resume audit remains pending.
 
-- 2026-12-03: Stage 3 accuracy pass removed the unsupported '1 year' employment-duration claim from the resume summary, About intro, Experience entry, and journey timeline. B.A. remains listed as 3rd year; full Stage 3 audit and link verification are still pending.
+- 2026-12-03: Stage 3 accuracy pass removed the unsupported employment duration. Follow-up review also fixed stale duration references in the hero and experience cards, which otherwise displayed undefined values. Added the known GitHub profile link and removed the unverified LinkedIn placeholder. Full Stage 3 audit and link verification remain pending.
