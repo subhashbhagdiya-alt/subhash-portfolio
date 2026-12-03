@@ -6,7 +6,7 @@ Complete stages in order. Do not start a later stage until the current stage is 
 - [ ] Replace sailor-style girl artwork with one original male anime guide.
 - [ ] Establish consistent face, dark violet hair, headphones, black/purple hoodie, trousers, and footwear.
 - [ ] Preserve pose API, six Ritu colour variations, hero stage, roaming guide, magic effects, and reduced-motion support.
-- [ ] Add/adjust character regression tests and pass CI.
+- [x] Add/adjust character regression tests and pass CI (GitHub Actions CI run #120: success).
 - [ ] Review preview before merge.
 
 ## Stage 2 — Website visual system
@@ -33,6 +33,7 @@ Complete stages in order. Do not start a later stage until the current stage is 
 
 ## Execution log
 - 2026-12-03: Approved plan recorded on branch `stage-1-male-anime-character`. Stage 1 implementation started.
+- 2026-12-03: Stage 1 regression test added for the male guide; GitHub Actions CI run #120 completed successfully. Final realistic 3D character asset and visual preview review remain pending.
 
 - 2026-12-03: Stage 2 visual-system changes committed on `stage-2-visual-system`; Vercel preview reached READY. CI and desktop/mobile visual review remain pending. PR #4 is stacked on PR #3.
 
