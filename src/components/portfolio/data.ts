@@ -181,7 +181,10 @@ export const projects: Project[] = [
       "Live website available to visit.",
     ],
     stack: ["Web platform", "Education"],
-    links: [\n      { label: "Open live website", url: "https://exam-prep-direct-box.vercel.app" },\n      { label: "View source code", url: "https://github.com/subhashbhagdiya-alt/exam-mock-platform" },\n    ],
+    links: [
+      { label: "Open live website", url: "https://exam-prep-direct-box.vercel.app" },
+      { label: "View source code", url: "https://github.com/subhashbhagdiya-alt/exam-mock-platform" },
+    ],
   },
 ];
 
