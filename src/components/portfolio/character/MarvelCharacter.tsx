@@ -39,6 +39,20 @@ function usePageHero() {
   return hero;
 }
 
+const SIGNATURE_POSES: Record<string, Partial<Record<Pose, Pose>>> = {
+  "spider-man": { cast: "fly", cheer: "jump", fix: "cast" },
+  "iron-man": { cast: "fly", cheer: "cast", fix: "point" },
+  hulk: { cast: "cheer", wink: "run", fix: "jump" },
+  thor: { cast: "cast", cheer: "jump", fix: "cast" },
+  "captain-america": { cast: "point", cheer: "cheer", fix: "run" },
+  "doctor-strange": { cast: "cast", cheer: "wink", fix: "cast" },
+  "black-panther": { cast: "run", cheer: "jump", fix: "run" },
+  wolverine: { cast: "run", cheer: "cheer", fix: "run" },
+  "scarlet-witch": { cast: "cast", cheer: "cast", fix: "wink" },
+  "captain-marvel": { cast: "fly", cheer: "jump", fix: "fly" },
+  loki: { cast: "cast", cheer: "wink", fix: "dance" },
+  deadpool: { cast: "run", cheer: "dance", fix: "wink" },
+};
 function PowerFX({ hero, pose }: { hero: Hero; pose: Pose }) {
   const active = pose === "cast" || pose === "cheer" || pose === "jump" || pose === "fly" || pose === "run";
   return <g className={`marvel-power power-${hero.power}`} data-active={active || undefined}>
@@ -60,11 +74,12 @@ function PowerFX({ hero, pose }: { hero: Hero; pose: Pose }) {
 
 export function MarvelCharacter({ ritu, pose = "idle" }: { ritu: Ritu; pose?: Pose }) {
   const hero = usePageHero();
-  const body = POSES[pose];
+  const signaturePose = SIGNATURE_POSES[hero.id]?.[pose] ?? pose;
+  const body = POSES[signaturePose];
   const left = SHOULDERS.left, right = SHOULDERS.right;
   const uid = hero.id;
   return <svg viewBox="0 0 240 336" className="anime marvel-character size-full overflow-visible"
-    data-character={hero.id} data-hero={hero.name} data-power={hero.power} data-ritu={ritu} data-pose={pose}
+    data-character={hero.id} data-hero={hero.name} data-power={hero.power} data-action={hero.action} data-line={hero.line} data-ritu={ritu} data-pose={signaturePose}
     fill="none" aria-hidden="true" focusable="false">
     <defs>
       <linearGradient id={`suit-${uid}`} x1="0" y1="0" x2="1" y2="1"><stop stopColor={hero.suit}/><stop offset="1" stopColor={hero.shade}/></linearGradient>
