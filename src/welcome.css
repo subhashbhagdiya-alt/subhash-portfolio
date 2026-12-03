@@ -1,0 +1,114 @@
+/* Welcome screen for every new visit. */
+.welcome {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background:
+    radial-gradient(
+      60% 50% at 50% 30%,
+      color-mix(in oklab, var(--primary) 28%, transparent),
+      transparent 70%
+    ),
+    color-mix(in oklab, var(--background) 88%, black);
+  backdrop-filter: blur(10px);
+  animation: welcome-in 0.6s ease-out both;
+}
+.welcome[data-leaving] {
+  animation: welcome-out 0.6s ease-in both;
+  pointer-events: none;
+}
+.welcome-card {
+  display: flex;
+  max-height: 100%;
+  width: min(30rem, 100%);
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  overflow-y: auto;
+  border: 1px solid color-mix(in oklab, var(--primary) 55%, transparent);
+  border-radius: 1.75rem;
+  background: var(--card);
+  padding: 1.5rem 1.5rem 1.25rem;
+  text-align: center;
+  box-shadow: 0 0 60px -12px
+    color-mix(in oklab, var(--primary) 70%, transparent);
+  animation: welcome-pop 0.8s cubic-bezier(0.2, 1.2, 0.4, 1) 0.1s both;
+}
+.welcome-girl {
+  height: min(15rem, 32svh);
+  aspect-ratio: 240 / 336;
+}
+.welcome-hello {
+  color: var(--primary);
+  font-weight: 700;
+}
+.welcome-title {
+  font-family: var(--font-display, inherit);
+  font-size: clamp(1.5rem, 6vw, 2.1rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+.welcome-line {
+  color: var(--muted-foreground);
+  font-size: 0.95rem;
+}
+.welcome-chip {
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--primary) 20%, transparent);
+  padding: 0.25rem 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.welcome-enter {
+  margin-top: 0.4rem;
+  border-radius: 999px;
+  background: var(--gradient-neon);
+  color: var(--primary-foreground);
+  padding: 0.8rem 2rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-neon);
+  transition: transform 0.2s ease;
+  animation: welcome-pulse 2s ease-in-out 1s infinite;
+}
+.welcome-enter:hover {
+  transform: scale(1.05);
+}
+.welcome-skip {
+  color: var(--muted-foreground);
+  font-size: 0.8rem;
+  text-decoration: underline;
+}
+@keyframes welcome-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes welcome-out {
+  to {
+    opacity: 0;
+    scale: 1.04;
+  }
+}
+@keyframes welcome-pop {
+  from {
+    opacity: 0;
+    translate: 0 30px;
+    scale: 0.9;
+  }
+}
+@keyframes welcome-pulse {
+  50% {
+    box-shadow: 0 0 34px 4px
+      color-mix(in oklab, var(--primary) 60%, transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .welcome,
+  .welcome-card,
+  .welcome-enter {
+    animation: none;
+  }
+}

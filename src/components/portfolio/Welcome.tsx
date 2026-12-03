@@ -1,0 +1,92 @@
+import { useEffect, useRef, useState } from "react";
+import type { FourSeason, Ritu } from "@/lib/season";
+import { rituInfo } from "@/lib/season";
+import { AnimeCharacter } from "./character/AnimeCharacter";
+
+const SEEN = "welcome-seen";
+
+type Props = {
+  ritu: Ritu;
+  season: FourSeason;
+  name: string;
+  /** "Good evening", "Hello"... Empty until the date is known. */
+  hello: string;
+  festival?: string;
+};
+
+/** A welcome screen for every new visit. It opens once per browser session. */
+export function Welcome({ ritu, season, name, hello, festival }: Props) {
+  const [open, setOpen] = useState(false);
+  const [leaving, setLeaving] = useState(false);
+  const button = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    try {
+      if (window.sessionStorage.getItem(SEEN)) return;
+    } catch {
+      // Without storage the welcome simply shows on every load.
+    }
+    setOpen(true);
+  }, []);
+
+  const close = () => {
+    try {
+      window.sessionStorage.setItem(SEEN, "1");
+    } catch {
+      // Ignored: the welcome may show again on reload.
+    }
+    setLeaving(true);
+    window.setTimeout(() => setOpen(false), 600);
+  };
+
+  useEffect(() => {
+    if (!open) return;
+    button.current?.focus();
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (event: KeyboardEvent) => event.key === "Escape" && close();
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = previous;
+      window.removeEventListener("keydown", onKey);
+    };
+    // close only touches state setters and storage
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
+
+  if (!open) return null;
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="welcome-h"
+      data-testid="welcome"
+      data-leaving={leaving || undefined}
+      className="welcome"
+    >
+      <div className="welcome-card">
+        <div aria-hidden="true" className="welcome-girl">
+          <AnimeCharacter ritu={ritu} pose="wave" />
+        </div>
+        <p className="welcome-hello">{hello || "Hello"} 👋</p>
+        <h2 id="welcome-h" className="welcome-title">
+          Welcome to {name}’s portfolio
+        </h2>
+        <p className="welcome-line">
+          Thank you for stopping by. Look around at my work, qualifications and projects, and say hi
+          from the contact section.
+        </p>
+        <p className="welcome-chip">
+          {season} + {rituInfo(ritu).name}
+          {festival ? ` · ${festival}` : ""}
+        </p>
+        <button ref={button} type="button" onClick={close} className="welcome-enter">
+          Enter the portfolio
+        </button>
+        <button type="button" onClick={close} className="welcome-skip">
+          Skip
+        </button>
+      </div>
+    </div>
+  );
+}
