@@ -688,3 +688,98 @@ summary::-webkit-details-marker {
     transition: none !important;
   }
 }
+
+/* Stage 2 — portfolio hero visual system */
+.hero-layout {
+  position: relative;
+  isolation: isolate;
+}
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 46rem;
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  border: 1px solid color-mix(in oklab, var(--primary) 42%, transparent);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--primary) 10%, transparent);
+  padding: .55rem .9rem;
+  letter-spacing: .16em;
+}
+.hero-eyebrow::before {
+  content: "";
+  width: .45rem;
+  height: .45rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 1rem color-mix(in oklab, var(--primary) 80%, transparent);
+}
+.hero-title {
+  max-width: 12ch;
+  text-wrap: balance;
+  text-shadow: 0 10px 42px color-mix(in oklab, var(--primary) 12%, transparent);
+}
+.hero-description {
+  max-width: 34rem;
+  line-height: 1.8;
+  text-wrap: pretty;
+}
+.hero-visual {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  place-items: center;
+  isolation: isolate;
+}
+.hero-visual::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: min(92%, 28rem);
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in oklab, var(--primary) 22%, transparent);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 45%, color-mix(in oklab, var(--primary) 18%, transparent), transparent 63%),
+    radial-gradient(circle, transparent 58%, color-mix(in oklab, var(--accent) 10%, transparent) 59% 60%, transparent 61%);
+  box-shadow: 0 0 5rem -2rem color-mix(in oklab, var(--primary) 38%, transparent);
+}
+.hero-visual::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: min(72%, 21rem);
+  aspect-ratio: 1;
+  border: 1px dashed color-mix(in oklab, var(--accent) 34%, transparent);
+  border-radius: 50%;
+  rotate: -18deg;
+}
+.hero-stage {
+  border: 1px solid color-mix(in oklab, var(--primary) 22%, transparent);
+  background: linear-gradient(155deg, color-mix(in oklab, var(--card) 75%, transparent), transparent 68%);
+  box-shadow: 0 24px 70px -35px color-mix(in oklab, var(--primary) 65%, black);
+}
+.glass {
+  border-color: color-mix(in oklab, var(--primary) 18%, var(--border));
+}
+@media (max-width: 1023px) {
+  .hero-title { max-width: 15ch; margin-inline: auto; }
+  .hero-description { margin-inline: auto; }
+  .hero-visual { margin-block: .5rem 1rem; }
+}
+@media (max-width: 639px) {
+  .hero-layout { gap: 1rem; padding-top: 6.5rem; }
+  .hero-eyebrow { font-size: .68rem; letter-spacing: .12em; }
+  .hero-title { max-width: 13ch; font-size: clamp(2.25rem, 10vw, 3.2rem); }
+  .hero-description { font-size: .98rem; line-height: 1.65; }
+  .hero-visual::before { width: 82%; }
+  .hero-visual::after { width: 66%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-visual::before,
+  .hero-visual::after { transition: none; }
+}
