@@ -26,10 +26,15 @@ let pageHero: MarvelHero | null = null;
 const listeners = new Set<() => void>();
 function getPageHero() {
   if (!pageHero) {
-    const previous = typeof window !== "undefined" ? window.sessionStorage.getItem("portfolio-marvel-hero") : null;
+    let previous: string | null = null;
+    try {
+      if (typeof window !== "undefined") previous = window.sessionStorage.getItem("portfolio-marvel-hero");
+    } catch { /* storage may be unavailable */ }
     const choices = HEROES.filter((item) => item.id !== previous);
     pageHero = choices[Math.floor(Math.random() * choices.length)] ?? HEROES[0]!;
-    try { if (typeof window !== "undefined") window.sessionStorage.setItem("portfolio-marvel-hero", pageHero.id); } catch { /* storage may be unavailable */ }
+    try {
+      if (typeof window !== "undefined") window.sessionStorage.setItem("portfolio-marvel-hero", pageHero.id);
+    } catch { /* storage may be unavailable */ }
   }
   return pageHero;
 }
