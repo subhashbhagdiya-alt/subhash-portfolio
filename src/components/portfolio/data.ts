@@ -71,16 +71,15 @@ export type Qualification = {
 export const qualifications: Qualification[] = [
   {
     id: "ba",
-    title: "B.A. — 3rd Year",
+    title: "B.A. — 2nd Year",
     course: "Bachelor of Arts",
     type: "Degree",
     status: "Pursuing",
-    details: ["Currently studying in the 3rd year."],
+    details: ["Currently pursuing the B.A. degree."],
   },
   {
     id: "iti-mrac",
     title: "ITI — MRAC",
-    institute: "ITI",
     course: "MRAC — Mechanic Refrigeration & Air Conditioning",
     type: "Vocational qualification",
     status: "Completed",
@@ -171,7 +170,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: "exampre",
-    title: "ExamPre",
+    title: "ExamPrep",
     status: "Live website",
     tone: "live",
     categories: ["Web", "Education"],
@@ -250,6 +249,6 @@ export const journey = [
   {
     stage: "Now",
     title: "B.A. and projects",
-    text: "Pursuing B.A. (3rd year) and building AI, web, app and education projects.",
+    text: "Pursuing B.A. and building AI, web, app and education projects.",
   },
 ];
