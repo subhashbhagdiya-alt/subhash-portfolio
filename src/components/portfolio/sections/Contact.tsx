@@ -197,15 +197,25 @@ export function Contact() {
             <CopyEmail />
           </div>
           <dl className="mt-6 grid gap-4">
-            {["LinkedIn", "GitHub"].map((c) => (
-              <div key={c} className="rounded-2xl border border-dashed border-border p-5">
-                <dt className="text-sm font-semibold">{c}</dt>
-                <dd className="mt-1 text-sm text-muted-foreground">Coming soon</dd>
+            {profile.socialLinks.map((link) => (
+              <div key={link.label} className="rounded-2xl border border-border p-5">
+                <dt className="text-sm font-semibold">{link.label}</dt>
+                <dd className="mt-1 text-sm">
+                  <a
+                    href={link.url}
+                    target="_blank"
+                    rel="me noopener noreferrer"
+                    className="break-all text-primary hover:underline"
+                  >
+                    {link.url.replace(/^https?:\/\//, "")}
+                  </a>
+                </dd>
               </div>
             ))}
           </dl>
           <p className="mt-5 text-xs text-muted-foreground">
-            Messages sent with the form are stored securely and are not publicly readable.
+            Messages are submitted to the portfolio contact inbox. Please do not include passwords,
+            financial details or other sensitive information.
           </p>
         </div>
       </div>

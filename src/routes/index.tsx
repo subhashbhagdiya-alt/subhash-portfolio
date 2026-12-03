@@ -3,6 +3,12 @@ import { Portfolio } from "@/components/portfolio/Portfolio";
 
 export const Route = createFileRoute("/")({
   head: () => ({
+    links: [
+      {
+        rel: "canonical",
+        href: "https://subhash-portfolio-direct-box.vercel.app/",
+      },
+    ],
     meta: [
       { title: "Subhash | Digital Portfolio" },
       {
@@ -16,6 +22,10 @@ export const Route = createFileRoute("/")({
         content: "Building Ideas Into Digital Experiences.",
       },
       { property: "og:type", content: "website" },
+      {
+        property: "og:url",
+        content: "https://subhash-portfolio-direct-box.vercel.app/",
+      },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
