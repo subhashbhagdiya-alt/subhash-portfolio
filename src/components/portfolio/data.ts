@@ -12,7 +12,7 @@ export const profile = {
   socialLinks: [{ label: "GitHub", url: "https://github.com/subhashbhagdiya-alt" }],
   /** The professional summary on the resume. */
   summary:
-    "ITI-trained Refrigeration & Air Conditioning technician with Assistant Technician experience. Skilled in AC servicing, basic troubleshooting, customer handling and service coordination. Good communication skills, basic computer knowledge and a responsible, team-oriented approach.",
+    "ITI-trained Refrigeration & Air Conditioning technician with experience as an Assistant Technician. Skills include AC servicing, compressor replacement, gas charging, refrigerator servicing and basic troubleshooting.",
   bio: "An ITI-trained Refrigeration & Air Conditioning technician with hands-on service experience, currently pursuing B.A. and exploring AI-assisted website and app projects.",
   languages: ["Hindi (Fluent)", "English (Basic)"],
   interests: ["AI", "Website Building", "AI Tools", "BGMI", "Chess"],
@@ -119,15 +119,11 @@ export const experience = [
     role: "Assistant Technician",
     company: "Weartech Engineering Pvt. Ltd., Bhopal",
     duties: [
-      "AC installation and servicing (split, cassette and tower AC)",
-      "Refrigerator servicing and basic troubleshooting",
-      "Compressor replacement and gas charging",
-      "Troubleshooting and maintenance",
-      "Customer handling",
-      "Service coordination",
-      "Documentation",
-      "Team support",
-      "Preventive maintenance and basic fault diagnosis",
+      "Servicing split, cassette and tower AC units",
+      "Compressor replacement",
+      "Gas charging",
+      "Refrigerator servicing",
+      "Basic troubleshooting",
     ],
   },
 ];
@@ -195,7 +191,7 @@ export const skillGroups: SkillGroup[] = [
     title: "Refrigeration & Air Conditioning",
     skills: [
       { name: "Split, cassette & tower AC servicing" },
-      { name: "AC installation and maintenance" },
+      { name: "AC servicing (split, cassette and tower AC)" },
       { name: "Compressor replacement" },
       { name: "Refrigerator servicing" },
       { name: "Gas charging" },
