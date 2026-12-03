@@ -156,24 +156,24 @@ export function Portfolio() {
         <section
           id="home"
           aria-labelledby="home-h"
-          className="mx-auto grid min-h-[100svh] max-w-6xl content-center items-center gap-6 px-5 pb-20 pt-24 lg:grid-cols-[1.35fr_.65fr]"
+          className="hero-layout mx-auto grid min-h-[100svh] max-w-6xl content-center items-center gap-6 px-5 pb-20 pt-24 lg:grid-cols-[1.2fr_.8fr] lg:gap-10"
         >
-          <div className="order-2 text-center lg:order-1 lg:text-left">
+          <div className="hero-copy order-2 text-center lg:order-1 lg:text-left">
             <div className="rise mb-4">
               <DateChip />
             </div>
-            <p className="rise mb-4 text-lg font-semibold text-primary">
+            <p className="hero-eyebrow rise mb-4 text-sm font-extrabold uppercase tracking-[.22em] text-primary">
               Hello, I’m {profile.name} 👋
             </p>
             <h1
               id="home-h"
-              className="rise font-display text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl xl:text-7xl"
+              className="hero-title rise font-display text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl xl:text-7xl"
               style={{ animationDelay: ".12s" }}
             >
               I turn ideas into <span className="text-neon">digital projects</span>.
             </h1>
             <p
-              className="rise mx-auto mt-5 max-w-xl text-base text-muted-foreground sm:text-xl lg:mx-0"
+              className="hero-description rise mx-auto mt-5 max-w-xl text-base text-muted-foreground sm:text-xl lg:mx-0"
               style={{ animationDelay: ".24s" }}
             >
               Building ideas into digital experiences. I’m a student and aspiring creator exploring
@@ -197,7 +197,7 @@ export function Portfolio() {
               </a>
             </div>
           </div>
-          <div className="order-1 lg:order-2">
+          <div className="hero-visual order-1 lg:order-2">
             <HeroCharacter
               ritu={ritu}
               reduced={reduced}
