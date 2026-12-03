@@ -2,12 +2,12 @@ import { useEffect, useState } from "react";
 import type { Ritu } from "@/lib/season";
 import { HIPS, POSES, SHOULDERS, taper, type Pose } from "./poses";
 
-type Hero = {
+export type MarvelHero = {
   id: string; name: string; suit: string; shade: string; accent: string;
   power: string; emblem: string; head: "mask" | "helmet" | "cowl" | "hood";
   action: string; line: string;
 };
-const HEROES: Hero[] = [
+const HEROES: MarvelHero[] = [
   { id:"spider-man", name:"Spider-Man", suit:"#c9233d", shade:"#142d68", accent:"#f4d5d8", power:"web", emblem:"spider", head:"mask", action:"Web-slinging", line:"Friendly neighbourhood hero" },
   { id:"iron-man", name:"Iron Man", suit:"#a91f2b", shade:"#d6a43b", accent:"#63eaff", power:"repulsor", emblem:"arc", head:"helmet", action:"Repulsor blast", line:"Powered armour online" },
   { id:"hulk", name:"Hulk", suit:"#43853e", shade:"#344b35", accent:"#a6ef75", power:"gamma", emblem:"gamma", head:"cowl", action:"Gamma smash", line:"Hulk smash!" },
@@ -22,14 +22,19 @@ const HEROES: Hero[] = [
   { id:"deadpool", name:"Deadpool", suit:"#b51e31", shade:"#191b28", accent:"#f2e7df", power:"katanas", emblem:"skull", head:"mask", action:"Dual blade flourish", line:"Maximum effort" },
 ];
 
-let pageHero: Hero | null = null;
+let pageHero: MarvelHero | null = null;
 const listeners = new Set<() => void>();
 function getPageHero() {
-  if (!pageHero) pageHero = HEROES[Math.floor(Math.random() * HEROES.length)]!;
+  if (!pageHero) {
+    const previous = typeof window !== "undefined" ? window.sessionStorage.getItem("portfolio-marvel-hero") : null;
+    const choices = HEROES.filter((item) => item.id !== previous);
+    pageHero = choices[Math.floor(Math.random() * choices.length)] ?? HEROES[0]!;
+    try { if (typeof window !== "undefined") window.sessionStorage.setItem("portfolio-marvel-hero", pageHero.id); } catch { /* storage may be unavailable */ }
+  }
   return pageHero;
 }
-function usePageHero() {
-  const [hero, setHero] = useState<Hero>(HEROES[0]!);
+export function useMarvelHero() {
+  const [hero, setHero] = useState<MarvelHero>(HEROES[0]!);
   useEffect(() => {
     const sync = () => setHero(getPageHero());
     listeners.add(sync);
@@ -53,7 +58,7 @@ const SIGNATURE_POSES: Record<string, Partial<Record<Pose, Pose>>> = {
   loki: { cast: "cast", cheer: "wink", fix: "dance" },
   deadpool: { cast: "run", cheer: "dance", fix: "wink" },
 };
-function PowerFX({ hero, pose }: { hero: Hero; pose: Pose }) {
+function PowerFX({ hero, pose }: { hero: MarvelHero; pose: Pose }) {
   const active = pose === "cast" || pose === "cheer" || pose === "jump" || pose === "fly" || pose === "run";
   return <g className={`marvel-power power-${hero.power}`} data-active={active || undefined}>
     {hero.power === "web" && <g fill="none" stroke="#e9f3ff" strokeWidth="2"><path d="M120 194L38 116M120 194L202 116M120 194L120 85M120 194L52 194M120 194L188 194M120 194L66 258M120 194L174 258"/><path d="M62 138Q120 110 178 138M48 166Q120 140 192 166M52 220Q120 248 188 220" /></g>}
@@ -73,7 +78,7 @@ function PowerFX({ hero, pose }: { hero: Hero; pose: Pose }) {
 }
 
 export function MarvelCharacter({ ritu, pose = "idle" }: { ritu: Ritu; pose?: Pose }) {
-  const hero = usePageHero();
+  const hero = useMarvelHero();
   const signaturePose = SIGNATURE_POSES[hero.id]?.[pose] ?? pose;
   const body = POSES[signaturePose];
   const left = SHOULDERS.left, right = SHOULDERS.right;
