@@ -26,6 +26,7 @@ import { About, Certificates, Journey, Qualifications } from "./sections/Backgro
 import { Contact } from "./sections/Contact";
 import { Person, Skills } from "./sections/Personal";
 import { Projects } from "./sections/Projects";
+import { Resume } from "./sections/Resume";
 import { useActiveSection } from "./useActiveSection";
 
 /** Shortcuts under the hero. Every figure is counted from data.ts. */
@@ -231,6 +232,7 @@ export function Portfolio() {
         <Today shown={ritu} onPick={pick} />
         <About />
         <Qualifications />
+        <Resume />
         <Journey />
         <Certificates />
         <Projects />

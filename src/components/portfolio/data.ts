@@ -22,6 +22,7 @@ export const nav = [
   { label: "Home", id: "home" },
   { label: "About", id: "about" },
   { label: "Qualification", id: "qualification" },
+  { label: "Resume", id: "resume" },
   { label: "Certificates", id: "certificates" },
   { label: "Projects", id: "projects" },
   { label: "Person", id: "person" },
