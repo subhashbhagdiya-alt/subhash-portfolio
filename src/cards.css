@@ -1,0 +1,324 @@
+/*
+ * Cards. Every card looks and reacts the same way in every season and ritu:
+ * a glass "holo" card whose foil shine follows the finger or mouse, with a
+ * glowing edge and a burst of sparkles on tap. Only the colours follow the
+ * theme. Any element with the "cap" class is a card.
+ */
+:root:has([data-ritu]) .cap {
+  --shine: 0%;
+  position: relative;
+  isolation: isolate;
+  border-color: color-mix(in oklab, var(--primary) 45%, transparent);
+  background:
+    radial-gradient(
+      220px circle at var(--tx, -400px) var(--ty, -400px),
+      color-mix(in oklab, var(--primary) var(--shine), transparent),
+      transparent 70%
+    ),
+    linear-gradient(
+      150deg,
+      color-mix(in oklab, var(--primary) 12%, transparent),
+      transparent 45%,
+      color-mix(in oklab, var(--accent) 12%, transparent)
+    ),
+    var(--card);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, var(--primary) 18%, transparent),
+    0 20px 46px -26px color-mix(in oklab, var(--primary) 70%, black);
+  transition:
+    translate 0.25s ease,
+    scale 0.2s ease,
+    transform 0.15s ease-out,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+/* Rainbow foil that slides with the pointer, like a collectible card. */
+:root:has([data-ritu]) .cap::before {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  height: auto;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+      115deg,
+      transparent 20%,
+      rgb(255 120 200 / 0.22) 35%,
+      rgb(120 220 255 / 0.22) 50%,
+      rgb(255 235 130 / 0.22) 65%,
+      transparent 80%
+    )
+    var(--foil-x, -60%) 0 / 220% 100% no-repeat;
+  opacity: 0;
+  mix-blend-mode: screen;
+  transition: opacity 0.3s ease;
+}
+:root:has([data-ritu]) .cap:is(:hover, .is-touched)::before {
+  opacity: 1;
+}
+:root:has([data-ritu]) .cap:is(:hover, .is-touched) {
+  --shine: 26%;
+  transform: perspective(900px) rotateX(var(--rx, 0deg))
+    rotateY(var(--ry, 0deg));
+  border-color: var(--primary);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, var(--primary) 40%, transparent),
+    0 0 34px -8px color-mix(in oklab, var(--primary) 70%, transparent),
+    0 22px 48px -22px color-mix(in oklab, var(--primary) 70%, black);
+}
+:root:has([data-ritu]) .cap.is-touched {
+  --shine: 50%;
+  scale: 0.985;
+  animation: card-flash 0.9s ease-out;
+}
+@keyframes card-flash {
+  from {
+    filter: brightness(1.5) saturate(1.4);
+  }
+}
+/* Sparkles in the corners of every card. */
+:root:has([data-ritu]) .cap::after {
+  content: "✦";
+  position: absolute;
+  top: 0.55rem;
+  right: 0.75rem;
+  z-index: 1;
+  pointer-events: none;
+  color: var(--primary);
+  font-size: 0.8rem;
+  opacity: 0.55;
+  animation: card-twinkle 3.2s ease-in-out infinite;
+}
+@keyframes card-twinkle {
+  50% {
+    opacity: 0.1;
+    scale: 0.6;
+  }
+}
+/* The tiles keep their screentone dots; they have no corner sparkle. */
+:root:has([data-ritu]) .tone.cap::after {
+  content: "";
+  top: 0;
+  right: 0;
+  z-index: -1;
+  font-size: inherit;
+  scale: 1;
+  opacity: 1;
+  animation: none;
+}
+
+/* Every tap throws the same sparkles, in the theme colours. */
+.card-burst[data-burst] {
+  --tint: var(--primary, #ffe14d);
+  --tint-two: var(--accent, #ff93d0);
+}
+.card-burst[data-burst] i {
+  width: 15px;
+  height: 15px;
+  margin: -8px;
+  border-radius: 0;
+  clip-path: polygon(
+    50% 0,
+    62% 38%,
+    100% 50%,
+    62% 62%,
+    50% 100%,
+    38% 62%,
+    0 50%,
+    38% 38%
+  );
+}
+.card-burst[data-burst] b {
+  width: 130px;
+  height: 130px;
+  margin: -65px;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: none;
+  background: radial-gradient(
+    circle,
+    color-mix(in oklab, var(--tint) 60%, transparent),
+    transparent 65%
+  );
+}
+
+/* The roaming character's magic: sparks fly to a card and it lights up. */
+.spell-spark {
+  position: fixed;
+  z-index: 55;
+  width: 16px;
+  height: 16px;
+  margin: -8px;
+  pointer-events: none;
+  background: radial-gradient(circle, white 20%, var(--spark, #ffe14d) 60%);
+  clip-path: polygon(
+    50% 0,
+    62% 38%,
+    100% 50%,
+    62% 62%,
+    50% 100%,
+    38% 62%,
+    0 50%,
+    38% 38%
+  );
+  animation: spell 0.75s cubic-bezier(0.45, 0, 0.5, 1) both;
+}
+.spell-spark:nth-of-type(3n) {
+  --spark: #ff93d0;
+}
+.spell-spark:nth-of-type(3n + 1) {
+  --spark: #7ff3ff;
+}
+@keyframes spell {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+  20% {
+    opacity: 1;
+  }
+  55% {
+    translate: calc(var(--dx) * 0.5) calc(var(--dy) * 0.5 - 40px);
+    scale: 1.4;
+  }
+  to {
+    translate: var(--dx) var(--dy);
+    rotate: 200deg;
+    scale: 0.5;
+  }
+}
+:root:has([data-ritu]) .cap.is-enchanted {
+  outline: 3px solid var(--primary);
+  outline-offset: 5px;
+  animation: enchant 1.5s cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+@keyframes enchant {
+  20% {
+    translate: 0 -10px;
+    rotate: -2.5deg;
+    filter: brightness(1.35) saturate(1.3);
+  }
+  45% {
+    rotate: 2.5deg;
+  }
+  70% {
+    translate: 0 -4px;
+    rotate: -1deg;
+  }
+}
+:root:has([data-ritu]) .cap.is-fixing {
+  animation: fixing 0.28s ease-in-out infinite;
+}
+@keyframes fixing {
+  25% {
+    rotate: -1.2deg;
+    translate: -3px 0;
+  }
+  75% {
+    rotate: 1.2deg;
+    translate: 3px 0;
+  }
+}
+.card-stamp {
+  position: fixed;
+  z-index: 55;
+  translate: -100% -50%;
+  rotate: -7deg;
+  pointer-events: none;
+  border: 2px solid white;
+  border-radius: 999px;
+  background: oklch(0.62 0.16 150);
+  color: white;
+  padding: 0.2rem 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px -8px black;
+  animation: stamp 0.4s cubic-bezier(0.2, 1.8, 0.4, 1) both;
+}
+@keyframes stamp {
+  from {
+    opacity: 0;
+    scale: 2.2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:has([data-ritu]) .cap {
+    transform: none !important;
+    transition: none;
+  }
+}
+
+/* Anime girl: twin tails that swing, a skirt that sways, livelier hair. */
+.anime .a-tail {
+  animation: a-tail 2.8s ease-in-out infinite alternate;
+}
+.anime .a-tail-late {
+  animation-delay: -1.1s;
+  animation-direction: alternate-reverse;
+}
+.anime .a-skirt {
+  transform-origin: 120px 214px;
+  animation: a-skirt 3.2s ease-in-out infinite alternate;
+}
+.anime[data-pose="walk"] .a-tail {
+  animation-duration: 0.6s;
+}
+.anime[data-pose="run"] .a-tail,
+.anime[data-pose="fly"] .a-tail,
+.anime[data-pose="jump"] .a-tail {
+  animation-name: a-tail-fly;
+  animation-duration: 0.3s;
+}
+.anime[data-pose="dance"] .a-tail {
+  animation-duration: 0.45s;
+}
+.anime[data-pose="walk"] .a-skirt,
+.anime[data-pose="dance"] .a-skirt {
+  animation-duration: 0.45s;
+}
+.anime[data-pose="run"] .a-skirt,
+.anime[data-pose="fly"] .a-skirt {
+  animation-name: a-skirt-fly;
+  animation-duration: 0.25s;
+}
+@keyframes a-tail {
+  from {
+    transform: rotate(-5deg);
+  }
+  to {
+    transform: rotate(7deg);
+  }
+}
+@keyframes a-tail-fly {
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: rotate(-26deg);
+  }
+}
+@keyframes a-skirt {
+  from {
+    transform: scaleX(0.98);
+  }
+  to {
+    transform: scaleX(1.03) skewX(-1.5deg);
+  }
+}
+@keyframes a-skirt-fly {
+  from {
+    transform: scaleX(1) skewX(-2deg);
+  }
+  to {
+    transform: scaleX(1.1) skewX(4deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .anime .a-tail,
+  .anime .a-skirt {
+    animation: none !important;
+  }
+}

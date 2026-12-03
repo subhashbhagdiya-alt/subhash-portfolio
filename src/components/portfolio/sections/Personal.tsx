@@ -1,4 +1,5 @@
 import { profile, skillGroups } from "../data";
+import { Icon } from "../Icon";
 import { Logo } from "../Logo";
 import { Facts, Section } from "../ui";
 
@@ -6,9 +7,14 @@ const mailto = `mailto:${profile.email}`;
 
 export function Person() {
   return (
-    <Section id="person" title="A little more about me.">
+    <Section
+      id="person"
+      icon="heart"
+      title="A little more about me."
+      intro="The quick facts, languages and things that interest me."
+    >
       <div className="grid gap-5 md:grid-cols-[1.2fr_.8fr]">
-        <div className="glass rounded-3xl p-7 sm:p-9">
+        <div className="glass tone cap rounded-3xl p-7 sm:p-9">
           <div className="flex flex-wrap items-center gap-5">
             <div
               data-testid="avatar-placeholder"
@@ -48,7 +54,7 @@ export function Person() {
             ))}
           </ul>
         </div>
-        <div className="glass rounded-3xl p-7 text-sm text-muted-foreground">
+        <div className="glass tone cap rounded-3xl p-7 text-sm text-muted-foreground">
           <h3 className="mb-5 font-display text-xl font-bold text-foreground">Quick details</h3>
           <Facts
             items={[
@@ -72,14 +78,22 @@ export function Person() {
 
 export function Skills() {
   return (
-    <Section id="skills" title="What I work with.">
+    <Section
+      id="skills"
+      icon="tool"
+      title="What I work with."
+      intro="Work strengths, project building and everyday digital skills."
+    >
       <div className="grid gap-5 lg:grid-cols-3">
-        {skillGroups.map((group) => (
-          <div key={group.title} className="glass rounded-3xl p-6">
+        {skillGroups.map((group, i) => (
+          <div key={group.title} className="glass tone cap rounded-3xl p-6">
+            <span className="card-icon mb-4">
+              <Icon name={(["about", "spark", "globe"] as const)[i % 3]!} />
+            </span>
             <h3 className="font-display text-xl font-bold">{group.title}</h3>
             <ul className="mt-5 space-y-5">
               {group.skills.map((skill) => (
-                <li key={skill.name} className="border-l-2 border-primary pl-4">
+                <li key={skill.name} className="skill-row">
                   <h4 className="font-semibold">{skill.name}</h4>
                   {skill.desc && <p className="mt-1 text-sm text-muted-foreground">{skill.desc}</p>}
                 </li>

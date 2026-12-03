@@ -1,16 +1,55 @@
-import { useEffect, useState } from "react";
-import { seasonForMonth, SEASON_IDS, type Season, type SeasonChoice } from "@/lib/season";
+import { useCallback, useEffect, useState } from "react";
+import {
+  RITU_SEASON,
+  rituForDate,
+  rituFromSaved,
+  rituInfo,
+  seasonOfYear,
+  type FourSeason,
+  type Ritu,
+  type RituChoice,
+} from "@/lib/season";
 import { readSetting, writeSetting } from "@/lib/storage";
-import { Companion } from "./character/Companion";
+import { greeting, useToday } from "./calendar/clock";
+import { festivalsOn } from "./calendar/festivals";
+import { DateChip, Today } from "./calendar/Today";
+import { CardEffects } from "./CardEffects";
+import { Guide } from "./character/Guide";
 import { HeroCharacter } from "./character/HeroCharacter";
-import { profile } from "./data";
+import { certificates, experience, profile, projects, qualifications } from "./data";
+import { guideStops } from "./guide/script";
 import { Header } from "./Header";
+import { Icon, type IconName } from "./Icon";
 import { Logo } from "./Logo";
 import { SeasonBackground } from "./SeasonBackground";
 import { About, Certificates, Journey, Qualifications } from "./sections/Background";
 import { Contact } from "./sections/Contact";
 import { Person, Skills } from "./sections/Personal";
 import { Projects } from "./sections/Projects";
+import { useActiveSection } from "./useActiveSection";
+
+/** Shortcuts under the hero. Every figure is counted from data.ts. */
+const glance: { href: string; icon: IconName; label: string; value: string }[] = [
+  {
+    href: "#qualification",
+    icon: "cap",
+    label: qualifications[0]!.title,
+    value: qualifications[0]!.status ?? qualifications[0]!.type,
+  },
+  {
+    href: "#qualification",
+    icon: "tool",
+    label: experience[0]!.role,
+    value: `${experience[0]!.duration} of experience`,
+  },
+  { href: "#projects", icon: "rocket", label: "Projects", value: `${projects.length} to explore` },
+  {
+    href: "#certificates",
+    icon: "badge",
+    label: "Certificates",
+    value: `${certificates.length} listed`,
+  },
+];
 
 function useReducedMotion() {
   const [reduced, setReduced] = useState(false);
@@ -44,53 +83,74 @@ function useReveal() {
   }, []);
 }
 
-/** Follows the calendar, and rechecks when a long-open tab becomes visible again. */
-function useSeason() {
-  const [choice, setChoice] = useState<SeasonChoice>("auto");
-  const [autoSeason, setAutoSeason] = useState<Season>("winter");
+/** Follows today's date in India unless the visitor picks a ritu. */
+function useRitu(today: string | null) {
+  const [choice, setChoice] = useState<RituChoice>("auto");
 
   useEffect(() => {
-    const update = () => setAutoSeason(seasonForMonth(new Date().getMonth()));
-    update();
-    const saved = readSetting("season");
-    if (saved === "auto" || SEASON_IDS.includes(saved as Season))
-      setChoice(saved as SeasonChoice);
-    document.addEventListener("visibilitychange", update);
-    return () => document.removeEventListener("visibilitychange", update);
+    // "season" is the key the earlier menu wrote.
+    const saved = rituFromSaved(readSetting("ritu") ?? readSetting("season"));
+    if (saved) setChoice(saved);
   }, []);
 
-  const pick = (next: SeasonChoice) => {
+  const pick = (next: RituChoice) => {
     setChoice(next);
-    writeSetting("season", next);
+    writeSetting("ritu", next);
   };
-  const season: Season = choice === "auto" ? autoSeason : choice;
-  return { season, choice, autoSeason, pick };
+  // The server and the first render use early winter until the date is known.
+  const autoRitu: Ritu = today
+    ? rituForDate(Number(today.slice(5, 7)) - 1, Number(today.slice(8, 10)))
+    : "hemant";
+  const ritu: Ritu = choice === "auto" ? autoRitu : choice;
+  // Both run together: the calendar season and the ritu. A hand-picked ritu brings its season.
+  const season: FourSeason =
+    choice === "auto" && today
+      ? seasonOfYear(Number(today.slice(5, 7)) - 1).english
+      : RITU_SEASON[ritu];
+  return { ritu, season, choice, autoRitu, pick };
 }
 
 export function Portfolio() {
-  const { season, choice, autoSeason, pick } = useSeason();
+  const today = useToday();
+  const { ritu, season, choice, autoRitu, pick } = useRitu(today?.iso ?? null);
+  const festivals = today ? festivalsOn(today.iso) : [];
+  const mood = festivals.find((item) => item.mood)?.mood;
   const reduced = useReducedMotion();
   const [showTop, setShowTop] = useState(false);
+  const section = useActiveSection();
+  const [tourStep, setTourStep] = useState<number | null>(null);
+  // The roaming character reports when it leaves the hero stage, and can be called back.
+  const [away, setAway] = useState(false);
+  const [recall, setRecall] = useState(0);
+  const goToStep = useCallback((next: number | null) => {
+    setTourStep(next === null ? null : Math.max(0, Math.min(guideStops.length - 1, next)));
+  }, []);
   useReveal();
 
   useEffect(() => {
-    const onScroll = () => setShowTop(window.scrollY > 600);
+    const onScroll = () => setShowTop(window.scrollY > window.innerHeight * 0.6);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
-    // data-season drives the colour theme in styles.css.
-    <div data-season={season} className="relative min-h-screen text-foreground">
+    // data-season picks the base colours in styles.css; data-ritu refines them in ritu.css.
+    <div
+      data-season={rituInfo(ritu).base}
+      data-ritu={ritu}
+      data-four={season}
+      className="relative min-h-screen text-foreground"
+    >
       <a
         href="#main"
         className="sr-only z-50 rounded bg-primary px-3 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
       >
         Skip to content
       </a>
-      <SeasonBackground season={season} reduced={reduced} />
-      <Header choice={choice} autoSeason={autoSeason} onSeason={pick} />
+      <SeasonBackground ritu={ritu} season={season} reduced={reduced} mood={mood} />
+      <CardEffects ritu={ritu} reduced={reduced} />
+      <Header choice={choice} autoRitu={autoRitu} season={season} onRitu={pick} active={section} />
 
       <main id="main">
         <section
@@ -99,6 +159,9 @@ export function Portfolio() {
           className="mx-auto grid min-h-[100svh] max-w-6xl content-center items-center gap-6 px-5 pb-20 pt-24 lg:grid-cols-[1.35fr_.65fr]"
         >
           <div className="order-2 text-center lg:order-1 lg:text-left">
+            <div className="rise mb-4">
+              <DateChip />
+            </div>
             <p className="rise mb-4 text-lg font-semibold text-primary">
               Hello, I’m {profile.name} 👋
             </p>
@@ -135,10 +198,37 @@ export function Portfolio() {
             </div>
           </div>
           <div className="order-1 lg:order-2">
-            <HeroCharacter season={season} reduced={reduced} />
+            <HeroCharacter
+              ritu={ritu}
+              reduced={reduced}
+              onTour={() => goToStep(0)}
+              hello={today ? greeting(today.hour) : undefined}
+              festival={festivals[0]?.name}
+              away={away}
+              onRecall={() => setRecall((n) => n + 1)}
+            />
           </div>
+          <ul className="rise order-3 col-span-full mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+            {glance.map((item) => (
+              <li key={item.label}>
+                <a
+                  href={item.href}
+                  className="glass tone cap flex h-full flex-col items-start gap-3 rounded-2xl p-4 transition-transform hover:-translate-y-1 sm:flex-row sm:items-center"
+                >
+                  <span className="card-icon">
+                    <Icon name={item.icon} />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block font-display font-bold leading-tight">{item.label}</span>
+                    <span className="mt-1 block text-sm text-muted-foreground">{item.value}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
 
+        <Today shown={ritu} onPick={pick} />
         <About />
         <Qualifications />
         <Journey />
@@ -161,12 +251,22 @@ export function Portfolio() {
         </div>
       </footer>
 
-      <Companion season={season} reduced={reduced} />
+      <Guide
+        ritu={ritu}
+        reduced={reduced}
+        section={section}
+        step={tourStep}
+        onStep={goToStep}
+        pastHero={showTop}
+        away={away}
+        onAway={setAway}
+        recall={recall}
+      />
       <a
         href="#home"
         aria-label="Back to top"
         tabIndex={showTop ? 0 : -1}
-        className={`glass fixed bottom-4 right-4 z-30 grid size-12 place-items-center rounded-full transition-all ${showTop ? "opacity-100" : "pointer-events-none translate-y-4 opacity-0"}`}
+        className={`${tourStep === null ? "" : "max-sm:hidden"} glass fixed bottom-4 right-4 z-30 grid size-12 place-items-center rounded-full transition-all ${showTop ? "opacity-100" : "pointer-events-none translate-y-4 opacity-0"}`}
       >
         ↑
       </a>

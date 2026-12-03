@@ -1,0 +1,627 @@
+/*
+ * The anime character: how it breathes, blinks and acts, the stage it starts on
+ * and the way it roams the screen. Poses come from data-pose on the drawing.
+ */
+
+/* The head and eyes turn toward the pointer. */
+.anime .a-hair-back {
+  transform: translate(
+    calc(var(--look-x, 0) * -4px),
+    calc(var(--look-y, 0) * -2px)
+  );
+}
+.anime .a-face {
+  transform: translate(
+    calc(var(--look-x, 0) * 2px),
+    calc(var(--look-y, 0) * 1px)
+  );
+}
+.anime .a-features {
+  transform: translate(
+    calc(var(--look-x, 0) * 6px),
+    calc(var(--look-y, 0) * 4px)
+  );
+}
+.anime .a-bangs,
+.anime .a-hat {
+  transform: translate(
+    calc(var(--look-x, 0) * 3.5px),
+    calc(var(--look-y, 0) * 2px)
+  );
+}
+.anime .a-iris {
+  transform: translate(
+    calc(var(--look-x, 0) * 3px),
+    calc(var(--look-y, 0) * 2px)
+  );
+}
+.anime :is(.a-hair-back, .a-face, .a-features, .a-bangs, .a-hat, .a-iris) {
+  transition: transform 0.18s ease-out;
+}
+
+/* Always alive: breathing, blinking, a tilting head and hair in the breeze. */
+.anime .a-upper {
+  animation: a-breathe 3.2s ease-in-out infinite;
+}
+.anime .a-head {
+  transform-origin: 120px 172px;
+  animation: a-tilt 6s ease-in-out infinite;
+}
+.anime .a-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: a-blink 4.2s infinite;
+}
+.anime .a-locks {
+  transform-origin: 120px 60px;
+  animation: a-hair 2.6s ease-in-out infinite alternate;
+}
+.anime .a-ahoge {
+  transform-box: fill-box;
+  transform-origin: 20% 100%;
+  animation: a-bounce-hair 1.7s ease-in-out infinite alternate;
+}
+.anime .a-scarf {
+  transform-origin: 104px 188px;
+  animation: a-flutter 1.4s ease-in-out infinite alternate;
+}
+.anime
+  :is(.a-star, .a-twinkle, .a-circle, .a-snore, .a-note, .a-zed, .a-cloud) {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.anime .a-twinkle {
+  animation: a-twinkle 0.9s ease-in-out infinite alternate;
+}
+.anime .a-twinkle[fill="#ff9fd2"] {
+  animation-delay: -0.45s;
+}
+.anime .a-star {
+  animation: a-spin 1.6s linear infinite;
+}
+.anime .a-circle {
+  animation: a-spin 5s linear infinite;
+}
+
+/* Poses. Limbs turn about the shoulder or hip they grow from. */
+.anime[data-pose="walk"] .a-body {
+  animation: a-step-bob 0.3s ease-in-out infinite alternate;
+}
+.anime[data-pose="walk"] .a-leg-left,
+.anime[data-pose="walk"] .a-arm-right {
+  animation: a-swing 0.6s ease-in-out infinite alternate;
+}
+.anime[data-pose="walk"] .a-leg-right,
+.anime[data-pose="walk"] .a-arm-left {
+  animation: a-swing 0.6s ease-in-out infinite alternate-reverse;
+}
+.anime[data-pose="run"] .a-body {
+  transform-origin: 120px 310px;
+  animation: a-dash 0.18s ease-in-out infinite alternate;
+}
+.anime[data-pose="run"] .a-leg-left,
+.anime[data-pose="run"] .a-arm-right {
+  animation: a-sprint 0.34s ease-in-out infinite alternate;
+}
+.anime[data-pose="run"] .a-leg-right,
+.anime[data-pose="run"] .a-arm-left {
+  animation: a-sprint 0.34s ease-in-out infinite alternate-reverse;
+}
+.anime[data-pose="run"] .a-speed {
+  animation: a-speed 0.3s linear infinite;
+}
+.anime[data-pose="run"] .a-scarf,
+.anime[data-pose="fly"] .a-scarf {
+  animation-duration: 0.28s;
+}
+.anime[data-pose="jump"] .a-shadow,
+.anime[data-pose="fly"] .a-shadow {
+  opacity: 0;
+}
+.anime[data-pose="fly"] .a-body {
+  animation: a-float 1.1s ease-in-out infinite alternate;
+}
+.anime[data-pose="fly"] .a-cloud {
+  animation: a-puff 0.7s ease-in-out infinite alternate;
+}
+.anime[data-pose="dance"] .a-body {
+  transform-origin: 120px 310px;
+  animation: a-dance 0.9s ease-in-out infinite;
+}
+.anime[data-pose="dance"] .a-arm-left,
+.anime[data-pose="dance"] .a-arm-right {
+  animation: a-groove 0.45s ease-in-out infinite alternate;
+}
+.anime[data-pose="dance"] .a-note,
+.anime[data-pose="sleep"] .a-zed {
+  animation: a-rise 2.1s ease-out infinite;
+}
+.anime .a-late {
+  animation-delay: -0.7s !important;
+}
+.anime .a-later {
+  animation-delay: -1.4s !important;
+}
+.anime[data-pose="cheer"] .a-body {
+  animation: a-hop 0.42s cubic-bezier(0.3, 0, 0.5, 1) infinite alternate;
+}
+.anime[data-pose="cheer"] :is(.a-arm-left, .a-arm-right) {
+  animation: a-groove 0.21s ease-in-out infinite alternate;
+}
+.anime[data-pose="wave"] .a-arm-right {
+  animation: a-wave 0.34s ease-in-out infinite alternate;
+}
+.anime[data-pose="cast"] .a-body {
+  animation: a-float 0.6s ease-in-out infinite alternate;
+}
+.anime[data-pose="fix"] :is(.a-tool, .a-arm-right) {
+  animation: a-wrench 0.22s ease-in-out infinite alternate;
+}
+.anime[data-pose="fix"] .a-body {
+  transform-origin: 120px 310px;
+  rotate: 3deg;
+}
+.anime[data-pose="sit"] :is(.a-leg-left, .a-leg-right) {
+  animation: a-dangle 0.9s ease-in-out infinite alternate;
+}
+.anime[data-pose="sit"] .a-leg-right {
+  animation-delay: -0.9s;
+}
+.anime[data-pose="sleep"] .a-head {
+  animation: a-doze 3.4s ease-in-out infinite;
+}
+.anime[data-pose="sleep"] .a-upper {
+  animation-duration: 5s;
+}
+.anime[data-pose="sleep"] .a-snore {
+  animation: a-snore 3.4s ease-in-out infinite;
+}
+.anime[data-pose="surprise"] .a-body {
+  animation: a-shake 0.12s linear 5;
+}
+.anime[data-pose="point"] .a-arm-right {
+  animation: a-nudge 0.8s ease-in-out infinite alternate;
+}
+/* The left hand holds the umbrella, so it stays still. */
+.anime[data-umbrella] .a-arm-left {
+  animation: none !important;
+}
+.anime[data-umbrella] .a-umbrella {
+  transform-origin: 67px 204px;
+  animation: a-hair 3s ease-in-out infinite alternate;
+}
+
+/* The stage in the hero: the big character performs on a glowing circle. */
+.hero-stage {
+  perspective: 700px;
+  cursor: pointer;
+}
+.hero-halo {
+  position: absolute;
+  inset: 8% 2% 6%;
+  border-radius: 50% 50% 40% 40%;
+  background: radial-gradient(
+    circle at 50% 35%,
+    color-mix(in oklab, var(--primary) 38%, transparent),
+    color-mix(in oklab, var(--accent) 18%, transparent) 50%,
+    transparent 72%
+  );
+}
+.hero-circle {
+  position: absolute;
+  inset: auto 0 -2% 0;
+  height: 17%;
+  border: 3px dashed var(--primary);
+  border-radius: 50%;
+  box-shadow:
+    0 0 24px color-mix(in oklab, var(--primary) 60%, transparent),
+    inset 0 0 24px color-mix(in oklab, var(--accent) 55%, transparent);
+  animation: a-ring 2.4s ease-in-out infinite alternate;
+}
+.hero-figure {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(0 18px 20px oklch(0 0 0 / 0.4));
+  transform: translateY(calc(var(--scroll, 0) * 48px))
+    rotateY(calc(var(--look-x, 0) * 11deg))
+    rotateX(calc(var(--look-y, 0) * -5deg));
+  animation: a-wander 9s ease-in-out infinite;
+  transition:
+    transform 0.2s ease-out,
+    opacity 0.3s ease,
+    scale 0.3s ease;
+}
+.hero-hop {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 96%;
+  animation: a-arrive 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.hero-stage.is-out .hero-figure {
+  opacity: 0;
+  scale: 0.2;
+}
+.hero-stage.is-out .hero-circle {
+  animation-duration: 0.9s;
+}
+.hero-stage[data-paused] * {
+  animation-play-state: paused !important;
+}
+
+/* Roaming. The engine moves the outer box; the inner ones squash and scale. */
+.roamer {
+  --wide: 4.75rem;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 25;
+  width: var(--wide);
+  height: calc(var(--wide) * 1.4);
+  pointer-events: none;
+}
+.roamer.is-home {
+  visibility: hidden;
+}
+.roamer-body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  scale: var(--grow, 1);
+}
+.roamer-figure {
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 96%;
+  cursor: pointer;
+  pointer-events: auto;
+  transition:
+    opacity 0.35s ease,
+    scale 0.28s cubic-bezier(0.3, 1.6, 0.5, 1),
+    rotate 0.28s ease;
+}
+.roamer-figure .anime {
+  transform: scaleX(var(--face, 1));
+  filter: drop-shadow(0 8px 10px oklch(0 0 0 / 0.45));
+}
+.roamer.is-faded .roamer-figure {
+  opacity: 0.4;
+  pointer-events: none;
+}
+.roamer.is-poof .roamer-figure {
+  opacity: 0;
+  scale: 0.1;
+  rotate: 220deg;
+}
+.roamer.is-poof .roamer-body::after {
+  content: "";
+  position: absolute;
+  inset: 8% -22%;
+  background:
+    radial-gradient(circle at 30% 40%, white 0 17%, transparent 19%),
+    radial-gradient(circle at 66% 34%, #e7edff 0 20%, transparent 22%),
+    radial-gradient(circle at 52% 66%, white 0 23%, transparent 25%),
+    radial-gradient(circle at 22% 70%, #e7edff 0 12%, transparent 14%),
+    radial-gradient(circle at 78% 68%, white 0 13%, transparent 15%);
+  animation: a-smoke 0.34s ease-out both;
+}
+.roamer.is-landing .roamer-figure {
+  animation: a-land 0.32s ease-out;
+}
+.roamer-say {
+  position: absolute;
+  bottom: calc(100% - 0.25rem);
+  left: 0.25rem;
+  border: 2px solid var(--primary);
+  border-radius: 999px;
+  background: var(--popover);
+  padding: 0.15rem 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  white-space: nowrap;
+  animation: pop 0.3s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+.roamer[data-side="right"] .roamer-say {
+  right: 0.25rem;
+  left: auto;
+}
+html.overflow-hidden .roamer {
+  visibility: hidden;
+}
+/*
+ * The speech bubble stays put beside the corner the character walks to, low on the
+ * screen so the section stays readable.
+ */
+.guide-bubble {
+  --tail: -8px;
+  position: fixed;
+  bottom: 0.5rem;
+  left: 5.25rem;
+  z-index: 26;
+  width: calc(100vw - 5.75rem);
+  pointer-events: auto;
+}
+.guide-bubble::after {
+  bottom: 2rem;
+  rotate: 135deg;
+}
+@media (min-width: 640px) {
+  .roamer {
+    --wide: 8.5rem;
+  }
+  .guide-bubble {
+    bottom: 5rem;
+    left: 10rem;
+    width: 20rem;
+  }
+}
+@media (max-width: 639px) {
+  .guide-controls.is-touring {
+    display: none;
+  }
+}
+
+@keyframes a-breathe {
+  50% {
+    transform: translateY(-3px);
+  }
+}
+@keyframes a-tilt {
+  30% {
+    transform: rotate(4deg);
+  }
+  70% {
+    transform: rotate(-3.5deg);
+  }
+}
+@keyframes a-doze {
+  50% {
+    transform: rotate(11deg) translateY(5px);
+  }
+}
+@keyframes a-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.06);
+  }
+}
+@keyframes a-hair {
+  from {
+    transform: rotate(-1.4deg);
+  }
+  to {
+    transform: rotate(1.6deg);
+  }
+}
+@keyframes a-bounce-hair {
+  from {
+    transform: rotate(-12deg);
+  }
+  to {
+    transform: rotate(14deg);
+  }
+}
+@keyframes a-flutter {
+  from {
+    transform: rotate(-9deg) scaleX(0.92);
+  }
+  to {
+    transform: rotate(11deg) scaleX(1.08);
+  }
+}
+@keyframes a-twinkle {
+  from {
+    opacity: 0.25;
+    transform: scale(0.5);
+  }
+  to {
+    transform: scale(1.25) rotate(45deg);
+  }
+}
+@keyframes a-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes a-step-bob {
+  to {
+    transform: translateY(-6px);
+  }
+}
+@keyframes a-swing {
+  from {
+    transform: rotate(-20deg);
+  }
+  to {
+    transform: rotate(20deg);
+  }
+}
+@keyframes a-sprint {
+  from {
+    transform: rotate(-42deg);
+  }
+  to {
+    transform: rotate(40deg);
+  }
+}
+@keyframes a-dash {
+  from {
+    transform: rotate(8deg);
+  }
+  to {
+    transform: rotate(10deg) translateY(-9px);
+  }
+}
+@keyframes a-speed {
+  from {
+    opacity: 1;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-26px);
+  }
+}
+@keyframes a-float {
+  to {
+    transform: translateY(-11px);
+  }
+}
+@keyframes a-puff {
+  to {
+    transform: scale(1.07, 0.93);
+  }
+}
+@keyframes a-dance {
+  0%,
+  100% {
+    transform: rotate(-9deg);
+  }
+  25%,
+  75% {
+    transform: translateY(-14px);
+  }
+  50% {
+    transform: rotate(9deg);
+  }
+}
+@keyframes a-groove {
+  from {
+    transform: rotate(-14deg);
+  }
+  to {
+    transform: rotate(14deg);
+  }
+}
+@keyframes a-rise {
+  from {
+    opacity: 0;
+    transform: translate(-8px, 16px) scale(0.6);
+  }
+  25% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translate(10px, -30px) rotate(12deg);
+  }
+}
+@keyframes a-hop {
+  to {
+    transform: translateY(-30px);
+  }
+}
+@keyframes a-wave {
+  from {
+    transform: rotate(-13deg);
+  }
+  to {
+    transform: rotate(17deg);
+  }
+}
+@keyframes a-wrench {
+  from {
+    transform: translate(-2px, -4px);
+  }
+  to {
+    transform: translate(2px, 4px);
+  }
+}
+@keyframes a-dangle {
+  from {
+    transform: rotate(-7deg);
+  }
+  to {
+    transform: rotate(7deg);
+  }
+}
+@keyframes a-snore {
+  50% {
+    transform: scale(1.6);
+  }
+}
+@keyframes a-shake {
+  25% {
+    transform: translateX(-7px);
+  }
+  75% {
+    transform: translateX(7px);
+  }
+}
+@keyframes a-nudge {
+  to {
+    transform: rotate(-9deg);
+  }
+}
+@keyframes a-ring {
+  to {
+    opacity: 0.55;
+    scale: 1.08;
+  }
+}
+/* The stage character strolls from side to side and now and then leaps. */
+@keyframes a-wander {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  18% {
+    translate: -16% 0;
+  }
+  28% {
+    translate: -10% -9%;
+  }
+  38% {
+    translate: -4% 0;
+  }
+  62% {
+    translate: 15% 0;
+  }
+  74% {
+    translate: 8% -13%;
+  }
+  86% {
+    translate: 0 0;
+  }
+}
+@keyframes a-arrive {
+  from {
+    scale: 1.12 0.86;
+  }
+}
+@keyframes a-land {
+  35% {
+    scale: 1.2 0.8;
+  }
+  70% {
+    scale: 0.93 1.07;
+  }
+}
+@keyframes a-smoke {
+  from {
+    scale: 0.3;
+  }
+  to {
+    opacity: 0;
+    scale: 1.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anime *,
+  .hero-figure,
+  .hero-hop,
+  .hero-circle,
+  .roamer-figure,
+  .roamer-say {
+    animation: none !important;
+    transition: none !important;
+  }
+  .hero-figure {
+    transform: none;
+  }
+}

@@ -10,6 +10,9 @@ import {
 } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
+import rituCss from "../ritu.css?url";
+import cardsCss from "../cards.css?url";
+import characterCss from "../character.css?url";
 import appCss from "../styles.css?url";
 
 function NotFoundComponent() {
@@ -84,10 +87,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: "stylesheet", href: appCss },
+      // These come after appCss: they override the base seasonal styles.
+      { rel: "stylesheet", href: rituCss },
+      { rel: "stylesheet", href: cardsCss },
+      { rel: "stylesheet", href: characterCss },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Nunito:wght@400;500;600;700&display=swap" },
     ],
   }),
   shellComponent: RootShell,
