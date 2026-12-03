@@ -52,8 +52,7 @@ export const aboutTopics = [
     hint: "Where I want to work next",
     points: [
       "Grow as an RAC / AC service technician, and explore digital support roles.",
-      "Apply customer handling, troubleshooting, communication and coordination skills.",
-      "Keep learning as a quick, responsible team player.",
+      "Continue developing practical technical and digital skills.",
     ],
   },
 ];
@@ -118,7 +117,7 @@ export const experience = [
   {
     id: "weartech",
     role: "Assistant Technician",
-    company: "Weartech Engineering Pvt. Ltd., Bhopal",
+    company: "Weartech Engineering, Bhopal",
     duties: [
       "Servicing split, cassette and tower AC units",
       "Compressor replacement",
@@ -192,7 +191,6 @@ export const skillGroups: SkillGroup[] = [
     title: "Refrigeration & Air Conditioning",
     skills: [
       { name: "Split, cassette & tower AC servicing" },
-      { name: "AC servicing (split, cassette and tower AC)" },
       { name: "Compressor replacement" },
       { name: "Refrigerator servicing" },
       { name: "Gas charging" },
@@ -200,19 +198,8 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    title: "Work and office",
-    skills: [
-      { name: "Customer handling" },
-      { name: "Office coordination" },
-      { name: "Communication skills" },
-      { name: "Teamwork" },
-      { name: "Quick learner" },
-    ],
-  },
-  {
     title: "Building ideas",
     skills: [
-      { name: "AI-assisted building", desc: "Using AI tools to plan, build and improve projects." },
       { name: "AI-assisted website building", desc: "Using AI tools to plan, build and refine website projects." },
       { name: "Website & app planning", desc: "Shaping ideas into features, screens and steps." },
       { name: "Project design", desc: "Designing project structure, flow and presentation." },
@@ -240,7 +227,7 @@ export const journey = [
   {
     stage: "Work",
     title: "Assistant Technician",
-    text: "Assistant Technician at Weartech Engineering Pvt. Ltd., Bhopal.",
+    text: "Assistant Technician at Weartech Engineering, Bhopal.",
   },
   {
     stage: "Certificates",
