@@ -67,11 +67,17 @@ describe("Portfolio", () => {
 
   it("shows the professional summary from the resume", () => {
     expect(html).toContain("From my resume");
-    expect(html).toContain("one year of experience as an Assistant Technician");
+    expect(html).toContain("ITI-trained Refrigeration &amp; Air Conditioning technician");
+    expect(html).not.toContain("one year of experience");
   });
 
   it("shows the name from the resume", () => {
     expect(html).toContain("Subhash");
+    expect(html).toContain("B.A. — 2nd Year");
+    expect(html).toContain("ExamPrep");
+    expect(html).toContain("AI");
+    expect(html).toContain("Chess");
+    expect(html).toContain("https://github.com/subhashbhagdiya-alt");
     expect(html).not.toContain("Baby");
   });
 
