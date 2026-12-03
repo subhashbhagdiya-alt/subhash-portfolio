@@ -15,8 +15,8 @@ Complete stages in order. Do not start a later stage until the current stage is 
 - [ ] Check desktop and mobile screenshots and confirm visual polish.
 
 ## Stage 3 — Profile and resume accuracy
-- [ ] Audit education, qualifications, RAC skills, certificates, experience, and contact links.
-- [ ] Do not publish unverified employment duration or unsupported claims.
+- [ ] Complete the audit of education, qualifications, RAC skills, certificates, experience, and contact links.
+- [x] Remove unverified employment duration and keep the role/company wording consistent.
 - [ ] Verify public links and project destinations.
 
 ## Stage 4 — Mobile and performance
@@ -36,3 +36,5 @@ Complete stages in order. Do not start a later stage until the current stage is 
 - 2026-12-03: Stage 2 visual-system changes committed on `stage-2-visual-system`; Vercel preview reached READY. CI and desktop/mobile visual review remain pending. PR #4 is stacked on PR #3.
 
 - 2026-12-03: Added the user's confirmed interests (AI, website building, AI tools, BGMI, and chess) to the Person section data on `stage-3-interests-hobbies`. This is a content update only; the full Stage 3 profile/resume audit remains pending.
+
+- 2026-12-03: Stage 3 accuracy pass removed the unsupported '1 year' employment-duration claim from the resume summary, About intro, Experience entry, and journey timeline. B.A. remains listed as 3rd year; full Stage 3 audit and link verification are still pending.
