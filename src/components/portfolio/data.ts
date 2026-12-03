@@ -14,7 +14,7 @@ export const profile = {
     "Hardworking and dedicated, with one year of experience as an Assistant Technician. Good communication skills, basic computer knowledge, customer handling and office coordination. A quick learner and responsible team player.",
   bio: "An ITI-trained Refrigeration & Air Conditioning technician with hands-on service experience, currently pursuing B.A. and exploring AI-assisted website and app projects.",
   languages: ["Hindi (Fluent)", "English (Basic)"],
-  interests: ["AI-powered tools", "Websites", "Apps", "Education", "Creative technology"],
+  interests: ["AI", "Website Building", "AI Tools", "BGMI", "Chess"],
 };
 
 export const nav = [
@@ -35,7 +35,7 @@ export const aboutTopics = [
   {
     title: "What I’m interested in",
     hint: "The areas I like exploring",
-    points: ["AI-powered tools", "Websites and apps", "Education and creative technology"],
+    points: ["Exploring AI and AI tools", "Building websites and digital projects", "BGMI and chess"],
   },
   {
     title: "What I’m building",
