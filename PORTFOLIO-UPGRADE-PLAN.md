@@ -16,6 +16,7 @@ Complete stages in order. Do not start a later stage until the current stage is 
 
 ## Stage 3 — Profile and resume accuracy
 - [ ] Complete the audit of education, qualifications, RAC skills, certificates, experience, and contact links.
+- [x] Correct the B.A. year to 2nd year and remove the unsupported institute placeholder from ITI.
 - [x] Remove unverified employment duration and keep the role/company wording consistent.
 - [x] Add the verified GitHub profile link and remove the placeholder LinkedIn entry.
 - [ ] Verify remaining public links and project destinations.
