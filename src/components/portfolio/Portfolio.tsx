@@ -158,6 +158,7 @@ export function Portfolio() {
         name={profile.name}
         hello={today ? greeting(today.hour) : ""}
         festival={festivals[0]?.name}
+        highlights={glance.map((item) => `${item.label}: ${item.value}`)}
       />
       <Header choice={choice} autoRitu={autoRitu} season={season} onRitu={pick} active={section} />
 
