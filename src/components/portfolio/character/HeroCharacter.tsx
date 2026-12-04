@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Ritu } from "@/lib/season";
 import { AnimeCharacter } from "./AnimeCharacter";
 import { usePowerHero } from "./PowerHero";
+import { Robot3D } from "./Robot3D";
 import type { Pose } from "./poses";
 import { useLook } from "./useLook";
 
@@ -44,6 +45,8 @@ export function HeroCharacter({
   const [waving, setWaving] = useState(false);
   const [act, setAct] = useState(0);
   const selectedHero = usePowerHero();
+  const [robot, setRobot] = useState(false);
+  const who = robot ? "Robo" : selectedHero.name;
   useLook(stage, !reduced);
 
   // Idle animation pauses while the hero is off screen.
@@ -97,8 +100,8 @@ export function HeroCharacter({
     <figure className="mx-auto flex flex-col items-center">
       <div className="bubble hero-bubble mb-3 max-w-[17rem] text-center">
         <p className="text-sm">
-          {hello ? `${hello}! ` : ""}I’m {selectedHero.name}. {selectedHero.action}! Want to see
-          around?
+          {hello ? `${hello}! ` : ""}I’m {who}. {robot ? "Wave hello" : selectedHero.action}! Want
+          to see around?
         </p>
         {festival && <p className="mt-1 text-xs font-bold text-primary">Today: {festival}</p>}
         <button
@@ -120,10 +123,12 @@ export function HeroCharacter({
         <span aria-hidden="true" className="hero-halo" />
         <span aria-hidden="true" className="hero-circle" />
         <span className="hero-figure">
-          {/* The key replays the little hop each time the trick changes. */}
-          <span key={pose} className="hero-hop">
-            <AnimeCharacter ritu={ritu} pose={pose} />
-          </span>
+          <Robot3D pose={pose} reduced={reduced} onReady={setRobot}>
+            {/* The key replays the little hop each time the drawn hero changes trick. */}
+            <span key={pose} className="hero-hop block size-full">
+              <AnimeCharacter ritu={ritu} pose={pose} />
+            </span>
+          </Robot3D>
         </span>
       </button>
       <figcaption className="mt-3 text-center text-sm text-muted-foreground">
@@ -132,7 +137,7 @@ export function HeroCharacter({
             ? "Out exploring. Tap the circle to call back."
             : waving
               ? "Hi there!"
-              : `${selectedHero.name} • ${selectedHero.action} • ${CAPTION[ritu]}`}
+              : `${who} • ${robot ? "3D guide" : selectedHero.action} • ${CAPTION[ritu]}`}
         </span>
       </figcaption>
     </figure>
