@@ -181,8 +181,8 @@ function PowerFX({ hero, active }: { hero: PowerHeroInfo; active: boolean }) {
   );
 }
 
-/** Realistic proportions: a smaller head on a longer body, scaled about the chin. */
-const HEAD_SCALE = "translate(120 176) scale(0.6) translate(-120 -176)";
+/** Anime proportions: a larger head on a longer body, scaled about the chin. */
+const HEAD_SCALE = "translate(120 176) scale(0.8) translate(-120 -176)";
 const LEG_STRETCH = 1.4;
 const ARM_STRETCH = 1.22;
 const stretch = (limb: Limb, from: [number, number], kx: number, ky: number): Limb => ({
@@ -274,7 +274,7 @@ export function PowerHero({ ritu, pose = "idle" }: { ritu: Ritu; pose?: Pose }) 
         <circle
           cx={from[0] + (side === "left" ? -7 : 7)}
           cy={from[1] - 2}
-          r="11"
+          r="7"
           fill={g("pad")}
           stroke={EDGE}
           strokeWidth="1.2"
@@ -294,24 +294,38 @@ export function PowerHero({ ritu, pose = "idle" }: { ritu: Ritu; pose?: Pose }) 
   const eye = (x: number) => (
     <g key={x}>
       {mood === "asleep" ? (
-        <path d={`M${x - 10} 119q10 7 20 0`} stroke={EDGE} strokeWidth="3" strokeLinecap="round" />
+        <path
+          d={`M${x - 11} 120q11 8 22 0`}
+          stroke={EDGE}
+          strokeWidth="3.4"
+          strokeLinecap="round"
+        />
       ) : (
         <>
-          <ellipse
-            cx={x}
-            cy="118"
-            rx="11"
-            ry={mood === "surprised" ? 10 : 7}
+          <path
+            d={`M${x - 14} 112q14-12 28 0v${mood === "surprised" ? 20 : 14}q-14 8-28 0z`}
             fill="#fff"
             stroke={EDGE}
-            strokeWidth="1.6"
+            strokeWidth="2"
           />
-          <circle cx={x} cy="118" r="5.2" fill={hero.accent} stroke={EDGE} strokeWidth="1.4" />
-          <circle cx={x} cy="118" r="2.4" fill={EDGE} />
-          <circle cx={x + 2} cy="115.5" r="1.6" fill="#fff" />
+          <ellipse cx={x} cy="120" rx="9" ry={mood === "surprised" ? 12 : 10} fill={g("iris")} />
+          <ellipse cx={x} cy="121" rx="4.2" ry="5.2" fill={EDGE} />
+          <circle cx={x - 3} cy="115.5" r="3.2" fill="#fff" />
+          <circle cx={x + 4} cy="124" r="1.6" fill="#fff" opacity=".9" />
+          <path
+            d={`M${x - 15} 111q15-13 30 0`}
+            stroke={EDGE}
+            strokeWidth="4.2"
+            strokeLinecap="round"
+          />
         </>
       )}
-      <path d={`M${x - 13} 104q13-8 26 0`} stroke={EDGE} strokeWidth="3.2" strokeLinecap="round" />
+      <path
+        d={`M${x - 14} 98q14-9 28-1`}
+        stroke={hero.hair}
+        strokeWidth="3.4"
+        strokeLinecap="round"
+      />
     </g>
   );
 
@@ -366,6 +380,11 @@ export function PowerHero({ ritu, pose = "idle" }: { ritu: Ritu; pose?: Pose }) 
           <stop offset=".5" stopColor={hero.suit} stopOpacity=".85" />
           <stop offset="1" stopColor={hero.shade} stopOpacity=".95" />
         </linearGradient>
+        <radialGradient id={`iris-${uid}`} cx=".5" cy=".25" r=".9">
+          <stop stopColor="#fff" stopOpacity=".6" />
+          <stop offset=".35" stopColor={hero.accent} />
+          <stop offset="1" stopColor={hero.suit} />
+        </radialGradient>
         <radialGradient id={`floor-${uid}`}>
           <stop stopColor="#000" stopOpacity=".5" />
           <stop offset="1" stopColor="#000" stopOpacity="0" />
@@ -373,6 +392,10 @@ export function PowerHero({ ritu, pose = "idle" }: { ritu: Ritu; pose?: Pose }) 
       </defs>
 
       <ellipse className="a-shadow" cx="120" cy="340" rx="64" ry="9" fill={g("floor")} />
+      <g className="hero-circle-magic" fill="none" stroke={hero.accent} strokeWidth="2.4">
+        <ellipse cx="120" cy="338" rx="78" ry="13" opacity=".9" />
+        <ellipse cx="120" cy="338" rx="58" ry="9" opacity=".6" strokeDasharray="6 8" />
+      </g>
       <PowerFX hero={hero} active={active} />
 
       <g className="a-body">
@@ -411,6 +434,21 @@ export function PowerHero({ ritu, pose = "idle" }: { ritu: Ritu; pose?: Pose }) 
 
           <g transform={HEAD_SCALE}>
             <g className="a-head">
+              <g className="hero-hair">
+                <path
+                  d="M50 120C20 150 34 214 62 236c-6-34 2-52 12-62zM190 120c30 30 16 94-12 116 6-34-2-52-12-62z"
+                  fill={hero.hair}
+                  stroke={EDGE}
+                  strokeWidth="2.2"
+                />
+                <path
+                  d="M46 140c-10 26-4 52 10 70M194 140c10 26 4 52-10 70"
+                  stroke="#fff"
+                  strokeOpacity=".25"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                />
+              </g>
               <path
                 d="M52 130C34 98 66 28 120 28s86 70 68 102c-4-30-14-44-68-44s-64 14-68 44z"
                 fill={hero.hair}

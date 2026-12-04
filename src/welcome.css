@@ -237,3 +237,34 @@
     display: none;
   }
 }
+
+/* Flowing hair and a slowly turning magic circle. */
+.power-hero-character .hero-hair {
+  transform-box: fill-box;
+  transform-origin: 50% 10%;
+  animation: hero-hair 3.2s ease-in-out infinite alternate;
+}
+.power-hero-character .hero-circle-magic {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hero-circle 9s linear infinite;
+}
+@keyframes hero-hair {
+  from {
+    rotate: -2.5deg;
+  }
+  to {
+    rotate: 3deg;
+  }
+}
+@keyframes hero-circle {
+  to {
+    rotate: 360deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .power-hero-character .hero-hair,
+  .power-hero-character .hero-circle-magic {
+    animation: none;
+  }
+}
