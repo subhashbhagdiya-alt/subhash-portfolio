@@ -238,16 +238,14 @@
   }
 }
 
-/* Flowing hair and a slowly turning magic circle. */
+/* Flowing hair and a moving dashed magic ring. */
 .power-hero-character .hero-hair {
   transform-box: fill-box;
   transform-origin: 50% 10%;
   animation: hero-hair 3.2s ease-in-out infinite alternate;
 }
-.power-hero-character .hero-circle-magic {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: hero-circle 9s linear infinite;
+.power-hero-character .hero-dash {
+  animation: hero-dash 3s linear infinite;
 }
 @keyframes hero-hair {
   from {
@@ -257,14 +255,14 @@
     rotate: 3deg;
   }
 }
-@keyframes hero-circle {
+@keyframes hero-dash {
   to {
-    rotate: 360deg;
+    stroke-dashoffset: -28;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .power-hero-character .hero-hair,
-  .power-hero-character .hero-circle-magic {
+  .power-hero-character .hero-dash {
     animation: none;
   }
 }

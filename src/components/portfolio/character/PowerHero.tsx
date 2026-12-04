@@ -2,7 +2,7 @@ import { useEffect, useId, useState } from "react";
 import type { Ritu } from "@/lib/season";
 import { HIPS, POSES, SHOULDERS, taper, type Limb, type Pose } from "./poses";
 
-/** Original heroes. Each has its own suit colours, headgear and one signature power. */
+/** Original heroes. Each has its own suit colours, hair and one signature power. */
 export type PowerHeroInfo = {
   id: string;
   name: string;
@@ -181,10 +181,10 @@ function PowerFX({ hero, active }: { hero: PowerHeroInfo; active: boolean }) {
   );
 }
 
-/** Anime proportions: a larger head on a longer body, scaled about the chin. */
-const HEAD_SCALE = "translate(120 176) scale(0.8) translate(-120 -176)";
-const LEG_STRETCH = 1.4;
-const ARM_STRETCH = 1.22;
+/** Chibi proportions: a big head on a small body, scaled about the chin. */
+const HEAD_SCALE = "translate(120 176) scale(1) translate(-120 -176)";
+const LEG_STRETCH = 0.95;
+const ARM_STRETCH = 0.92;
 const stretch = (limb: Limb, from: [number, number], kx: number, ky: number): Limb => ({
   ...limb,
   bend: [from[0] + (limb.bend[0] - from[0]) * kx, from[1] + (limb.bend[1] - from[1]) * ky],
@@ -192,6 +192,38 @@ const stretch = (limb: Limb, from: [number, number], kx: number, ky: number): Li
 });
 
 const EDGE = "#0c0f1f";
+
+/** A little mitten hand with four fingers and a thumb, pointing along the forearm. */
+function Hand({ x, y, angle, id }: { x: number; y: number; angle: number; id: string }) {
+  const finger = (spread: number, length: number, width: number) => {
+    const a = angle + spread;
+    const cx = x + Math.cos(a) * (9 + length / 2);
+    const cy = y + Math.sin(a) * (9 + length / 2);
+    return (
+      <ellipse
+        key={spread}
+        cx={cx}
+        cy={cy}
+        rx={length / 2}
+        ry={width}
+        transform={`rotate(${(a * 180) / Math.PI} ${cx} ${cy})`}
+        fill={id}
+        stroke={EDGE}
+        strokeWidth="1.2"
+      />
+    );
+  };
+  return (
+    <g>
+      {[-0.5, -0.17, 0.17, 0.5].map((spread, i) =>
+        finger(spread, i === 1 || i === 2 ? 11 : 9, 3.4),
+      )}
+      {finger(1.35, 8, 3.6)}
+      <circle cx={x} cy={y} r="9.5" fill={id} stroke={EDGE} strokeWidth="1.2" />
+      <circle cx={x - 2} cy={y - 2} r="3" fill="#fff" opacity=".35" />
+    </g>
+  );
+}
 
 export function PowerHero({ ritu, pose = "idle" }: { ritu: Ritu; pose?: Pose }) {
   const hero = usePowerHero();
@@ -279,13 +311,11 @@ export function PowerHero({ ritu, pose = "idle" }: { ritu: Ritu; pose?: Pose }) 
           stroke={EDGE}
           strokeWidth="1.2"
         />
-        <circle
-          cx={limb.end[0]}
-          cy={limb.end[1]}
-          r="10"
-          fill={g("glove")}
-          stroke={hero.accent}
-          strokeWidth="2"
+        <Hand
+          x={limb.end[0]}
+          y={limb.end[1]}
+          angle={Math.atan2(limb.end[1] - limb.bend[1], limb.end[0] - limb.bend[0])}
+          id={g("skin")}
         />
       </g>
     );
@@ -361,11 +391,6 @@ export function PowerHero({ ritu, pose = "idle" }: { ritu: Ritu; pose?: Pose }) 
           <stop stopColor={hero.accent} />
           <stop offset="1" stopColor={hero.shade} />
         </radialGradient>
-        <radialGradient id={`glove-${uid}`} cx=".35" cy=".3" r=".8">
-          <stop stopColor="#fff" stopOpacity=".7" />
-          <stop offset=".5" stopColor={hero.suit} />
-          <stop offset="1" stopColor={hero.shade} />
-        </radialGradient>
         <linearGradient id={`boot-${uid}`} x1="0" y1="0" x2="0" y2="1">
           <stop stopColor={hero.suit} />
           <stop offset="1" stopColor={hero.shade} />
@@ -375,11 +400,6 @@ export function PowerHero({ ritu, pose = "idle" }: { ritu: Ritu; pose?: Pose }) 
           <stop offset=".55" stopColor="#f0b995" />
           <stop offset="1" stopColor="#c98a68" />
         </radialGradient>
-        <linearGradient id={`glass-${uid}`} x1="0" y1="0" x2="1" y2="1">
-          <stop stopColor={hero.accent} stopOpacity=".95" />
-          <stop offset=".5" stopColor={hero.suit} stopOpacity=".85" />
-          <stop offset="1" stopColor={hero.shade} stopOpacity=".95" />
-        </linearGradient>
         <radialGradient id={`iris-${uid}`} cx=".5" cy=".25" r=".9">
           <stop stopColor="#fff" stopOpacity=".6" />
           <stop offset=".35" stopColor={hero.accent} />
@@ -394,210 +414,174 @@ export function PowerHero({ ritu, pose = "idle" }: { ritu: Ritu; pose?: Pose }) 
       <ellipse className="a-shadow" cx="120" cy="340" rx="64" ry="9" fill={g("floor")} />
       <g className="hero-circle-magic" fill="none" stroke={hero.accent} strokeWidth="2.4">
         <ellipse cx="120" cy="338" rx="78" ry="13" opacity=".9" />
-        <ellipse cx="120" cy="338" rx="58" ry="9" opacity=".6" strokeDasharray="6 8" />
+        <ellipse
+          className="hero-dash"
+          cx="120"
+          cy="338"
+          rx="58"
+          ry="9"
+          opacity=".6"
+          strokeDasharray="6 8"
+        />
       </g>
       <PowerFX hero={hero} active={active} />
 
-      <g className="a-body">
-        {!seated && legs}
-        <g className="a-upper">
-          <path d="M111 160h18v26h-18z" fill={g("skin")} stroke={EDGE} strokeWidth="1.2" />
-          <path
-            d="M82 190q-2-24 20-28h36q22 4 20 28l-8 38q-30 14-60 0z"
-            fill={g("suit")}
-            stroke={EDGE}
-            strokeWidth="1.4"
-          />
-          <path d="M98 166q22 14 44 0l6 14q-28 20-56 0z" fill={hero.shade} opacity=".75" />
-          <path d="M120 188l-14 18 14 16 14-16z" fill={g("pad")} stroke={EDGE} strokeWidth="1.2" />
-          <path
-            d="M92 226q28 10 56 0v10q-28 10-56 0z"
-            fill={hero.shade}
-            stroke={hero.accent}
-            strokeWidth="2"
-          />
-          <circle cx="120" cy="231" r="4.5" fill={hero.accent} />
-          <path
-            d="M91 196q-4 14 0 28"
-            stroke="#fff"
-            strokeOpacity=".22"
-            strokeWidth="4"
-            strokeLinecap="round"
-          />
-          <path
-            d="M149 196q4 14 0 28"
-            stroke={hero.accent}
-            strokeOpacity=".5"
-            strokeWidth="3"
-            strokeLinecap="round"
-          />
+      <g transform="translate(0 36)">
+        <g className="a-body">
+          {!seated && legs}
+          <g className="a-upper">
+            <path d="M111 160h18v26h-18z" fill={g("skin")} stroke={EDGE} strokeWidth="1.2" />
+            <path
+              d="M82 190q-2-24 20-28h36q22 4 20 28l-8 38q-30 14-60 0z"
+              fill={g("suit")}
+              stroke={EDGE}
+              strokeWidth="1.4"
+            />
+            <path d="M98 166q22 14 44 0l6 14q-28 20-56 0z" fill={hero.shade} opacity=".75" />
+            <path
+              d="M120 188l-14 18 14 16 14-16z"
+              fill={g("pad")}
+              stroke={EDGE}
+              strokeWidth="1.2"
+            />
+            <path
+              d="M92 226q28 10 56 0v10q-28 10-56 0z"
+              fill={hero.shade}
+              stroke={hero.accent}
+              strokeWidth="2"
+            />
+            <circle cx="120" cy="231" r="4.5" fill={hero.accent} />
+            <path
+              d="M91 196q-4 14 0 28"
+              stroke="#fff"
+              strokeOpacity=".22"
+              strokeWidth="4"
+              strokeLinecap="round"
+            />
+            <path
+              d="M149 196q4 14 0 28"
+              stroke={hero.accent}
+              strokeOpacity=".5"
+              strokeWidth="3"
+              strokeLinecap="round"
+            />
 
-          <g transform={HEAD_SCALE}>
-            <g className="a-head">
-              <g className="hero-hair">
-                <path
-                  d="M50 120C20 150 34 214 62 236c-6-34 2-52 12-62zM190 120c30 30 16 94-12 116 6-34-2-52-12-62z"
-                  fill={hero.hair}
-                  stroke={EDGE}
-                  strokeWidth="2.2"
-                />
-                <path
-                  d="M46 140c-10 26-4 52 10 70M194 140c10 26 4 52-10 70"
-                  stroke="#fff"
-                  strokeOpacity=".25"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                />
-              </g>
-              <path
-                d="M52 130C34 98 66 28 120 28s86 70 68 102c-4-30-14-44-68-44s-64 14-68 44z"
-                fill={hero.hair}
-                stroke={EDGE}
-                strokeWidth="2.4"
-              />
-              <ellipse
-                cx="60"
-                cy="124"
-                rx="9"
-                ry="14"
-                fill={g("skin")}
-                stroke={EDGE}
-                strokeWidth="2.4"
-              />
-              <ellipse
-                cx="180"
-                cy="124"
-                rx="9"
-                ry="14"
-                fill={g("skin")}
-                stroke={EDGE}
-                strokeWidth="2.4"
-              />
-              <path
-                d="M60 100c0-38 25-56 60-56s60 18 60 56c0 28-8 47-27 59q-19 15-33 17-14-2-33-17c-19-12-27-31-27-59z"
-                fill={g("skin")}
-                stroke={EDGE}
-                strokeWidth="2.4"
-              />
-              <path
-                d="M70 78q50-24 100 0l4 14q-54-22-108 0z"
-                fill={hero.hair}
-                stroke={EDGE}
-                strokeWidth="2"
-              />
-              <g className="a-features">
-                {eye(97)}
-                {eye(143)}
-                <path
-                  d="M120 126v14q-5 4-9 2"
-                  stroke="#b97654"
-                  strokeWidth="2.4"
-                  strokeLinecap="round"
-                />
-                <path
-                  d={
-                    mood === "happy" || mood === "wink"
-                      ? "M104 152q16 16 32 0"
-                      : mood === "surprised"
-                        ? "M114 154q6 10 12 0"
-                        : "M106 154q14 8 28 0"
-                  }
-                  stroke="#8c3b4a"
-                  strokeWidth="3.4"
-                  strokeLinecap="round"
-                />
-                <ellipse cx="82" cy="140" rx="9" ry="5" fill="#ff8a8a" opacity=".28" />
-                <ellipse cx="158" cy="140" rx="9" ry="5" fill="#ff8a8a" opacity=".28" />
-              </g>
-              {hero.head === "visor" && (
-                <g>
+            <g transform={HEAD_SCALE}>
+              <g className="a-head">
+                <g className="hero-hair">
                   <path
-                    d="M66 100q54-20 108 0l-4 34q-50 14-100 0z"
-                    fill={g("glass")}
-                    stroke={EDGE}
-                    strokeWidth="2.4"
-                    opacity=".92"
-                  />
-                  <path
-                    d="M76 106q40-12 80-2"
-                    stroke="#fff"
-                    strokeOpacity=".65"
-                    strokeWidth="4"
-                    strokeLinecap="round"
-                  />
-                </g>
-              )}
-              {hero.head === "helmet" && (
-                <g>
-                  <path
-                    d="M56 112C46 20 194 20 184 112l-18-10q-46-30-92 0z"
-                    fill={g("suit")}
-                    stroke={EDGE}
-                    strokeWidth="2.6"
-                  />
-                  <path d="M120 30v52" stroke={hero.accent} strokeWidth="6" strokeLinecap="round" />
-                  <path
-                    d="M66 70q30-26 60-30"
-                    stroke="#fff"
-                    strokeOpacity=".5"
-                    strokeWidth="4"
-                    strokeLinecap="round"
-                  />
-                  <path
-                    d="M56 112l-6 36 20 4zM184 112l6 36-20 4z"
-                    fill={g("suit")}
+                    d="M50 120C20 150 34 214 62 236c-6-34 2-52 12-62zM190 120c30 30 16 94-12 116 6-34-2-52-12-62z"
+                    fill={hero.hair}
                     stroke={EDGE}
                     strokeWidth="2.2"
                   />
-                </g>
-              )}
-              {hero.head === "hood" && (
-                <g>
                   <path
-                    d="M50 150C28 60 64 22 120 22s92 38 70 128l-22-30q-8-30-48-30t-48 30z"
-                    fill={g("suit")}
-                    stroke={EDGE}
-                    strokeWidth="2.6"
-                  />
-                  <path
-                    d="M66 62q54-34 108 0"
+                    d="M46 140c-10 26-4 52 10 70M194 140c10 26 4 52-10 70"
                     stroke="#fff"
-                    strokeOpacity=".4"
-                    strokeWidth="4"
-                    strokeLinecap="round"
-                  />
-                  <path
-                    d="M72 104q48-18 96 0"
-                    stroke={hero.accent}
-                    strokeWidth="3.5"
+                    strokeOpacity=".25"
+                    strokeWidth="3"
                     strokeLinecap="round"
                   />
                 </g>
-              )}
-              {hero.head === "goggles" && (
+                <path
+                  d="M52 130C34 98 66 28 120 28s86 70 68 102c-4-30-14-44-68-44s-64 14-68 44z"
+                  fill={hero.hair}
+                  stroke={EDGE}
+                  strokeWidth="2.4"
+                />
+                <ellipse
+                  cx="60"
+                  cy="124"
+                  rx="9"
+                  ry="14"
+                  fill={g("skin")}
+                  stroke={EDGE}
+                  strokeWidth="2.4"
+                />
+                <ellipse
+                  cx="180"
+                  cy="124"
+                  rx="9"
+                  ry="14"
+                  fill={g("skin")}
+                  stroke={EDGE}
+                  strokeWidth="2.4"
+                />
+                <path
+                  d="M60 100c0-38 25-56 60-56s60 18 60 56c0 28-8 47-27 59q-19 15-33 17-14-2-33-17c-19-12-27-31-27-59z"
+                  fill={g("skin")}
+                  stroke={EDGE}
+                  strokeWidth="2.4"
+                />
+                <path
+                  d="M70 78q50-24 100 0l4 14q-54-22-108 0z"
+                  fill={hero.hair}
+                  stroke={EDGE}
+                  strokeWidth="2"
+                />
+                <g className="a-features">
+                  {eye(97)}
+                  {eye(143)}
+                  <path
+                    d="M120 126v14q-5 4-9 2"
+                    stroke="#b97654"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d={
+                      mood === "happy" || mood === "wink"
+                        ? "M104 152q16 16 32 0"
+                        : mood === "surprised"
+                          ? "M114 154q6 10 12 0"
+                          : "M106 154q14 8 28 0"
+                    }
+                    stroke="#8c3b4a"
+                    strokeWidth="3.4"
+                    strokeLinecap="round"
+                  />
+                  <ellipse cx="82" cy="140" rx="9" ry="5" fill="#ff8a8a" opacity=".28" />
+                  <ellipse cx="158" cy="140" rx="9" ry="5" fill="#ff8a8a" opacity=".28" />
+                </g>
                 <g>
+                  {[-1, 1].map((side) => (
+                    <g
+                      key={side}
+                      transform={`translate(${120 + side * 62} 50) rotate(${side * 22})`}
+                    >
+                      <path
+                        d="M-26 22L-4-34q4-8 8 0L26 22z"
+                        fill={hero.hair}
+                        stroke={EDGE}
+                        strokeWidth="2.4"
+                        strokeLinejoin="round"
+                      />
+                      <path d="M-13 18L0-18 13 18z" fill={hero.accent} opacity=".85" />
+                    </g>
+                  ))}
                   <path
-                    d="M56 98q64-14 128 0"
+                    d="M62 70q58-34 116 0q-10-22-58-26t-58 26z"
+                    fill={hero.hair}
                     stroke={EDGE}
-                    strokeWidth="8"
-                    strokeLinecap="round"
+                    strokeWidth="2"
                   />
-                  <circle cx="92" cy="86" r="19" fill={g("glass")} stroke={EDGE} strokeWidth="3" />
-                  <circle cx="148" cy="86" r="19" fill={g("glass")} stroke={EDGE} strokeWidth="3" />
-                  <path
-                    d="M82 80q8-8 18-4M138 80q8-8 18-4"
-                    stroke="#fff"
-                    strokeOpacity=".7"
-                    strokeWidth="3.5"
-                    strokeLinecap="round"
-                  />
+                  <g transform="translate(172 66) rotate(18)">
+                    <path
+                      d="M0 0L-24-14v28zM0 0L24-14v28z"
+                      fill={hero.accent}
+                      stroke={EDGE}
+                      strokeWidth="2.2"
+                      strokeLinejoin="round"
+                    />
+                    <circle r="6" fill={hero.suit} stroke={EDGE} strokeWidth="2" />
+                  </g>
                 </g>
-              )}
+              </g>
             </g>
           </g>
+          {seated && legs}
+          <g className="a-arms">{arms}</g>
         </g>
-        {seated && legs}
-        <g className="a-arms">{arms}</g>
       </g>
     </svg>
   );
