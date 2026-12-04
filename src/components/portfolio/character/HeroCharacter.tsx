@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Ritu } from "@/lib/season";
 import { AnimeCharacter } from "./AnimeCharacter";
-import { useMarvelHero } from "./MarvelCharacter";
+import { usePowerHero } from "./PowerHero";
 import type { Pose } from "./poses";
 import { useLook } from "./useLook";
 
@@ -43,7 +43,7 @@ export function HeroCharacter({
   const timer = useRef<number>(undefined);
   const [waving, setWaving] = useState(false);
   const [act, setAct] = useState(0);
-  const selectedHero = useMarvelHero();
+  const selectedHero = usePowerHero();
   useLook(stage, !reduced);
 
   // Idle animation pauses while the hero is off screen.
@@ -96,7 +96,10 @@ export function HeroCharacter({
   return (
     <figure className="mx-auto flex flex-col items-center">
       <div className="bubble hero-bubble mb-3 max-w-[17rem] text-center">
-        <p className="text-sm">{hello ? `${hello}! ` : ""}I’m {selectedHero.name}. {selectedHero.action}! Want to see around?</p>
+        <p className="text-sm">
+          {hello ? `${hello}! ` : ""}I’m {selectedHero.name}. {selectedHero.action}! Want to see
+          around?
+        </p>
         {festival && <p className="mt-1 text-xs font-bold text-primary">Today: {festival}</p>}
         <button
           type="button"
