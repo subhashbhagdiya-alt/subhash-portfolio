@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { FourSeason, Ritu } from "@/lib/season";
 import { rituInfo } from "@/lib/season";
 import { AnimeCharacter } from "./character/AnimeCharacter";
+import { usePowerHero } from "./character/PowerHero";
 
 const SEEN = "welcome-seen";
 
@@ -12,10 +13,13 @@ type Props = {
   /** "Good evening", "Hello"... Empty until the date is known. */
   hello: string;
   festival?: string;
+  /** Short facts from the profile, such as the course and the role. */
+  highlights?: string[];
 };
 
 /** A welcome screen for every new visit. It opens once per browser session. */
-export function Welcome({ ritu, season, name, hello, festival }: Props) {
+export function Welcome({ ritu, season, name, hello, festival, highlights = [] }: Props) {
+  const hero = usePowerHero();
   const [open, setOpen] = useState(false);
   const [leaving, setLeaving] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
@@ -41,7 +45,7 @@ export function Welcome({ ritu, season, name, hello, festival }: Props) {
 
   useEffect(() => {
     if (!open) return;
-    button.current?.focus();
+    button.current?.focus({ preventScroll: true });
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKey = (event: KeyboardEvent) => event.key === "Escape" && close();
@@ -70,12 +74,19 @@ export function Welcome({ ritu, season, name, hello, festival }: Props) {
         </div>
         <p className="welcome-hello">{hello || "Hello"} 👋</p>
         <h2 id="welcome-h" className="welcome-title">
-          Welcome to {name}’s portfolio
+          Welcome to {name}’s Profile
         </h2>
         <p className="welcome-line">
-          Thank you for stopping by. Look around at my work, qualifications and projects, and say hi
-          from the contact section.
+          I’m {hero.name}, your guide today. {hero.line}! Thank you for stopping by: look around at
+          the work, qualifications and projects, and say hi from the contact section.
         </p>
+        {highlights.length > 0 && (
+          <ul className="welcome-facts">
+            {highlights.map((fact) => (
+              <li key={fact}>{fact}</li>
+            ))}
+          </ul>
+        )}
         <p className="welcome-chip">
           {season} + {rituInfo(ritu).name}
           {festival ? ` · ${festival}` : ""}
