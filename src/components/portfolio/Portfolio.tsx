@@ -28,6 +28,7 @@ import { Person, Skills } from "./sections/Personal";
 import { Projects } from "./sections/Projects";
 import { Resume } from "./sections/Resume";
 import { useActiveSection } from "./useActiveSection";
+import { Welcome } from "./Welcome";
 
 /** Shortcuts under the hero. Every figure is counted from data.ts. */
 const glance: { href: string; icon: IconName; label: string; value: string }[] = [
@@ -151,6 +152,14 @@ export function Portfolio() {
       </a>
       <SeasonBackground ritu={ritu} season={season} reduced={reduced} mood={mood} />
       <CardEffects ritu={ritu} reduced={reduced} />
+      <Welcome
+        ritu={ritu}
+        season={season}
+        name={profile.name}
+        hello={today ? greeting(today.hour) : ""}
+        festival={festivals[0]?.name}
+        highlights={glance.map((item) => `${item.label}: ${item.value}`)}
+      />
       <Header choice={choice} autoRitu={autoRitu} season={season} onRitu={pick} active={section} />
 
       <main id="main">

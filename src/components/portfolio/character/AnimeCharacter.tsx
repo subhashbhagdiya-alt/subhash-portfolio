@@ -1,8 +1,8 @@
 import type { Ritu } from "@/lib/season";
-import { MarvelCharacter } from "./MarvelCharacter";
+import { PowerHero } from "./PowerHero";
 import type { Pose } from "./poses";
 
-/** Shared page-random Marvel hero for the hero stage and roaming guide. */
+/** The page's hero for the hero stage, the roaming guide and the welcome screen. */
 export function AnimeCharacter({ ritu, pose = "idle" }: { ritu: Ritu; pose?: Pose }) {
-  return <MarvelCharacter ritu={ritu} pose={pose} />;
+  return <PowerHero ritu={ritu} pose={pose} />;
 }
