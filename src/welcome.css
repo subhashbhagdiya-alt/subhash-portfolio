@@ -226,7 +226,7 @@
   }
 }
 
-/* Depth for the 3D look: a soft rim light and a floating idle. */
+/* Depth: a soft rim light and a floating shadow. */
 .power-hero-character {
   filter: drop-shadow(0 14px 14px rgb(0 0 0 / 0.35))
     drop-shadow(-3px -2px 0 rgb(255 255 255 / 0.12));
@@ -238,22 +238,9 @@
   }
 }
 
-/* Flowing hair and a moving dashed magic ring. */
-.power-hero-character .hero-hair {
-  transform-box: fill-box;
-  transform-origin: 50% 10%;
-  animation: hero-hair 3.2s ease-in-out infinite alternate;
-}
+/* Moving dashed magic ring. */
 .power-hero-character .hero-dash {
   animation: hero-dash 3s linear infinite;
-}
-@keyframes hero-hair {
-  from {
-    rotate: -2.5deg;
-  }
-  to {
-    rotate: 3deg;
-  }
 }
 @keyframes hero-dash {
   to {
@@ -261,8 +248,103 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .power-hero-character .hero-hair,
   .power-hero-character .hero-dash {
+    animation: none;
+  }
+}
+
+/* Chibi hero: gentle idle motion. */
+.chibi .chibi-body {
+  animation: chibi-bob 2.6s ease-in-out infinite;
+}
+.chibi .chibi-hop {
+  animation: chibi-hop 0.9s ease-in-out infinite;
+}
+.chibi .chibi-sway {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: chibi-sway 0.9s ease-in-out infinite alternate;
+}
+.chibi .chibi-head {
+  transform-box: fill-box;
+  transform-origin: 50% 90%;
+  animation: chibi-head 3.4s ease-in-out infinite alternate;
+}
+.chibi .chibi-cape {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: chibi-cape 2.2s ease-in-out infinite alternate;
+}
+.chibi .chibi-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: chibi-blink 4.2s infinite;
+}
+.chibi .chibi-wave {
+  transform-origin: 0 0;
+  animation: chibi-wave 0.5s ease-in-out infinite alternate;
+}
+@keyframes chibi-bob {
+  50% {
+    translate: 0 -4px;
+  }
+}
+@keyframes chibi-hop {
+  50% {
+    translate: 0 -16px;
+  }
+}
+@keyframes chibi-sway {
+  from {
+    rotate: -4deg;
+  }
+  to {
+    rotate: 4deg;
+  }
+}
+@keyframes chibi-head {
+  from {
+    rotate: -2.5deg;
+  }
+  to {
+    rotate: 2.5deg;
+  }
+}
+@keyframes chibi-cape {
+  from {
+    rotate: -3deg;
+  }
+  to {
+    rotate: 3deg;
+    scale: 1.03 0.98;
+  }
+}
+@keyframes chibi-blink {
+  0%,
+  94%,
+  100% {
+    scale: 1;
+  }
+  97% {
+    scale: 1 0.1;
+  }
+}
+@keyframes chibi-wave {
+  from {
+    rotate: -14deg;
+  }
+  to {
+    rotate: 14deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chibi .chibi-body,
+  .chibi .chibi-hop,
+  .chibi .chibi-sway,
+  .chibi .chibi-head,
+  .chibi .chibi-cape,
+  .chibi .chibi-eye,
+  .chibi .chibi-wave {
     animation: none;
   }
 }

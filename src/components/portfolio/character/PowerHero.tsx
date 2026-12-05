@@ -1,6 +1,6 @@
 import { useEffect, useId, useState } from "react";
 import type { Ritu } from "@/lib/season";
-import { HIPS, POSES, SHOULDERS, taper, type Limb, type Pose } from "./poses";
+import { POSES, type Pose } from "./poses";
 
 /** Original heroes. Each has its own suit colours, hair and one signature power. */
 export type PowerHeroInfo = {
@@ -58,22 +58,6 @@ export function usePowerHero() {
   useEffect(() => setHero(getPageHero()), []);
   return hero;
 }
-
-/** Power poses: what each hero does when it casts, cheers or "fixes" a card. */
-const SIGNATURE_POSES: Record<string, Partial<Record<Pose, Pose>>> = {
-  volt: { cast: "run", cheer: "jump", fix: "cast" },
-  frost: { cast: "cast", cheer: "wink", fix: "point" },
-  blaze: { cast: "cast", cheer: "cheer", fix: "cast" },
-  gale: { cast: "fly", cheer: "dance", fix: "fly" },
-  terra: { cast: "cheer", cheer: "cast", fix: "jump" },
-  tide: { cast: "cast", cheer: "dance", fix: "wink" },
-  lumen: { cast: "point", cheer: "cheer", fix: "cast" },
-  umbra: { cast: "cast", cheer: "wink", fix: "run" },
-  chrono: { cast: "cast", cheer: "point", fix: "wink" },
-  ferro: { cast: "cheer", cheer: "cast", fix: "point" },
-  verdant: { cast: "cast", cheer: "dance", fix: "wink" },
-  kelvin: { cast: "fly", cheer: "wink", fix: "point" },
-};
 
 function PowerFX({ hero, active }: { hero: PowerHeroInfo; active: boolean }) {
   const a = hero.accent;
@@ -181,46 +165,65 @@ function PowerFX({ hero, active }: { hero: PowerHeroInfo; active: boolean }) {
   );
 }
 
-/** Chibi proportions: a big head on a small body, scaled about the chin. */
-const HEAD_SCALE = "translate(120 176) scale(1) translate(-120 -176)";
-const LEG_STRETCH = 0.95;
-const ARM_STRETCH = 0.92;
-const stretch = (limb: Limb, from: [number, number], kx: number, ky: number): Limb => ({
-  ...limb,
-  bend: [from[0] + (limb.bend[0] - from[0]) * kx, from[1] + (limb.bend[1] - from[1]) * ky],
-  end: [from[0] + (limb.end[0] - from[0]) * kx, from[1] + (limb.end[1] - from[1]) * ky],
-});
+const EDGE = "#241236";
 
-const EDGE = "#0c0f1f";
+type Move = {
+  /** How far each arm is raised outward, in degrees (0 hangs down, 180 is straight up). */
+  r: number;
+  l: number;
+  hop?: boolean;
+  wave?: boolean;
+  sway?: boolean;
+  /** Leg swing in degrees: positive spreads them, a stride puts one forward. */
+  spread?: number;
+  stride?: boolean;
+  fly?: boolean;
+  seated?: boolean;
+};
 
-/** A little mitten hand with four fingers and a thumb, pointing along the forearm. */
-function Hand({ x, y, angle, id }: { x: number; y: number; angle: number; id: string }) {
-  const finger = (spread: number, length: number, width: number) => {
-    const a = angle + spread;
-    const cx = x + Math.cos(a) * (9 + length / 2);
-    const cy = y + Math.sin(a) * (9 + length / 2);
-    return (
-      <ellipse
-        key={spread}
-        cx={cx}
-        cy={cy}
-        rx={length / 2}
-        ry={width}
-        transform={`rotate(${(a * 180) / Math.PI} ${cx} ${cy})`}
-        fill={id}
-        stroke={EDGE}
-        strokeWidth="1.2"
-      />
-    );
-  };
+const MOVES: Partial<Record<Pose, Move>> = {
+  idle: { r: 14, l: 14 },
+  wave: { r: 152, l: 14, wave: true },
+  wink: { r: 140, l: 14 },
+  cheer: { r: 165, l: 165, hop: true },
+  jump: { r: 165, l: 165, hop: true, spread: 14 },
+  dance: { r: 120, l: 40, sway: true },
+  cast: { r: 100, l: 100 },
+  fix: { r: 100, l: 100 },
+  point: { r: 95, l: 14 },
+  run: { r: 45, l: 130, stride: true },
+  fly: { r: 140, l: 30, fly: true },
+  sit: { r: 24, l: 24, seated: true },
+  sleep: { r: 10, l: 10, seated: true },
+};
+
+/** A glove with a thumb and little fingers, hanging down from the end of an arm. */
+function Glove({ fill, accent }: { fill: string; accent: string }) {
   return (
     <g>
-      {[-0.5, -0.17, 0.17, 0.5].map((spread, i) =>
-        finger(spread, i === 1 || i === 2 ? 11 : 9, 3.4),
-      )}
-      {finger(1.35, 8, 3.6)}
-      <circle cx={x} cy={y} r="9.5" fill={id} stroke={EDGE} strokeWidth="1.2" />
-      <circle cx={x - 2} cy={y - 2} r="3" fill="#fff" opacity=".35" />
+      {[-6, 0, 6].map((x) => (
+        <circle
+          key={x}
+          cx={x}
+          cy={x === 0 ? 46 : 44}
+          r="4.2"
+          fill={fill}
+          stroke={EDGE}
+          strokeWidth="1.6"
+        />
+      ))}
+      <ellipse
+        cx="-10"
+        cy="33"
+        rx="4.4"
+        ry="6.4"
+        transform="rotate(24 -10 33)"
+        fill={fill}
+        stroke={EDGE}
+        strokeWidth="1.6"
+      />
+      <circle cx="0" cy="35" r="10.5" fill={fill} stroke={EDGE} strokeWidth="1.8" />
+      <path d="M-7 29h14" stroke={accent} strokeWidth="3" strokeLinecap="round" />
     </g>
   );
 }
@@ -228,141 +231,66 @@ function Hand({ x, y, angle, id }: { x: number; y: number; angle: number; id: st
 export function PowerHero({ ritu, pose = "idle" }: { ritu: Ritu; pose?: Pose }) {
   const hero = usePowerHero();
   const uid = useId().replace(/[^a-zA-Z0-9-]/g, "");
-  const signature = SIGNATURE_POSES[hero.id]?.[pose] ?? pose;
-  const body = POSES[signature];
-  const active = ["cast", "cheer", "jump", "fly", "run"].includes(pose);
-  const seated = pose === "sit" || pose === "sleep";
   const g = (name: string) => `url(#${name}-${uid})`;
-  const mood = body.face;
+  const move = MOVES[pose] ?? MOVES.idle!;
+  const active = ["cast", "cheer", "jump", "fly", "run", "fix"].includes(pose);
+  const mood = POSES[pose]?.face ?? "happy";
+  const asleep = mood === "asleep" || pose === "sleep";
+  const winking = mood === "wink" || pose === "wink";
+  const surprised = mood === "surprised";
 
-  const legs = body.legs.map((raw, index) => {
-    const side = index === 0 ? "left" : "right";
-    const hip = HIPS[side];
-    const limb = stretch(raw, hip, 1, LEG_STRETCH);
-    const [x, y] = limb.end;
-    return (
-      <g
-        key={side}
-        className={`a-leg a-leg-${side}`}
-        style={{ transformOrigin: `${hip[0]}px ${hip[1]}px` }}
-      >
-        <path
-          d={taper(hip, limb.bend, limb.end, 27, 17)}
-          fill={g("limb")}
-          stroke={EDGE}
-          strokeWidth="1.2"
-        />
-        <path
-          d={taper(hip, limb.bend, limb.end, 7, 4)}
-          fill="#fff"
-          opacity=".16"
-          transform="translate(-6 0)"
-        />
-        <g transform={`translate(${x} ${y})`}>
-          <path
-            d="M-15 0q2-14 15-13t15 12q3 14-8 15H-9q-10-1-6-14z"
-            fill={g("boot")}
-            stroke={EDGE}
-            strokeWidth="1.2"
-          />
-          <path
-            d="M-12 12h24"
-            stroke={hero.accent}
-            strokeWidth="3"
-            strokeLinecap="round"
-            opacity=".9"
-          />
-        </g>
-      </g>
-    );
-  });
+  // Outward arm angles: the right-hand arm turns anticlockwise, the left-hand arm clockwise.
+  const armR = `translate(148 160) rotate(${-move.r})`;
+  const armL = `translate(92 160) rotate(${move.l})`;
+  const legL = move.stride ? 22 : (move.spread ?? 0);
+  const legR = move.stride ? -22 : -(move.spread ?? 0);
+  const lift = move.fly ? -26 : move.seated ? 16 : 0;
+  const lean = move.fly ? -10 : move.stride ? 6 : 0;
 
-  const arms = (
-    [
-      ["left", body.arms[0]],
-      ["right", body.arms[1]],
-    ] as const
-  ).map(([side, raw]) => {
-    const from = SHOULDERS[side];
-    const limb = stretch(raw, from, ARM_STRETCH, ARM_STRETCH);
-    return (
-      <g
-        key={side}
-        className={`a-arm a-arm-${side}`}
-        style={{ transformOrigin: `${from[0]}px ${from[1]}px` }}
-      >
-        <path
-          d={taper(from, limb.bend, limb.end, 25, 15)}
-          fill={g("limb")}
-          stroke={EDGE}
-          strokeWidth="1.2"
-        />
-        <path
-          d={taper(from, limb.bend, limb.end, 6, 3)}
-          fill="#fff"
-          opacity=".18"
-          transform="translate(-5 -1)"
-        />
-        <circle
-          cx={from[0] + (side === "left" ? -7 : 7)}
-          cy={from[1] - 2}
-          r="7"
-          fill={g("pad")}
-          stroke={EDGE}
-          strokeWidth="1.2"
-        />
-        <Hand
-          x={limb.end[0]}
-          y={limb.end[1]}
-          angle={Math.atan2(limb.end[1] - limb.bend[1], limb.end[0] - limb.bend[0])}
-          id={g("skin")}
-        />
-      </g>
-    );
-  });
-
-  const eye = (x: number) => (
-    <g key={x}>
-      {mood === "asleep" ? (
-        <path
-          d={`M${x - 11} 120q11 8 22 0`}
-          stroke={EDGE}
-          strokeWidth="3.4"
-          strokeLinecap="round"
-        />
-      ) : (
-        <>
-          <path
-            d={`M${x - 14} 112q14-12 28 0v${mood === "surprised" ? 20 : 14}q-14 8-28 0z`}
-            fill="#fff"
-            stroke={EDGE}
-            strokeWidth="2"
-          />
-          <ellipse cx={x} cy="120" rx="9" ry={mood === "surprised" ? 12 : 10} fill={g("iris")} />
-          <ellipse cx={x} cy="121" rx="4.2" ry="5.2" fill={EDGE} />
-          <circle cx={x - 3} cy="115.5" r="3.2" fill="#fff" />
-          <circle cx={x + 4} cy="124" r="1.6" fill="#fff" opacity=".9" />
-          <path
-            d={`M${x - 15} 111q15-13 30 0`}
-            stroke={EDGE}
-            strokeWidth="4.2"
-            strokeLinecap="round"
-          />
-        </>
-      )}
+  const eye = (x: number, closed: boolean) =>
+    closed ? (
       <path
-        d={`M${x - 14} 98q14-9 28-1`}
-        stroke={hero.hair}
-        strokeWidth="3.4"
+        d={`M${x - 13} 94q13 10 26 0`}
+        stroke={EDGE}
+        strokeWidth="4"
         strokeLinecap="round"
+        fill="none"
       />
+    ) : (
+      <g className="chibi-eye">
+        <ellipse cx={x} cy="92" rx="14.5" ry={surprised ? 21 : 18.5} fill={g("eye")} stroke={EDGE} />
+        <ellipse cx={x} cy="99" rx="9" ry="7" fill={hero.accent} opacity=".35" />
+        <circle cx={x - 5} cy="84" r="6" fill="#fff" />
+        <circle cx={x + 5} cy="100" r="3" fill="#fff" opacity=".95" />
+      </g>
+    );
+
+  const leg = (x: number, turn: number) => (
+    <g transform={`rotate(${turn} ${x + 11} 222)`}>
+      <rect x={x} y="220" width="22" height="40" rx="10" fill={g("suit")} stroke={EDGE} strokeWidth="2" />
+      <path
+        d={`M${x - 3} 258q14-14 28 0v6q-14 10-28 0z`}
+        fill={hero.accent}
+        stroke={EDGE}
+        strokeWidth="2"
+      />
+      <ellipse cx={x + 11} cy="266" rx="16" ry="9" fill={hero.shade} stroke={EDGE} strokeWidth="2" />
+    </g>
+  );
+
+  const arm = (transform: string, wave?: string) => (
+    <g transform={transform}>
+      <g className={wave}>
+        <rect x="-9" y="-6" width="18" height="40" rx="9" fill={g("suit")} stroke={EDGE} strokeWidth="2" />
+        <Glove fill={hero.accent} accent={hero.shade} />
+      </g>
     </g>
   );
 
   return (
     <svg
       viewBox="0 52 240 304"
-      className="anime power-hero-character size-full overflow-visible"
+      className="anime power-hero-character chibi size-full overflow-visible"
       data-character={hero.id}
       data-hero={hero.name}
       data-power={hero.power}
@@ -370,40 +298,28 @@ export function PowerHero({ ritu, pose = "idle" }: { ritu: Ritu; pose?: Pose }) 
       data-line={hero.line}
       data-ritu={ritu}
       data-pose={pose}
-      data-action-pose={signature}
       fill="none"
       aria-hidden="true"
       focusable="false"
     >
       <defs>
-        <radialGradient id={`suit-${uid}`} cx=".3" cy=".22" r=".95">
-          <stop stopColor="#fff" stopOpacity=".55" />
-          <stop offset=".25" stopColor={hero.suit} />
-          <stop offset="1" stopColor={hero.shade} />
-        </radialGradient>
-        <linearGradient id={`limb-${uid}`} x1="0" y1="0" x2="1" y2="0">
-          <stop stopColor={hero.shade} />
+        <radialGradient id={`suit-${uid}`} cx=".35" cy=".25" r=".9">
+          <stop stopColor="#fff" stopOpacity=".5" />
           <stop offset=".3" stopColor={hero.suit} />
-          <stop offset=".62" stopColor={hero.suit} />
           <stop offset="1" stopColor={hero.shade} />
-        </linearGradient>
-        <radialGradient id={`pad-${uid}`} cx=".35" cy=".3" r=".8">
+        </radialGradient>
+        <linearGradient id={`cape-${uid}`} x1="0" y1="0" x2="0" y2="1">
           <stop stopColor={hero.accent} />
-          <stop offset="1" stopColor={hero.shade} />
-        </radialGradient>
-        <linearGradient id={`boot-${uid}`} x1="0" y1="0" x2="0" y2="1">
-          <stop stopColor={hero.suit} />
-          <stop offset="1" stopColor={hero.shade} />
-        </linearGradient>
-        <radialGradient id={`skin-${uid}`} cx=".38" cy=".3" r=".85">
-          <stop stopColor="#ffe3cf" />
-          <stop offset=".55" stopColor="#f0b995" />
-          <stop offset="1" stopColor="#c98a68" />
-        </radialGradient>
-        <radialGradient id={`iris-${uid}`} cx=".5" cy=".25" r=".9">
-          <stop stopColor="#fff" stopOpacity=".6" />
-          <stop offset=".35" stopColor={hero.accent} />
           <stop offset="1" stopColor={hero.suit} />
+        </linearGradient>
+        <radialGradient id={`skin-${uid}`} cx=".4" cy=".3" r=".85">
+          <stop stopColor="#fff1e6" />
+          <stop offset=".6" stopColor="#ffd9bd" />
+          <stop offset="1" stopColor="#f2b48f" />
+        </radialGradient>
+        <radialGradient id={`eye-${uid}`} cx=".5" cy=".3" r=".9">
+          <stop stopColor="#4a3366" />
+          <stop offset="1" stopColor="#140a24" />
         </radialGradient>
         <radialGradient id={`floor-${uid}`}>
           <stop stopColor="#000" stopOpacity=".5" />
@@ -426,161 +342,105 @@ export function PowerHero({ ritu, pose = "idle" }: { ritu: Ritu; pose?: Pose }) 
       </g>
       <PowerFX hero={hero} active={active} />
 
-      <g transform="translate(0 36)">
-        <g className="a-body">
-          {!seated && legs}
-          <g className="a-upper">
-            <path d="M111 160h18v26h-18z" fill={g("skin")} stroke={EDGE} strokeWidth="1.2" />
+      <g transform={`translate(0 ${70 + lift}) rotate(${lean} 120 200)`}>
+        <g className={`chibi-body${move.hop ? " chibi-hop" : ""}${move.sway ? " chibi-sway" : ""}`}>
+          <g className="chibi-cape">
             <path
-              d="M82 190q-2-24 20-28h36q22 4 20 28l-8 38q-30 14-60 0z"
-              fill={g("suit")}
+              d="M94 148Q58 190 46 250q18-12 30 2 14-14 30 0 14-12 28 0 16-14 30 0 14-14 30-2-12-60-48-102z"
+              fill={g("cape")}
               stroke={EDGE}
-              strokeWidth="1.4"
-            />
-            <path d="M98 166q22 14 44 0l6 14q-28 20-56 0z" fill={hero.shade} opacity=".75" />
-            <path
-              d="M120 188l-14 18 14 16 14-16z"
-              fill={g("pad")}
-              stroke={EDGE}
-              strokeWidth="1.2"
+              strokeWidth="2.4"
+              strokeLinejoin="round"
             />
             <path
-              d="M92 226q28 10 56 0v10q-28 10-56 0z"
-              fill={hero.shade}
-              stroke={hero.accent}
-              strokeWidth="2"
-            />
-            <circle cx="120" cy="231" r="4.5" fill={hero.accent} />
-            <path
-              d="M91 196q-4 14 0 28"
+              d="M100 160Q74 196 66 240"
               stroke="#fff"
-              strokeOpacity=".22"
+              strokeOpacity=".35"
               strokeWidth="4"
               strokeLinecap="round"
             />
+          </g>
+
+          {!move.seated && (
+            <>
+              {leg(95, legL)}
+              {leg(123, legR)}
+            </>
+          )}
+          {move.seated && (
+            <>
+              <ellipse cx="96" cy="248" rx="16" ry="20" transform="rotate(70 96 248)" fill={g("suit")} stroke={EDGE} strokeWidth="2" />
+              <ellipse cx="144" cy="248" rx="16" ry="20" transform="rotate(-70 144 248)" fill={g("suit")} stroke={EDGE} strokeWidth="2" />
+              <ellipse cx="72" cy="254" rx="12" ry="9" fill={hero.shade} stroke={EDGE} strokeWidth="2" />
+              <ellipse cx="168" cy="254" rx="12" ry="9" fill={hero.shade} stroke={EDGE} strokeWidth="2" />
+            </>
+          )}
+
+          <path
+            d="M92 146h56q12 0 12 14v46q0 16-14 16H94q-14 0-14-16v-46q0-14 12-14z"
+            fill={g("suit")}
+            stroke={EDGE}
+            strokeWidth="2.4"
+          />
+          <rect x="82" y="204" width="76" height="11" rx="5" fill={hero.accent} stroke={EDGE} strokeWidth="2" />
+          <circle cx="120" cy="209.5" r="6" fill={hero.shade} stroke={EDGE} strokeWidth="1.6" />
+          <circle cx="120" cy="178" r="15" fill={hero.accent} stroke={EDGE} strokeWidth="2" />
+          <path
+            d="M120 168l3.6 7.4 8.1 1.1-5.9 5.7 1.4 8-7.2-3.8-7.2 3.8 1.4-8-5.9-5.7 8.1-1.1z"
+            fill={hero.suit}
+            stroke={EDGE}
+            strokeWidth="1.2"
+            strokeLinejoin="round"
+          />
+
+          {arm(armL)}
+          {arm(armR, move.wave ? "chibi-wave" : undefined)}
+
+          <g className="chibi-head">
             <path
-              d="M149 196q4 14 0 28"
-              stroke={hero.accent}
-              strokeOpacity=".5"
-              strokeWidth="3"
+              d="M52 96Q44 54 72 40L64 10l26 22 12-30 20 28 16-26 8 28 28-18-4 30q34 14 32 50-14-26-50-30H102Q66 70 52 96z"
+              fill={hero.hair}
+              stroke={EDGE}
+              strokeWidth="2.6"
+              strokeLinejoin="round"
+            />
+            <ellipse cx="56" cy="96" rx="11" ry="13" fill={g("skin")} stroke={EDGE} strokeWidth="2.2" />
+            <ellipse cx="184" cy="96" rx="11" ry="13" fill={g("skin")} stroke={EDGE} strokeWidth="2.2" />
+            <ellipse cx="120" cy="92" rx="66" ry="56" fill={g("skin")} stroke={EDGE} strokeWidth="2.6" />
+            <path
+              d="M58 84Q70 40 120 40t62 44q-14-16-34-14l-14 20-18-20-20 18-14-18q-20-2-32 6z"
+              fill={hero.hair}
+              stroke={EDGE}
+              strokeWidth="2.4"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M84 52q22-12 44-6"
+              stroke="#fff"
+              strokeOpacity=".35"
+              strokeWidth="4"
               strokeLinecap="round"
             />
-
-            <g transform={HEAD_SCALE}>
-              <g className="a-head">
-                <g className="hero-hair">
-                  <path
-                    d="M50 120C20 150 34 214 62 236c-6-34 2-52 12-62zM190 120c30 30 16 94-12 116 6-34-2-52-12-62z"
-                    fill={hero.hair}
-                    stroke={EDGE}
-                    strokeWidth="2.2"
-                  />
-                  <path
-                    d="M46 140c-10 26-4 52 10 70M194 140c10 26 4 52-10 70"
-                    stroke="#fff"
-                    strokeOpacity=".25"
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                  />
-                </g>
+            <path d="M78 72l26 6M162 72l-26 6" stroke={EDGE} strokeWidth="4.4" strokeLinecap="round" />
+            {eye(94, asleep)}
+            {eye(146, asleep || winking)}
+            <ellipse cx="72" cy="114" rx="11" ry="7" fill="#ff7f9f" opacity=".5" />
+            <ellipse cx="168" cy="114" rx="11" ry="7" fill="#ff7f9f" opacity=".5" />
+            {surprised ? (
+              <ellipse cx="120" cy="122" rx="7" ry="9" fill="#7a2338" stroke={EDGE} strokeWidth="2" />
+            ) : (
+              <g>
                 <path
-                  d="M52 130C34 98 66 28 120 28s86 70 68 102c-4-30-14-44-68-44s-64 14-68 44z"
-                  fill={hero.hair}
+                  d="M104 114q16 22 32 0z"
+                  fill="#7a2338"
                   stroke={EDGE}
-                  strokeWidth="2.4"
+                  strokeWidth="2.2"
+                  strokeLinejoin="round"
                 />
-                <ellipse
-                  cx="60"
-                  cy="124"
-                  rx="9"
-                  ry="14"
-                  fill={g("skin")}
-                  stroke={EDGE}
-                  strokeWidth="2.4"
-                />
-                <ellipse
-                  cx="180"
-                  cy="124"
-                  rx="9"
-                  ry="14"
-                  fill={g("skin")}
-                  stroke={EDGE}
-                  strokeWidth="2.4"
-                />
-                <path
-                  d="M60 100c0-38 25-56 60-56s60 18 60 56c0 28-8 47-27 59q-19 15-33 17-14-2-33-17c-19-12-27-31-27-59z"
-                  fill={g("skin")}
-                  stroke={EDGE}
-                  strokeWidth="2.4"
-                />
-                <path
-                  d="M70 78q50-24 100 0l4 14q-54-22-108 0z"
-                  fill={hero.hair}
-                  stroke={EDGE}
-                  strokeWidth="2"
-                />
-                <g className="a-features">
-                  {eye(97)}
-                  {eye(143)}
-                  <path
-                    d="M120 126v14q-5 4-9 2"
-                    stroke="#b97654"
-                    strokeWidth="2.4"
-                    strokeLinecap="round"
-                  />
-                  <path
-                    d={
-                      mood === "happy" || mood === "wink"
-                        ? "M104 152q16 16 32 0"
-                        : mood === "surprised"
-                          ? "M114 154q6 10 12 0"
-                          : "M106 154q14 8 28 0"
-                    }
-                    stroke="#8c3b4a"
-                    strokeWidth="3.4"
-                    strokeLinecap="round"
-                  />
-                  <ellipse cx="82" cy="140" rx="9" ry="5" fill="#ff8a8a" opacity=".28" />
-                  <ellipse cx="158" cy="140" rx="9" ry="5" fill="#ff8a8a" opacity=".28" />
-                </g>
-                <g>
-                  {[-1, 1].map((side) => (
-                    <g
-                      key={side}
-                      transform={`translate(${120 + side * 62} 50) rotate(${side * 22})`}
-                    >
-                      <path
-                        d="M-26 22L-4-34q4-8 8 0L26 22z"
-                        fill={hero.hair}
-                        stroke={EDGE}
-                        strokeWidth="2.4"
-                        strokeLinejoin="round"
-                      />
-                      <path d="M-13 18L0-18 13 18z" fill={hero.accent} opacity=".85" />
-                    </g>
-                  ))}
-                  <path
-                    d="M62 70q58-34 116 0q-10-22-58-26t-58 26z"
-                    fill={hero.hair}
-                    stroke={EDGE}
-                    strokeWidth="2"
-                  />
-                  <g transform="translate(172 66) rotate(18)">
-                    <path
-                      d="M0 0L-24-14v28zM0 0L24-14v28z"
-                      fill={hero.accent}
-                      stroke={EDGE}
-                      strokeWidth="2.2"
-                      strokeLinejoin="round"
-                    />
-                    <circle r="6" fill={hero.suit} stroke={EDGE} strokeWidth="2" />
-                  </g>
-                </g>
+                <path d="M111 121q9 8 18 0" stroke="#ff8fa8" strokeWidth="5" strokeLinecap="round" />
               </g>
-            </g>
+            )}
           </g>
-          {seated && legs}
-          <g className="a-arms">{arms}</g>
         </g>
       </g>
     </svg>
