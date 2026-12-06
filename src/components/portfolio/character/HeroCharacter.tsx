@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Ritu } from "@/lib/season";
 import { AnimeCharacter } from "./AnimeCharacter";
-import { useMarvelHero } from "./MarvelCharacter";
+import { usePowerHero } from "./PowerHero";
 import type { Pose } from "./poses";
 import { useLook } from "./useLook";
 
@@ -40,10 +40,11 @@ export function HeroCharacter({
   onRecall,
 }: Props) {
   const stage = useRef<HTMLButtonElement>(null);
+  const burstBox = useRef<HTMLSpanElement>(null);
   const timer = useRef<number>(undefined);
   const [waving, setWaving] = useState(false);
   const [act, setAct] = useState(0);
-  const selectedHero = useMarvelHero();
+  const selectedHero = usePowerHero();
   useLook(stage, !reduced);
 
   // Idle animation pauses while the hero is off screen.
@@ -84,8 +85,58 @@ export function HeroCharacter({
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
+  /** A burst of stars and an expanding ring, drawn straight onto the stage and then removed. */
+  const burst = () => {
+    const box = burstBox.current;
+    if (!box || reduced || typeof box.animate !== "function") return;
+    const make = (css: string) => {
+      const el = document.createElement("span");
+      el.style.cssText = `position:absolute;${css}`;
+      box.appendChild(el);
+      return el;
+    };
+    const ring = make(
+      "left:-60px;top:-60px;width:120px;height:120px;border-radius:50%;border:3px solid currentColor;",
+    );
+    ring.animate([{ transform: "scale(.3)" }, { transform: "scale(2.6)" }], {
+      duration: 900,
+      easing: "ease-out",
+      fill: "forwards",
+    });
+    ring.animate([{ opacity: 0.9 }, { opacity: 0.6, offset: 0.4 }, { opacity: 0 }], {
+      duration: 900,
+      easing: "linear",
+      fill: "forwards",
+    }).onfinish = () => ring.remove();
+    for (let i = 0; i < 14; i++) {
+      const angle = (i / 14) * Math.PI * 2 + Math.random() * 0.4;
+      const reach = 90 + Math.random() * 80;
+      const size = 14 + Math.random() * 12;
+      const star = make(
+        `left:${-size / 2}px;top:${-size / 2}px;width:${size}px;height:${size}px;background:${i % 3 === 0 ? "#fff" : "currentColor"};clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);`,
+      );
+      const duration = 800 + Math.random() * 500;
+      // Flight eases out, while the fade stays linear so the stars remain visible on the way.
+      star.animate(
+        [
+          { transform: "translate(0,0) scale(.2) rotate(0deg)" },
+          {
+            transform: `translate(${Math.cos(angle) * reach}px,${Math.sin(angle) * reach}px) scale(1) rotate(180deg)`,
+          },
+        ],
+        { duration, easing: "cubic-bezier(.2,.8,.3,1)", fill: "forwards" },
+      );
+      star.animate([{ opacity: 1 }, { opacity: 1, offset: 0.6 }, { opacity: 0 }], {
+        duration,
+        easing: "linear",
+        fill: "forwards",
+      }).onfinish = () => star.remove();
+    }
+  };
+
   const tap = () => {
     if (away) return onRecall?.();
+    burst();
     setWaving(true);
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setWaving(false), 1800);
@@ -96,7 +147,10 @@ export function HeroCharacter({
   return (
     <figure className="mx-auto flex flex-col items-center">
       <div className="bubble hero-bubble mb-3 max-w-[17rem] text-center">
-        <p className="text-sm">{hello ? `${hello}! ` : ""}I’m {selectedHero.name}. {selectedHero.action}! Want to see around?</p>
+        <p className="text-sm">
+          {hello ? `${hello}! ` : ""}I’m {selectedHero.name}. {selectedHero.action}! Want to see
+          around?
+        </p>
         {festival && <p className="mt-1 text-xs font-bold text-primary">Today: {festival}</p>}
         <button
           type="button"
@@ -116,9 +170,14 @@ export function HeroCharacter({
       >
         <span aria-hidden="true" className="hero-halo" />
         <span aria-hidden="true" className="hero-circle" />
+        <span
+          ref={burstBox}
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-[55%] z-10 size-0 text-primary"
+        />
         <span className="hero-figure">
-          {/* The key replays the little hop each time the trick changes. */}
-          <span key={pose} className="hero-hop">
+          {/* The key replays the little hop each time the hero changes trick. */}
+          <span key={pose} className="hero-hop block size-full">
             <AnimeCharacter ritu={ritu} pose={pose} />
           </span>
         </span>

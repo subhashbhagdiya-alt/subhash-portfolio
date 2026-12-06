@@ -3,9 +3,16 @@ import { describe, expect, it } from "vitest";
 
 import { createDeck, ROUTINES } from "@/components/portfolio/character/acts";
 import { AnimeCharacter } from "@/components/portfolio/character/AnimeCharacter";
-import { MARVEL_ROSTER } from "@/components/portfolio/character/MarvelCharacter";
+import { HERO_ROSTER } from "@/components/portfolio/character/PowerHero";
 import { POSES, type Pose } from "@/components/portfolio/character/poses";
-import { certificates, experience, nav, projects, qualifications, skillGroups } from "@/components/portfolio/data";
+import {
+  certificates,
+  experience,
+  nav,
+  projects,
+  qualifications,
+  skillGroups,
+} from "@/components/portfolio/data";
 import { guideStops } from "@/components/portfolio/guide/script";
 import { Portfolio } from "@/components/portfolio/Portfolio";
 import { FOUR_SEASONS, RITUS } from "@/lib/season";
@@ -27,20 +34,31 @@ describe("Portfolio", () => {
   });
 
   it("shows work experience", () => {
-    expect(html).toContain("Weartech Engineering Pvt. Ltd., Bhopal");
+    expect(html).toContain("Weartech Engineering, Bhopal");
   });
 
   it("provides a print-ready resume with verified sections", () => {
     expect(html).toContain('id="resume"');
     expect(html).toContain("Save resume as PDF");
-    for (const heading of ["Professional Summary", "Work Experience", "Education &amp; Training", "Technical Skills", "Certificates"]) {
+    for (const heading of [
+      "Professional Summary",
+      "Work Experience",
+      "Education &amp; Training",
+      "Technical Skills",
+      "Certificates",
+    ]) {
       expect(html).toContain(heading);
     }
   });
 
   it("limits the RAC profile to verified skills and duties", () => {
     const text = JSON.stringify({ experience, skillGroups });
-    for (const claim of ["AC installation", "Documentation", "Preventive maintenance", "Service coordination"]) {
+    for (const claim of [
+      "AC installation",
+      "Documentation",
+      "Preventive maintenance",
+      "Service coordination",
+    ]) {
       expect(text).not.toContain(claim);
     }
     for (const skill of ["Compressor replacement", "Gas charging", "Refrigerator servicing"]) {
@@ -63,17 +81,17 @@ describe("Portfolio", () => {
     expect(new Set(looks).size).toBe(6);
   });
 
-  it("includes a broad Marvel hero roster with individual powers", () => {
-    expect(MARVEL_ROSTER.length).toBeGreaterThanOrEqual(10);
-    expect(new Set(MARVEL_ROSTER.map((hero) => hero.id)).size).toBe(MARVEL_ROSTER.length);
-    expect(MARVEL_ROSTER.every((hero) => hero.name && hero.power && hero.action)).toBe(true);
+  it("includes a roster of original heroes with individual powers", () => {
+    expect(HERO_ROSTER.length).toBeGreaterThanOrEqual(10);
+    expect(new Set(HERO_ROSTER.map((hero) => hero.id)).size).toBe(HERO_ROSTER.length);
+    expect(HERO_ROSTER.every((hero) => hero.name && hero.power && hero.action)).toBe(true);
   });
 
-  it("renders a Marvel hero SVG with its power identity", () => {
+  it("renders a hero SVG with its power identity", () => {
     const character = renderToString(<AnimeCharacter ritu="hemant" pose="idle" />);
-    expect(character).toContain('data-character="spider-man"');
-    expect(character).toContain('data-hero="Spider-Man"');
-    expect(character).toContain('data-power="web"');
+    expect(character).toContain('data-character="volt"');
+    expect(character).toContain('data-hero="Volt"');
+    expect(character).toContain('data-power="lightning"');
   });
 
   it("draws every pose differently", () => {

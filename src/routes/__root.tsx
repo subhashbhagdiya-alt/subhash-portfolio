@@ -12,6 +12,7 @@ import type { ReactNode } from "react";
 
 import rituCss from "../ritu.css?url";
 import cardsCss from "../cards.css?url";
+import welcomeCss from "../welcome.css?url";
 import characterCss from "../character.css?url";
 import appCss from "../styles.css?url";
 
@@ -90,6 +91,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       // These come after appCss: they override the base seasonal styles.
       { rel: "stylesheet", href: rituCss },
       { rel: "stylesheet", href: cardsCss },
+      { rel: "stylesheet", href: welcomeCss },
       { rel: "stylesheet", href: characterCss },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
