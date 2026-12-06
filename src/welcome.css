@@ -348,3 +348,172 @@
     animation: none;
   }
 }
+
+/* Magic: floating sparkles, turning rings, a shimmering title and a burst on enter. */
+.welcome-card {
+  position: relative;
+  overflow-x: clip;
+}
+.welcome-card > * {
+  position: relative;
+  z-index: 1;
+}
+.welcome-sparks {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.welcome-sparks i {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--s);
+  height: var(--s);
+  background: radial-gradient(circle, #fff 0 18%, var(--primary) 40%, transparent 70%);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  opacity: 0;
+  animation: welcome-twinkle var(--t) ease-in-out var(--d) infinite;
+}
+.welcome-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.welcome-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.welcome-ring-a {
+  width: min(13rem, 24svh);
+  border: 2px dashed color-mix(in oklab, var(--primary) 80%, white);
+  animation: welcome-spin 14s linear infinite;
+}
+.welcome-ring-b {
+  width: min(16rem, 30svh);
+  border: 1px solid color-mix(in oklab, var(--primary) 50%, transparent);
+  box-shadow:
+    0 0 30px color-mix(in oklab, var(--primary) 45%, transparent),
+    inset 0 0 30px color-mix(in oklab, var(--primary) 25%, transparent);
+  animation: welcome-spin 22s linear infinite reverse;
+}
+.welcome-title {
+  background: linear-gradient(
+    100deg,
+    var(--foreground) 30%,
+    var(--primary) 45%,
+    #fff 50%,
+    var(--primary) 55%,
+    var(--foreground) 70%
+  );
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: welcome-shine 3.6s ease-in-out 1s infinite;
+}
+.welcome-hello,
+.welcome-title,
+.welcome-line,
+.welcome-facts,
+.welcome-chip,
+.welcome-enter,
+.welcome-skip {
+  animation-fill-mode: both;
+}
+.welcome-hello {
+  animation: welcome-rise 0.6s ease-out 0.8s both;
+}
+.welcome-line {
+  animation: welcome-rise 0.6s ease-out 1.25s both;
+}
+.welcome-facts {
+  animation: welcome-rise 0.6s ease-out 1.5s both;
+}
+.welcome-chip {
+  animation: welcome-rise 0.6s ease-out 1.7s both;
+}
+.welcome-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at 50% 40%, #fff, var(--primary) 30%, transparent 65%);
+}
+.welcome[data-leaving] .welcome-flash {
+  animation: welcome-flash 0.6s ease-out both;
+}
+.welcome[data-leaving] .welcome-ring {
+  animation: welcome-burst 0.6s ease-out both;
+}
+@keyframes welcome-twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    scale: 0.3;
+    translate: 0 6px;
+  }
+  50% {
+    opacity: 1;
+    scale: 1;
+    translate: 0 -10px;
+  }
+}
+@keyframes welcome-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes welcome-shine {
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -120% 0;
+  }
+}
+@keyframes welcome-rise {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+@keyframes welcome-flash {
+  0% {
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes welcome-burst {
+  to {
+    scale: 2.4;
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .welcome-sparks i {
+    animation: none;
+    opacity: 0.6;
+  }
+  .welcome-ring,
+  .welcome-title,
+  .welcome-hello,
+  .welcome-line,
+  .welcome-facts,
+  .welcome-chip,
+  .welcome[data-leaving] .welcome-flash,
+  .welcome[data-leaving] .welcome-ring {
+    animation: none;
+  }
+}

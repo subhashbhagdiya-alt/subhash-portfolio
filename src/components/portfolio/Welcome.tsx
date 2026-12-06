@@ -1,10 +1,19 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { FourSeason, Ritu } from "@/lib/season";
 import { rituInfo } from "@/lib/season";
 import { AnimeCharacter } from "./character/AnimeCharacter";
 import { usePowerHero } from "./character/PowerHero";
 
 const SEEN = "welcome-seen";
+
+/** Fixed positions for the floating sparkles, so every visit looks the same. */
+const SPARKS = Array.from({ length: 22 }, (_, i) => ({
+  x: (i * 37 + 11) % 100,
+  y: (i * 53 + 7) % 100,
+  size: 6 + ((i * 7) % 11),
+  delay: ((i * 13) % 30) / 10,
+  time: 2.4 + ((i * 5) % 20) / 10,
+}));
 
 type Props = {
   ritu: Ritu;
@@ -69,8 +78,28 @@ export function Welcome({ ritu, season, name, hello, festival, highlights = [] }
       className="welcome"
     >
       <div className="welcome-card">
-        <div aria-hidden="true" className="welcome-girl">
-          <AnimeCharacter ritu={ritu} pose="wave" />
+        <div aria-hidden="true" className="welcome-sparks">
+          {SPARKS.map((spark, i) => (
+            <i
+              key={i}
+              style={
+                {
+                  "--x": `${spark.x}%`,
+                  "--y": `${spark.y}%`,
+                  "--s": `${spark.size}px`,
+                  "--d": `${spark.delay}s`,
+                  "--t": `${spark.time}s`,
+                } as CSSProperties
+              }
+            />
+          ))}
+        </div>
+        <div aria-hidden="true" className="welcome-stage">
+          <span className="welcome-ring welcome-ring-a" />
+          <span className="welcome-ring welcome-ring-b" />
+          <div className="welcome-girl">
+            <AnimeCharacter ritu={ritu} pose={leaving ? "cast" : "wave"} />
+          </div>
         </div>
         <p className="welcome-hello">{hello || "Hello"} 👋</p>
         <h2 id="welcome-h" className="welcome-title">
@@ -98,6 +127,7 @@ export function Welcome({ ritu, season, name, hello, festival, highlights = [] }
           Skip
         </button>
       </div>
+      <span aria-hidden="true" className="welcome-flash" />
     </div>
   );
 }
