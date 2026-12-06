@@ -330,8 +330,9 @@ export function createRoamer(el: HTMLElement, reduced: boolean, hooks: Hooks) {
       last = now;
       const most = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       const progress = Math.min(1, Math.max(0, window.scrollY / most));
-      const goalX = 8 + (maxX() - 8) * progress;
-      const goalY = upward ? floorY() - 90 : floorY();
+      // Stays on the left edge and slides down it as the page is read, like a bookmark.
+      const goalX = 8;
+      const goalY = 70 + (floorY() - 70) * progress - (upward ? 40 : 0);
       const ease = 1 - Math.pow(0.92, elapsed / 16.7);
       const dx = goalX - x;
       x += dx * ease;
@@ -349,7 +350,7 @@ export function createRoamer(el: HTMLElement, reduced: boolean, hooks: Hooks) {
         later(1500, act);
         return;
       }
-      hooks.pose(upward ? "fly" : Math.abs(dx) > 90 ? "run" : "walk");
+      hooks.pose(upward ? "fly" : Math.abs(goalY - y) > 40 ? "run" : "walk");
       frame = requestAnimationFrame(step);
     };
     el.classList.add("is-moving");
@@ -358,6 +359,11 @@ export function createRoamer(el: HTMLElement, reduced: boolean, hooks: Hooks) {
 
   const onScroll = () => {
     const now = window.scrollY;
+    const most = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    document.documentElement.style.setProperty(
+      "--read",
+      Math.min(1, Math.max(0, now / most)).toFixed(3),
+    );
     // Phones scroll the page to show the field being typed in; stay seated.
     if (mode === "quiet") return;
     if (now !== lastScroll) upward = now < lastScroll;
@@ -526,6 +532,7 @@ export function createRoamer(el: HTMLElement, reduced: boolean, hooks: Hooks) {
       window.removeEventListener("pointermove", onPointer);
       document.removeEventListener("focusin", onFocus);
       document.removeEventListener("focusout", onBlur);
+      document.documentElement.style.removeProperty("--read");
       hooks.away(false);
     },
   };

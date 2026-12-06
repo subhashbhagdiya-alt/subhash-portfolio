@@ -159,6 +159,23 @@ export function Guide({
 
   return (
     <>
+      {/* A magic reading rail: it fills as the page is read, and a star rides its tip. */}
+      {shown && !reduced && (
+        <div
+          aria-hidden="true"
+          data-testid="read-rail"
+          className={`pointer-events-none fixed left-0 top-0 z-20 h-dvh w-[3px] bg-primary/10 transition-opacity duration-500 ${pastHero ? "opacity-100" : "opacity-0"}`}
+        >
+          <div
+            className="w-full bg-gradient-to-b from-transparent to-primary"
+            style={{ height: "calc(var(--read, 0) * 100%)" }}
+          />
+          <span
+            className="absolute -left-[5px] size-[13px] animate-pulse bg-primary [clip-path:polygon(50%_0,62%_38%,100%_50%,62%_62%,50%_100%,38%_62%,0_50%,38%_38%)]"
+            style={{ top: "calc(var(--read, 0) * 100% - 6px)" }}
+          />
+        </div>
+      )}
       {shown && (
         <div
           ref={wrap}
