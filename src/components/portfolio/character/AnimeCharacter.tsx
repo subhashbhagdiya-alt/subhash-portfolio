@@ -46,7 +46,7 @@ export function AnimeCharacter({ ritu, pose = "idle", ink = "brush" }: Props) {
       {/* A red sun, the way ink paintings are signed. */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute right-[4%] top-[6%] size-[15%] rounded-full bg-[#c1272d] opacity-85 blur-[0.5px]"
+        className="pointer-events-none absolute right-[6%] top-[10%] aspect-square w-[12%] rounded-full bg-[#c1272d] opacity-85"
       />
       <PowerHero ritu={ritu} pose={pose} />
     </span>
