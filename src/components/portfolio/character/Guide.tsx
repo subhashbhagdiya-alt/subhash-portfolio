@@ -186,7 +186,7 @@ export function Guide({
         >
           <div className="roamer-body">
             <div aria-hidden="true" className="roamer-figure" onClick={() => roamer.current?.tap()}>
-              <AnimeCharacter ritu={ritu} pose={pose} />
+              <AnimeCharacter ritu={ritu} pose={pose} ink="light" />
             </div>
           </div>
           {say && !talking && (
