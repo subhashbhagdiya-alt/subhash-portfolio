@@ -71,7 +71,7 @@ export type Qualification = {
 export const qualifications: Qualification[] = [
   {
     id: "ba",
-    title: "B.A. — 2nd Year",
+    title: "B.A. — 3rd Year",
     course: "Bachelor of Arts",
     type: "Degree",
     status: "Pursuing",
